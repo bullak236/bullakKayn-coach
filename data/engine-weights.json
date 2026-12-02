@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "formScoring": {
+    "blueSquishyBonus": 12,
+    "blueThreePlusSquishyClusterBonus": 16,
+    "blueRangedKitingBonus": 7,
+    "blueLowHpPoolBonus": 10,
+    "bluePointAndClickCcPenalty": -9,
+    "blueReliableCcPenalty": -4,
+    "blueTankPenalty": -12,
+    "redTankBonus": 16,
+    "redBruiserBonus": 10,
+    "redThreePlusFrontlineClusterBonus": 16,
+    "redHpStackingMultiplier": 4,
+    "redMeleeBrawlBonus": 7,
+    "redAllyNoFrontlineBonus": 14,
+    "redAllyFullAdBonus": 12,
+    "purpleBruiserSkirmisherBonus": 12,
+    "purpleHybridZoneBonus": 24,
+    "purpleSquishyBurstBonus": 8,
+    "purpleHeavyArmorTankPenalty": -16,
+    "purplePointAndClickCcPenalty": -6,
+    "purpleLowArmorFrontlineBonus": 12,
+    "confidenceBase": 54,
+    "confidenceMarginMultiplier": 1.45,
+    "confidenceMax": 96
+  },
+  "buildThresholds": {
+    "shieldThreshold": 4,
+    "earlyShieldThreshold": 5,
+    "healingThreshold": 6,
+    "armorThreshold": 6,
+    "pointAndClickCcThreshold": 2,
+    "apShareThreshold": 2,
+    "adBurstThreshold": 3
+  },
+  "gankMatrix": {
+    "enemyVulnerability": 2.4,
+    "allySetup": 2.0,
+    "defaultNeutralAllySetup": 1.5,
+    "orbAlignmentBonus": 3.5,
+    "orbMismatchPenalty": -2.5,
+    "permaGankThreshold": 11.0,
+    "powerFarmThreshold": 6.5
+  }
+}

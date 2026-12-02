@@ -1,0 +1,247 @@
+import type { DraftSlot, MapSide, Role } from '@/engine/types';
+
+export interface RawLcuTeamMember {
+  cellId?: number;
+  championId?: number;
+  championPickIntent?: number;
+  assignedPosition?: string;
+  team?: number;
+  teamId?: number;
+}
+
+export interface RawLcuAction {
+  id?: number;
+  actorCellId?: number;
+  championId?: number;
+  completed?: boolean;
+  isAllyAction?: boolean;
+  isInProgress?: boolean;
+  type?: string;
+}
+
+export interface RawLcuChampSelectSession {
+  localPlayerCellId?: number;
+  teamId?: number;
+  myTeam?: RawLcuTeamMember[];
+  theirTeam?: RawLcuTeamMember[];
+  actions?: RawLcuAction[][];
+}
+
+export interface NormalizedLcuDraftPayload {
+  mapSide: MapSide | null;
+  enemyChampionIds: number[];
+  allies: DraftSlot[];
+}
+
+export interface LockableEnemySlot {
+  championId: number | null;
+  role?: Role;
+}
+
+const LCU_POSITION_TO_ROLE: Readonly<Record<string, Role>> = {
+  top: 'TOP',
+  jungle: 'JUNGLE',
+  middle: 'MID',
+  mid: 'MID',
+  bottom: 'ADC',
+  bot: 'ADC',
+  adc: 'ADC',
+  utility: 'SUPPORT',
+  support: 'SUPPORT',
+};
+
+function resolveTeamCodeToMapSide(code: unknown): MapSide | null {
+  if (code === 1 || code === 100) return 'BLUE_SIDE';
+  if (code === 2 || code === 200) return 'RED_SIDE';
+  return null;
+}
+
+function invertMapSide(side: MapSide | null): MapSide | null {
+  if (side === 'BLUE_SIDE') return 'RED_SIDE';
+  if (side === 'RED_SIDE') return 'BLUE_SIDE';
+  return null;
+}
+
+function positiveChampId(val: unknown): number | null {
+  return typeof val === 'number' && Number.isInteger(val) && val > 0
+    ? val
+    : null;
+}
+
+export function mapChampSelectSession(
+  rawSession: unknown
+): NormalizedLcuDraftPayload {
+  if (!rawSession || typeof rawSession !== 'object') {
+    return { mapSide: null, enemyChampionIds: [], allies: [] };
+  }
+
+  const session = rawSession as RawLcuChampSelectSession;
+  const myTeam = Array.isArray(session.myTeam) ? session.myTeam : [];
+  const theirTeam = Array.isArray(session.theirTeam) ? session.theirTeam : [];
+  const actionGroups = Array.isArray(session.actions) ? session.actions : [];
+
+  // Index active/completed 'pick' actions by actorCellId (strictly ignoring 'ban' actions)
+  const pickActionByCellId = new Map<
+    number,
+    { championId: number; completed: boolean }
+  >();
+  const unlinkedEnemyPickIds: number[] = [];
+
+  for (const group of actionGroups) {
+    if (!Array.isArray(group)) continue;
+    for (const action of group) {
+      if (!action || typeof action !== 'object') continue;
+      if (action.type !== 'pick') continue;
+
+      const champId = positiveChampId(action.championId);
+      if (!champId) continue;
+
+      if (typeof action.actorCellId === 'number') {
+        const prev = pickActionByCellId.get(action.actorCellId);
+        if (!prev || !prev.completed || Boolean(action.completed)) {
+          pickActionByCellId.set(action.actorCellId, {
+            championId: champId,
+            completed: Boolean(action.completed),
+          });
+        }
+      } else if (action.isAllyAction === false) {
+        unlinkedEnemyPickIds.push(champId);
+      }
+    }
+  }
+
+  // Detect mapSide from session.teamId, myTeam[].team, or inverted theirTeam[].team
+  let mapSide = resolveTeamCodeToMapSide(session.teamId);
+  if (!mapSide) {
+    for (const member of myTeam) {
+      mapSide =
+        resolveTeamCodeToMapSide(member.team) ??
+        resolveTeamCodeToMapSide(member.teamId);
+      if (mapSide) break;
+    }
+  }
+  if (!mapSide) {
+    for (const enemy of theirTeam) {
+      const enemySide =
+        resolveTeamCodeToMapSide(enemy.team) ??
+        resolveTeamCodeToMapSide(enemy.teamId);
+      if (enemySide) {
+        mapSide = invertMapSide(enemySide);
+        break;
+      }
+    }
+  }
+
+  const resolveMemberChampId = (member: RawLcuTeamMember): number => {
+    const direct = positiveChampId(member.championId);
+    if (direct) return direct;
+
+    if (typeof member.cellId === 'number') {
+      const fromAction = pickActionByCellId.get(member.cellId)?.championId;
+      if (fromAction) return fromAction;
+    }
+
+    const intent = positiveChampId(member.championPickIntent);
+    if (intent) return intent;
+
+    return 0;
+  };
+
+  // Extract progressive enemy picks/hovers (> 0), deduplicated and capped at 5
+  const seenEnemyIds = new Set<number>();
+  const enemyChampionIds: number[] = [];
+  for (const enemy of theirTeam) {
+    const id = resolveMemberChampId(enemy);
+    if (id > 0 && !seenEnemyIds.has(id) && enemyChampionIds.length < 5) {
+      seenEnemyIds.add(id);
+      enemyChampionIds.push(id);
+    }
+  }
+
+  for (const extraId of unlinkedEnemyPickIds) {
+    if (
+      extraId > 0 &&
+      !seenEnemyIds.has(extraId) &&
+      enemyChampionIds.length < 5
+    ) {
+      seenEnemyIds.add(extraId);
+      enemyChampionIds.push(extraId);
+    }
+  }
+
+  // Extract up to 4 progressive ally picks/hovers excluding localPlayerCellId
+  const seenAllyIds = new Set<number>();
+  const allies: DraftSlot[] = [];
+  for (const member of myTeam) {
+    if (
+      session.localPlayerCellId !== undefined &&
+      member.cellId === session.localPlayerCellId
+    ) {
+      continue;
+    }
+    const id = resolveMemberChampId(member);
+    if (id <= 0 || seenAllyIds.has(id) || allies.length >= 4) continue;
+
+    seenAllyIds.add(id);
+    const posKey = (member.assignedPosition ?? '').trim().toLowerCase();
+    const mappedRole = LCU_POSITION_TO_ROLE[posKey];
+
+    allies.push(
+      mappedRole ? { championId: id, role: mappedRole } : { championId: id }
+    );
+  }
+
+  return {
+    mapSide,
+    enemyChampionIds,
+    allies,
+  };
+}
+
+/**
+ * Merges incoming LCU enemy championIds into the 5 UI slots while strictly
+ * preserving any user-locked manual role swaps for champions still present.
+ */
+export function mergeLcuEnemiesWithLockedRoles(
+  currentSlots: readonly LockableEnemySlot[],
+  incomingEnemyIds: readonly number[]
+): [
+  LockableEnemySlot,
+  LockableEnemySlot,
+  LockableEnemySlot,
+  LockableEnemySlot,
+  LockableEnemySlot,
+] {
+  const lockedRoleByChampId = new Map<number, Role>();
+  for (const slot of currentSlots) {
+    if (slot.championId !== null && slot.role) {
+      lockedRoleByChampId.set(slot.championId, slot.role);
+    }
+  }
+
+  const usedLockedRoles = new Set<Role>();
+  const nextSlots: LockableEnemySlot[] = [];
+
+  for (let i = 0; i < 5; i++) {
+    const champId = incomingEnemyIds[i];
+    if (champId && champId > 0) {
+      const preservedRole = lockedRoleByChampId.get(champId);
+      if (preservedRole && !usedLockedRoles.has(preservedRole)) {
+        usedLockedRoles.add(preservedRole);
+        nextSlots.push({ championId: champId, role: preservedRole });
+      } else {
+        nextSlots.push({ championId: champId });
+      }
+    } else {
+      nextSlots.push({ championId: null });
+    }
+  }
+
+  return nextSlots as [
+    LockableEnemySlot,
+    LockableEnemySlot,
+    LockableEnemySlot,
+    LockableEnemySlot,
+    LockableEnemySlot,
+  ];
+}

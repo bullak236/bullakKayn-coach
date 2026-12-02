@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "players": [
+    {
+      "gameName": "Karasmai",
+      "tagLine": "NA1",
+      "region": "americas",
+      "label": "NA Challenger Kayn OTP"
+    },
+    {
+      "gameName": "DarkAura",
+      "tagLine": "EUW",
+      "region": "europe",
+      "label": "EUW Challenger Blue/Purple Kayn OTP"
+    },
+    {
+      "gameName": "Ollip",
+      "tagLine": "EUW",
+      "region": "europe",
+      "label": "EUW Challenger Kayn OTP"
+    },
+    {
+      "gameName": "EnvyCarry",
+      "tagLine": "EUW",
+      "region": "europe",
+      "label": "EUW Challenger Kayn Specialist"
+    },
+    {
+      "gameName": "rizu",
+      "tagLine": "KR1",
+      "region": "asia",
+      "label": "KR Challenger Kayn OTP"
+    },
+    {
+      "gameName": "김케인",
+      "tagLine": "KR1",
+      "region": "asia",
+      "label": "KR Grandmaster/Challenger Kayn OTP"
+    },
+    {
+      "gameName": "그림자암살자",
+      "tagLine": "KR1",
+      "region": "asia",
+      "label": "KR High-Elo Shadow Assassin OTP"
+    },
+    {
+      "gameName": "다르킨라스트",
+      "tagLine": "KR1",
+      "region": "asia",
+      "label": "KR High-Elo Rhaast Specialist"
+    },
+    {
+      "gameName": "Vakin",
+      "tagLine": "NA1",
+      "region": "americas",
+      "label": "NA Challenger Jungle/Kayn"
+    },
+    {
+      "gameName": "Zyko",
+      "tagLine": "NA1",
+      "region": "americas",
+      "label": "NA Master/GM Kayn OTP"
+    },
+    {
+      "gameName": "aurakayn",
+      "tagLine": "EUW",
+      "region": "europe",
+      "label": "EUW High-Elo Kayn Smurf"
+    },
+    {
+      "gameName": "Rhaast Enjoyer",
+      "tagLine": "EUW",
+      "region": "europe",
+      "label": "EUW Master+ Rhaast OTP"
+    },
+    {
+      "gameName": "ScytheOfNoxus",
+      "tagLine": "EUW",
+      "region": "europe",
+      "label": "EUW Master+ Kayn OTP"
+    },
+    {
+      "gameName": "SombraDeJonia",
+      "tagLine": "LAS",
+      "region": "americas",
+      "label": "LAS Challenger Kayn OTP"
+    },
+    {
+      "gameName": "Kayn God",
+      "tagLine": "LAS",
+      "region": "americas",
+      "label": "LAS Grandmaster Kayn OTP"
+    },
+    {
+      "gameName": "GuadañaOscura",
+      "tagLine": "LAS",
+      "region": "americas",
+      "label": "LAS Master+ Kayn OTP"
+    }
+  ]
+}

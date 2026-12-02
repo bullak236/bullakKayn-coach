@@ -1,0 +1,424 @@
+export type Role = 'TOP' | 'JUNGLE' | 'MID' | 'ADC' | 'SUPPORT';
+
+export type LaneId = 'TOP' | 'MID' | 'BOT';
+
+export type MapSide = 'BLUE_SIDE' | 'RED_SIDE';
+
+export type KaynForm = 'BLUE' | 'RED' | 'PURPLE';
+
+export type OrbProfile = 'RED' | 'BLUE' | 'TRANSFORMER' | 'KAYLE_SCALING';
+
+export type CcReliability = 'POINT_AND_CLICK' | 'RELIABLE' | 'SKILLSHOT' | 'NONE';
+
+export type DurabilityClass = 'SQUISHY' | 'BRUISER' | 'TANK';
+
+export type DamageProfile = 'AD' | 'AP' | 'HYBRID' | 'UTILITY';
+
+export type DataFreshness = 'SYNCED' | 'PARTIAL_MERAKI_FALLBACK';
+
+export type EarlyGameTempo = 'PERMA_GANK' | 'BALANCED_TEMPO' | 'POWER_FARM';
+
+export type ScoreZeroToThree = 0 | 1 | 2 | 3;
+
+export interface ChampionBaseStats {
+  hp: number;
+  hpPerLevel: number;
+  armor: number;
+  armorPerLevel: number;
+  mr: number;
+}
+
+export interface ChampionStaticData {
+  championId: number;
+  key: string;
+  name: string;
+  iconUrl: string;
+  attackRange: number;
+  orbProfile: OrbProfile;
+  roles: Role[];
+  baseStats: ChampionBaseStats;
+  resource: string;
+}
+
+export interface ChampionTacticalTags {
+  orbProfileOverride?: OrbProfile;
+  durability: DurabilityClass;
+  hpStacking: ScoreZeroToThree;
+  armorStacking: ScoreZeroToThree;
+  hardCcScore: ScoreZeroToThree;
+  ccReliability: CcReliability;
+  mobilityScore: ScoreZeroToThree;
+  shieldScore: ScoreZeroToThree;
+  healingScore: ScoreZeroToThree;
+  gankSetupScore: ScoreZeroToThree;
+  earlyJgThreat: ScoreZeroToThree | null;
+  damageProfile: DamageProfile;
+  roleWeights: Partial<Record<Role, number>>;
+}
+
+export type ChampionTacticalOverride = Partial<ChampionTacticalTags>;
+
+export type ChampionTagsCatalog = Record<string, ChampionTacticalTags>;
+export type ChampionTagsOverridesCatalog = Record<string, ChampionTacticalOverride>;
+
+export interface ItemNormalizedStats {
+  ad: number;
+  lethality: number;
+  armorPenPercent: number;
+  hp: number;
+  abilityHaste: number;
+  armor: number;
+  mr: number;
+  omnivamp: number;
+  moveSpeed: number;
+}
+
+export interface ItemStaticData {
+  id: number;
+  name: string;
+  iconUrl: string;
+  totalGold: number;
+  stats: ItemNormalizedStats;
+  tags: string[];
+  passiveDescription: string;
+}
+
+export interface RuneStaticData {
+  id: number;
+  name: string;
+  tree: string;
+  isKeystone: boolean;
+  iconUrl: string;
+}
+
+export interface DraftSlot {
+  championId: number;
+  role?: Role;
+}
+
+export interface DraftInput {
+  mapSide: MapSide;
+  enemies: [DraftSlot, DraftSlot, DraftSlot, DraftSlot, DraftSlot];
+  allies?: DraftSlot[];
+}
+
+export interface ResolvedDraftParticipant {
+  championId: number;
+  key: string;
+  name: string;
+  iconUrl: string;
+  attackRange: number;
+  role: Role;
+  roleLockedByUser: boolean;
+  orbProfile: OrbProfile;
+  tags: ChampionTacticalTags;
+}
+
+export interface RuleEvaluation {
+  target: KaynForm;
+  delta: number;
+  reason: string;
+}
+
+export interface OrbConflictAlert {
+  hasConflict: boolean;
+  targetOrbColor: 'BLUE' | 'RED';
+  matchingLanes: LaneId[];
+  opposingCount: number;
+  message: string;
+}
+
+export interface FormRecommendation {
+  recommendedForm: KaynForm;
+  confidencePercent: number;
+  scores: Record<KaynForm, number>;
+  ranking: Array<{ form: KaynForm; score: number }>;
+  topReasons: string[];
+  ruleBreakdown: RuleEvaluation[];
+  orbConflictAlert: OrbConflictAlert | null;
+}
+
+export interface BuildAlternative {
+  itemId: number;
+  itemName: string;
+  iconUrl: string;
+  totalGold: number;
+  reason: string;
+}
+
+export interface BuildSlotRecommendation {
+  itemId: number;
+  itemName: string;
+  iconUrl: string;
+  totalGold: number;
+  reason: string;
+  alternatives: BuildAlternative[];
+}
+
+export interface OrderedBuildPlan {
+  starter: BuildSlotRecommendation;
+  firstCore: BuildSlotRecommendation;
+  boots: BuildSlotRecommendation;
+  secondCore: BuildSlotRecommendation;
+  thirdSlot: BuildSlotRecommendation;
+  fourthSlot: BuildSlotRecommendation;
+  fifthSlot: BuildSlotRecommendation;
+}
+
+export interface RunePageRecommendation {
+  primaryTree: string;
+  keystone: RuneStaticData;
+  primaryPerks: [RuneStaticData, RuneStaticData, RuneStaticData];
+  secondaryTree: string;
+  secondaryPerks: [RuneStaticData, RuneStaticData];
+  statShards: [string, string, string];
+  note: string;
+}
+
+export type MapNodeId =
+  | 'BLUE_RAPTORS'
+  | 'BLUE_RED'
+  | 'BLUE_KRUGS'
+  | 'BLUE_WOLVES'
+  | 'BLUE_BLUE'
+  | 'BLUE_GROMP'
+  | 'RED_RAPTORS'
+  | 'RED_RED'
+  | 'RED_KRUGS'
+  | 'RED_WOLVES'
+  | 'RED_BLUE'
+  | 'RED_GROMP'
+  | 'TOP_SCUTTLE'
+  | 'BOT_SCUTTLE'
+  | 'LANE_TOP'
+  | 'LANE_MID'
+  | 'LANE_BOT';
+
+export type MapNodeCategory = 'CAMP' | 'SCUTTLE' | 'LANE_GANK';
+
+export interface JungleMapNode {
+  id: MapNodeId;
+  label: string;
+  x: number;
+  y: number;
+  category: MapNodeCategory;
+  quadrantSide?: MapSide;
+}
+
+export interface JungleMapNodesFile {
+  mapId: 11;
+  coordinateSpace: {
+    min: 0;
+    max: 1000;
+  };
+  nodes: Record<MapNodeId, JungleMapNode>;
+}
+
+export type PathingAction = 'START' | 'CLEAR' | 'INVADE' | 'SCUTTLE' | 'GANK' | 'RESET';
+
+export interface PathingStep {
+  stepNumber: number;
+  nodeId: MapNodeId;
+  action: PathingAction;
+  note: string;
+}
+
+export interface DangerZoneAlert {
+  nodeId: MapNodeId;
+  reason: string;
+}
+
+export interface PathingPlan {
+  mapSide: MapSide;
+  routeName: string;
+  steps: PathingStep[];
+  priorityLane: LaneId;
+  orbAlignmentNote: string;
+  dangerZones: DangerZoneAlert[];
+}
+
+export interface JungleMatchupAnalysis {
+  enemyJunglerName: string;
+  enemyJunglerId: number;
+  threatLevel: ScoreZeroToThree;
+  canFightEarly1v1: boolean;
+  canInvadeRaptors: boolean;
+  summary: string;
+}
+
+export interface LaneGankScore {
+  lane: LaneId;
+  score: number;
+  orbProfiles: OrbProfile[];
+  enemyNames: string[];
+  allySetupScore: number;
+  summary: string;
+}
+
+export interface MacroPlan {
+  jungleMatchup: JungleMatchupAnalysis;
+  laneScores: Record<LaneId, LaneGankScore>;
+  priorityLane: LaneId;
+  earlyGameTempo: EarlyGameTempo;
+  orbAlignmentNote: string;
+  teamfightPlan: [string, string, string];
+}
+
+export interface EngineWeights {
+  schemaVersion: 1;
+  formScoring: {
+    blueSquishyBonus: number;
+    blueThreePlusSquishyClusterBonus: number;
+    blueRangedKitingBonus: number;
+    blueLowHpPoolBonus: number;
+    bluePointAndClickCcPenalty: number;
+    blueReliableCcPenalty: number;
+    blueTankPenalty: number;
+    redTankBonus: number;
+    redBruiserBonus: number;
+    redThreePlusFrontlineClusterBonus: number;
+    redHpStackingMultiplier: number;
+    redMeleeBrawlBonus: number;
+    redAllyNoFrontlineBonus: number;
+    redAllyFullAdBonus: number;
+    purpleBruiserSkirmisherBonus: number;
+    purpleHybridZoneBonus: number;
+    purpleSquishyBurstBonus: number;
+    purpleHeavyArmorTankPenalty: number;
+    purplePointAndClickCcPenalty: number;
+    purpleLowArmorFrontlineBonus: number;
+    confidenceBase: number;
+    confidenceMarginMultiplier: number;
+    confidenceMax: number;
+  };
+  buildThresholds: {
+    shieldThreshold: number;
+    earlyShieldThreshold: number;
+    healingThreshold: number;
+    armorThreshold: number;
+    pointAndClickCcThreshold: number;
+    apShareThreshold: number;
+    adBurstThreshold: number;
+  };
+  gankMatrix: {
+    enemyVulnerability: number;
+    allySetup: number;
+    defaultNeutralAllySetup: number;
+    orbAlignmentBonus: number;
+    orbMismatchPenalty: number;
+    permaGankThreshold: number;
+    powerFarmThreshold: number;
+  };
+}
+
+export interface EngineContext {
+  patchVersion: string;
+  champions: ChampionStaticData[];
+  items: ItemStaticData[];
+  runes: RuneStaticData[];
+  championTags: ChampionTagsCatalog;
+  weights: EngineWeights;
+  mapNodes: JungleMapNodesFile;
+}
+
+export interface DraftAnalysisResult {
+  patchVersion: string;
+  mapSide: MapSide;
+  resolvedEnemies: ResolvedDraftParticipant[];
+  resolvedAllies: ResolvedDraftParticipant[];
+  formRecommendation: FormRecommendation;
+  runes: RunePageRecommendation;
+  orderedBuild: OrderedBuildPlan;
+  macroPlan: MacroPlan;
+  pathingPlan: PathingPlan;
+  computeTimeMs: number;
+}
+
+export interface PatchMeta {
+  patchVersion: string;
+  dataFreshness: DataFreshness;
+  minimapUrl: string;
+  syncedAt: string;
+  championCount: number;
+  itemCount: number;
+  runeCount: number;
+}
+
+export type RiotRoutingRegion = 'americas' | 'europe' | 'asia';
+
+export interface KaynOtpEntry {
+  gameName: string;
+  tagLine: string;
+  region: RiotRoutingRegion;
+  label: string;
+}
+
+export interface KaynOtpListFile {
+  schemaVersion: 1;
+  players: KaynOtpEntry[];
+}
+
+export interface CachedOtpPuuidEntry {
+  puuid: string;
+  gameName: string;
+  tagLine: string;
+  region: RiotRoutingRegion;
+  cachedAt: string;
+}
+
+export type OtpPuuidCacheMap = Record<string, CachedOtpPuuidEntry>;
+
+export interface OtpTopItemStat {
+  itemId: number;
+  itemName: string;
+  iconUrl: string;
+  games: number;
+  wins: number;
+  winrate: number;
+  pickRate: number;
+}
+
+export interface OtpTopKeystoneStat {
+  runeId: number;
+  runeName: string;
+  iconUrl: string;
+  games: number;
+  wins: number;
+  winrate: number;
+}
+
+export interface OtpFormAggregate {
+  form: KaynForm;
+  games: number;
+  wins: number;
+  winrate: number;
+  pickShare: number;
+  topItems: OtpTopItemStat[];
+  topKeystones: OtpTopKeystoneStat[];
+}
+
+export interface OtpMetaStats {
+  patchVersion: string;
+  patchPrefix: string;
+  syncedAt: string;
+  scannedOtpsCount: number;
+  totalAnalyzedMatches: number;
+  discardedUntransformedCount: number;
+  forms: Record<KaynForm, OtpFormAggregate>;
+}
+
+export interface OtpStatsApiResponse {
+  synced: boolean;
+  patchVersion: string;
+  hasRiotApiKey: boolean;
+  hasGeminiApiKey: boolean;
+  stats: OtpMetaStats | null;
+}
+
+export type CoachBriefingSource = 'GEMINI' | 'DETERMINISTIC_FALLBACK';
+
+export interface CoachBriefingResponse {
+  source: CoachBriefingSource;
+  model: string | null;
+  bullets: [string, string, string, string];
+}

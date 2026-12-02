@@ -1,0 +1,40 @@
+{
+  "name": "bullakkayn-coach",
+  "version": "1.0.0",
+  "description": "Asistente táctico local de Champ Select, Build Ordenada y Pathing para Kayn en League of Legends.",
+  "license": "MIT",
+  "repository": "https://github.com/bullak236/bullakKayn-coach",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "postbuild": "node scripts/prepareStandalone.mjs",
+    "start": "node .next/standalone/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "generate:tags": "tsx scripts/generateChampionTags.ts",
+    "sync:otp": "tsx scripts/syncOtpStats.ts"
+  },
+  "dependencies": {
+    "next": "^15.3.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "ws": "^8.23.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/postcss": "^4.1.4",
+    "@types/node": "^22.14.1",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@types/ws": "^8.18.2",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^4.1.4",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.1"
+  }
+}

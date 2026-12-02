@@ -1,0 +1,140 @@
+{
+  "mapId": 11,
+  "coordinateSpace": {
+    "min": 0,
+    "max": 1000
+  },
+  "nodes": {
+    "BLUE_GROMP": {
+      "id": "BLUE_GROMP",
+      "label": "Gromp (Lado Azul)",
+      "x": 165,
+      "y": 425,
+      "category": "CAMP",
+      "quadrantSide": "BLUE_SIDE"
+    },
+    "BLUE_BLUE": {
+      "id": "BLUE_BLUE",
+      "label": "Buff Azul (Lado Azul)",
+      "x": 265,
+      "y": 455,
+      "category": "CAMP",
+      "quadrantSide": "BLUE_SIDE"
+    },
+    "BLUE_WOLVES": {
+      "id": "BLUE_WOLVES",
+      "label": "Lobos (Lado Azul)",
+      "x": 270,
+      "y": 555,
+      "category": "CAMP",
+      "quadrantSide": "BLUE_SIDE"
+    },
+    "BLUE_RAPTORS": {
+      "id": "BLUE_RAPTORS",
+      "label": "Picuchillos (Lado Azul)",
+      "x": 465,
+      "y": 635,
+      "category": "CAMP",
+      "quadrantSide": "BLUE_SIDE"
+    },
+    "BLUE_RED": {
+      "id": "BLUE_RED",
+      "label": "Buff Rojo (Lado Azul)",
+      "x": 520,
+      "y": 725,
+      "category": "CAMP",
+      "quadrantSide": "BLUE_SIDE"
+    },
+    "BLUE_KRUGS": {
+      "id": "BLUE_KRUGS",
+      "label": "Krugs (Lado Azul)",
+      "x": 560,
+      "y": 825,
+      "category": "CAMP",
+      "quadrantSide": "BLUE_SIDE"
+    },
+    "RED_GROMP": {
+      "id": "RED_GROMP",
+      "label": "Gromp (Lado Rojo)",
+      "x": 835,
+      "y": 575,
+      "category": "CAMP",
+      "quadrantSide": "RED_SIDE"
+    },
+    "RED_BLUE": {
+      "id": "RED_BLUE",
+      "label": "Buff Azul (Lado Rojo)",
+      "x": 735,
+      "y": 545,
+      "category": "CAMP",
+      "quadrantSide": "RED_SIDE"
+    },
+    "RED_WOLVES": {
+      "id": "RED_WOLVES",
+      "label": "Lobos (Lado Rojo)",
+      "x": 730,
+      "y": 445,
+      "category": "CAMP",
+      "quadrantSide": "RED_SIDE"
+    },
+    "RED_RAPTORS": {
+      "id": "RED_RAPTORS",
+      "label": "Picuchillos (Lado Rojo)",
+      "x": 535,
+      "y": 365,
+      "category": "CAMP",
+      "quadrantSide": "RED_SIDE"
+    },
+    "RED_RED": {
+      "id": "RED_RED",
+      "label": "Buff Rojo (Lado Rojo)",
+      "x": 480,
+      "y": 275,
+      "category": "CAMP",
+      "quadrantSide": "RED_SIDE"
+    },
+    "RED_KRUGS": {
+      "id": "RED_KRUGS",
+      "label": "Krugs (Lado Rojo)",
+      "x": 440,
+      "y": 175,
+      "category": "CAMP",
+      "quadrantSide": "RED_SIDE"
+    },
+    "TOP_SCUTTLE": {
+      "id": "TOP_SCUTTLE",
+      "label": "Cangrejo Superior",
+      "x": 315,
+      "y": 340,
+      "category": "SCUTTLE"
+    },
+    "BOT_SCUTTLE": {
+      "id": "BOT_SCUTTLE",
+      "label": "Cangrejo Inferior",
+      "x": 685,
+      "y": 660,
+      "category": "SCUTTLE"
+    },
+    "LANE_TOP": {
+      "id": "LANE_TOP",
+      "label": "Gank Top",
+      "x": 165,
+      "y": 165,
+      "category": "LANE_GANK"
+    },
+    "LANE_MID": {
+      "id": "LANE_MID",
+      "label": "Gank Mid",
+      "x": 500,
+      "y": 500,
+      "category": "LANE_GANK"
+    },
+    "LANE_BOT": {
+      "id": "LANE_BOT",
+      "label": "Gank Bot",
+      "x": 835,
+      "y": 835,
+      "category": "LANE_GANK"
+    }
+  }
+}

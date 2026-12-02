@@ -1,0 +1,2901 @@
+{
+  "Aatrox": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 2,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 1,
+    "healingScore": 3,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.94,
+      "MID": 0.06
+    }
+  },
+  "Ahri": {
+    "durability": "SQUISHY",
+    "hpStacking": 1,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 3,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 0.97,
+      "SUPPORT": 0.03
+    }
+  },
+  "Akali": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.3,
+      "MID": 0.7
+    }
+  },
+  "Akshan": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 1
+    }
+  },
+  "Alistar": {
+    "durability": "TANK",
+    "hpStacking": 2,
+    "armorStacking": 2,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "SUPPORT": 1
+    }
+  },
+  "Ambessa": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 1
+    }
+  },
+  "Amumu": {
+    "durability": "TANK",
+    "hpStacking": 3,
+    "armorStacking": 3,
+    "hardCcScore": 3,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 3,
+    "earlyJgThreat": 0,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "JUNGLE": 0.85,
+      "SUPPORT": 0.15
+    }
+  },
+  "Anivia": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 1
+    }
+  },
+  "Annie": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 1
+    }
+  },
+  "Aphelios": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "ADC": 1
+    }
+  },
+  "Ashe": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "ADC": 0.7,
+      "SUPPORT": 0.3
+    }
+  },
+  "AurelionSol": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 1
+    }
+  },
+  "Aurora": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "TOP": 0.3,
+      "MID": 0.7
+    }
+  },
+  "Azir": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 1
+    }
+  },
+  "Bard": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "SUPPORT": 1
+    }
+  },
+  "Belveth": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "JUNGLE": 1
+    }
+  },
+  "Blitzcrank": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "SUPPORT": 1
+    }
+  },
+  "Brand": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": 1,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "JUNGLE": 0.55,
+      "MID": 0.3,
+      "SUPPORT": 0.15
+    }
+  },
+  "Braum": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "SUPPORT": 1
+    }
+  },
+  "Briar": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 2,
+    "ccReliability": "POINT_AND_CLICK",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 3,
+    "gankSetupScore": 2,
+    "earlyJgThreat": 3,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.06,
+      "JUNGLE": 0.94
+    }
+  },
+  "Caitlyn": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "MID": 0.03,
+      "ADC": 0.97
+    }
+  },
+  "Camille": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 2,
+    "ccReliability": "POINT_AND_CLICK",
+    "mobilityScore": 3,
+    "shieldScore": 2,
+    "healingScore": 1,
+    "gankSetupScore": 3,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.88,
+      "SUPPORT": 0.12
+    }
+  },
+  "Cassiopeia": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 1
+    }
+  },
+  "Chogath": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 2,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 1
+    }
+  },
+  "Corki": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 1
+    }
+  },
+  "Darius": {
+    "durability": "BRUISER",
+    "hpStacking": 3,
+    "armorStacking": 2,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 1,
+    "healingScore": 2,
+    "gankSetupScore": 2,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.93,
+      "JUNGLE": 0.07
+    }
+  },
+  "Diana": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "JUNGLE": 0.7,
+      "MID": 0.3
+    }
+  },
+  "Draven": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "ADC": 1
+    }
+  },
+  "DrMundo": {
+    "durability": "TANK",
+    "hpStacking": 3,
+    "armorStacking": 2,
+    "hardCcScore": 0,
+    "ccReliability": "NONE",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 3,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 1,
+    "damageProfile": "HYBRID",
+    "roleWeights": {
+      "TOP": 0.85,
+      "JUNGLE": 0.15
+    }
+  },
+  "Ekko": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "JUNGLE": 0.7,
+      "MID": 0.3
+    }
+  },
+  "Elise": {
+    "orbProfileOverride": "TRANSFORMER",
+    "durability": "SQUISHY",
+    "hpStacking": 1,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 2,
+    "earlyJgThreat": 3,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "JUNGLE": 0.82,
+      "SUPPORT": 0.18
+    }
+  },
+  "Evelynn": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 2,
+    "earlyJgThreat": 0,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "JUNGLE": 0.99,
+      "MID": 0.01
+    }
+  },
+  "Ezreal": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 0,
+    "ccReliability": "NONE",
+    "mobilityScore": 3,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 0,
+    "earlyJgThreat": null,
+    "damageProfile": "HYBRID",
+    "roleWeights": {
+      "MID": 0.05,
+      "ADC": 0.95
+    }
+  },
+  "Fiddlesticks": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 1,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "JUNGLE": 1
+    }
+  },
+  "Fiora": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 1
+    }
+  },
+  "Fizz": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "MID": 1
+    }
+  },
+  "Galio": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "MID": 0.7,
+      "SUPPORT": 0.3
+    }
+  },
+  "Gangplank": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 1
+    }
+  },
+  "Garen": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 2,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 1
+    }
+  },
+  "Gnar": {
+    "orbProfileOverride": "TRANSFORMER",
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 2,
+    "hardCcScore": 3,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.98,
+      "MID": 0.02
+    }
+  },
+  "Gragas": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 3,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 2,
+    "gankSetupScore": 3,
+    "earlyJgThreat": 2,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "TOP": 0.45,
+      "JUNGLE": 0.35,
+      "MID": 0.15,
+      "SUPPORT": 0.05
+    }
+  },
+  "Graves": {
+    "durability": "BRUISER",
+    "hpStacking": 1,
+    "armorStacking": 2,
+    "hardCcScore": 0,
+    "ccReliability": "NONE",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 3,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "JUNGLE": 0.95,
+      "MID": 0.05
+    }
+  },
+  "Gwen": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.3,
+      "JUNGLE": 0.7
+    }
+  },
+  "Hecarim": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "JUNGLE": 1
+    }
+  },
+  "Heimerdinger": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "TOP": 0.15,
+      "MID": 0.55,
+      "SUPPORT": 0.3
+    }
+  },
+  "Hwei": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 0.7,
+      "SUPPORT": 0.3
+    }
+  },
+  "Illaoi": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 1
+    }
+  },
+  "Irelia": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.3,
+      "MID": 0.7
+    }
+  },
+  "Ivern": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 1,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "JUNGLE": 1
+    }
+  },
+  "Janna": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "SUPPORT": 1
+    }
+  },
+  "JarvanIV": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 2,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 2,
+    "shieldScore": 2,
+    "healingScore": 1,
+    "gankSetupScore": 3,
+    "earlyJgThreat": 3,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.08,
+      "JUNGLE": 0.88,
+      "SUPPORT": 0.04
+    }
+  },
+  "Jax": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 2,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.3,
+      "JUNGLE": 0.7
+    }
+  },
+  "Jayce": {
+    "orbProfileOverride": "TRANSFORMER",
+    "durability": "SQUISHY",
+    "hpStacking": 1,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 2,
+    "shieldScore": 1,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.65,
+      "MID": 0.35
+    }
+  },
+  "Jhin": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "ADC": 1
+    }
+  },
+  "Jinx": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "MID": 0.01,
+      "ADC": 0.99
+    }
+  },
+  "Kaisa": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 0,
+    "ccReliability": "NONE",
+    "mobilityScore": 3,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 0,
+    "earlyJgThreat": null,
+    "damageProfile": "HYBRID",
+    "roleWeights": {
+      "MID": 0.05,
+      "ADC": 0.95
+    }
+  },
+  "Kalista": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "ADC": 1
+    }
+  },
+  "Karma": {
+    "durability": "SQUISHY",
+    "hpStacking": 1,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 2,
+    "shieldScore": 3,
+    "healingScore": 1,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "TOP": 0.06,
+      "MID": 0.16,
+      "SUPPORT": 0.78
+    }
+  },
+  "Karthus": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 0,
+    "ccReliability": "NONE",
+    "mobilityScore": 0,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 0,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "JUNGLE": 0.78,
+      "MID": 0.08,
+      "ADC": 0.14
+    }
+  },
+  "Kassadin": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "MID": 1
+    }
+  },
+  "Katarina": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "MID": 1
+    }
+  },
+  "Kayle": {
+    "orbProfileOverride": "KAYLE_SCALING",
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 0,
+    "ccReliability": "NONE",
+    "mobilityScore": 2,
+    "shieldScore": 1,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "HYBRID",
+    "roleWeights": {
+      "TOP": 0.85,
+      "MID": 0.15
+    }
+  },
+  "Kayn": {
+    "orbProfileOverride": "RED",
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 3,
+    "shieldScore": 0,
+    "healingScore": 2,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 1,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.02,
+      "JUNGLE": 0.98
+    }
+  },
+  "Kennen": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "TOP": 1
+    }
+  },
+  "Khazix": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 0,
+    "ccReliability": "NONE",
+    "mobilityScore": 3,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 3,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.02,
+      "JUNGLE": 0.98
+    }
+  },
+  "Kindred": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 1,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "JUNGLE": 1
+    }
+  },
+  "Kled": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 1
+    }
+  },
+  "KogMaw": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "ADC": 1
+    }
+  },
+  "KSante": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 1
+    }
+  },
+  "Leblanc": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 1
+    }
+  },
+  "LeeSin": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 2,
+    "ccReliability": "POINT_AND_CLICK",
+    "mobilityScore": 3,
+    "shieldScore": 2,
+    "healingScore": 1,
+    "gankSetupScore": 2,
+    "earlyJgThreat": 3,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.08,
+      "JUNGLE": 0.92
+    }
+  },
+  "Leona": {
+    "durability": "TANK",
+    "hpStacking": 2,
+    "armorStacking": 3,
+    "hardCcScore": 3,
+    "ccReliability": "POINT_AND_CLICK",
+    "mobilityScore": 1,
+    "shieldScore": 1,
+    "healingScore": 0,
+    "gankSetupScore": 3,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "TOP": 0.01,
+      "SUPPORT": 0.99
+    }
+  },
+  "Lillia": {
+    "orbProfileOverride": "RED",
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 3,
+    "shieldScore": 0,
+    "healingScore": 2,
+    "gankSetupScore": 2,
+    "earlyJgThreat": 2,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "TOP": 0.07,
+      "JUNGLE": 0.93
+    }
+  },
+  "Lissandra": {
+    "durability": "SQUISHY",
+    "hpStacking": 1,
+    "armorStacking": 1,
+    "hardCcScore": 3,
+    "ccReliability": "POINT_AND_CLICK",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 3,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 0.94,
+      "SUPPORT": 0.06
+    }
+  },
+  "Locke": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "JUNGLE": 0.3,
+      "MID": 0.7
+    }
+  },
+  "Lucian": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "ADC": 1
+    }
+  },
+  "Lulu": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 3,
+    "ccReliability": "POINT_AND_CLICK",
+    "mobilityScore": 1,
+    "shieldScore": 3,
+    "healingScore": 1,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "MID": 0.03,
+      "SUPPORT": 0.97
+    }
+  },
+  "Lux": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 0,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 0.55,
+      "SUPPORT": 0.45
+    }
+  },
+  "Malphite": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.15,
+      "MID": 0.55,
+      "SUPPORT": 0.3
+    }
+  },
+  "Malzahar": {
+    "durability": "SQUISHY",
+    "hpStacking": 1,
+    "armorStacking": 0,
+    "hardCcScore": 3,
+    "ccReliability": "POINT_AND_CLICK",
+    "mobilityScore": 0,
+    "shieldScore": 1,
+    "healingScore": 0,
+    "gankSetupScore": 3,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "TOP": 0.05,
+      "MID": 0.95
+    }
+  },
+  "Maokai": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 2,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "JUNGLE": 0.7,
+      "SUPPORT": 0.3
+    }
+  },
+  "MasterYi": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "JUNGLE": 1
+    }
+  },
+  "Mel": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 0.7,
+      "SUPPORT": 0.3
+    }
+  },
+  "Milio": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "SUPPORT": 1
+    }
+  },
+  "MissFortune": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "ADC": 1
+    }
+  },
+  "MonkeyKing": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 2,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 2,
+    "shieldScore": 1,
+    "healingScore": 2,
+    "gankSetupScore": 2,
+    "earlyJgThreat": 3,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.35,
+      "JUNGLE": 0.65
+    }
+  },
+  "Mordekaiser": {
+    "durability": "BRUISER",
+    "hpStacking": 3,
+    "armorStacking": 2,
+    "hardCcScore": 2,
+    "ccReliability": "POINT_AND_CLICK",
+    "mobilityScore": 0,
+    "shieldScore": 3,
+    "healingScore": 2,
+    "gankSetupScore": 2,
+    "earlyJgThreat": 1,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "TOP": 0.88,
+      "JUNGLE": 0.12
+    }
+  },
+  "Morgana": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "SUPPORT": 1
+    }
+  },
+  "Naafiri": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "MID": 1
+    }
+  },
+  "Nami": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "SUPPORT": 1
+    }
+  },
+  "Nasus": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 1
+    }
+  },
+  "Nautilus": {
+    "durability": "TANK",
+    "hpStacking": 2,
+    "armorStacking": 3,
+    "hardCcScore": 3,
+    "ccReliability": "POINT_AND_CLICK",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 3,
+    "earlyJgThreat": 1,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "TOP": 0.02,
+      "JUNGLE": 0.04,
+      "SUPPORT": 0.94
+    }
+  },
+  "Neeko": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 0.7,
+      "SUPPORT": 0.3
+    }
+  },
+  "Nidalee": {
+    "orbProfileOverride": "TRANSFORMER",
+    "durability": "SQUISHY",
+    "hpStacking": 1,
+    "armorStacking": 0,
+    "hardCcScore": 0,
+    "ccReliability": "NONE",
+    "mobilityScore": 3,
+    "shieldScore": 0,
+    "healingScore": 2,
+    "gankSetupScore": 0,
+    "earlyJgThreat": 3,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "JUNGLE": 0.95,
+      "SUPPORT": 0.05
+    }
+  },
+  "Nilah": {
+    "orbProfileOverride": "RED",
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 2,
+    "shieldScore": 2,
+    "healingScore": 2,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.02,
+      "ADC": 0.98
+    }
+  },
+  "Nocturne": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 2,
+    "shieldScore": 1,
+    "healingScore": 1,
+    "gankSetupScore": 2,
+    "earlyJgThreat": 3,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.05,
+      "JUNGLE": 0.92,
+      "MID": 0.03
+    }
+  },
+  "Nunu": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "JUNGLE": 1
+    }
+  },
+  "Olaf": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 1
+    }
+  },
+  "Orianna": {
+    "durability": "SQUISHY",
+    "hpStacking": 1,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 0.96,
+      "SUPPORT": 0.04
+    }
+  },
+  "Ornn": {
+    "durability": "TANK",
+    "hpStacking": 3,
+    "armorStacking": 3,
+    "hardCcScore": 3,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 3,
+    "earlyJgThreat": null,
+    "damageProfile": "HYBRID",
+    "roleWeights": {
+      "TOP": 0.97,
+      "SUPPORT": 0.03
+    }
+  },
+  "Pantheon": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 2,
+    "ccReliability": "POINT_AND_CLICK",
+    "mobilityScore": 2,
+    "shieldScore": 2,
+    "healingScore": 1,
+    "gankSetupScore": 3,
+    "earlyJgThreat": 3,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.35,
+      "JUNGLE": 0.2,
+      "MID": 0.15,
+      "SUPPORT": 0.3
+    }
+  },
+  "Poppy": {
+    "durability": "TANK",
+    "hpStacking": 3,
+    "armorStacking": 3,
+    "hardCcScore": 3,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 2,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 3,
+    "earlyJgThreat": 3,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.35,
+      "JUNGLE": 0.25,
+      "SUPPORT": 0.4
+    }
+  },
+  "Pyke": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 3,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 3,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "MID": 0.04,
+      "SUPPORT": 0.96
+    }
+  },
+  "Qiyana": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "MID": 1
+    }
+  },
+  "Quinn": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "TOP": 1
+    }
+  },
+  "Rakan": {
+    "orbProfileOverride": "RED",
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 3,
+    "shieldScore": 2,
+    "healingScore": 1,
+    "gankSetupScore": 3,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "MID": 0.02,
+      "SUPPORT": 0.98
+    }
+  },
+  "Rammus": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "JUNGLE": 1
+    }
+  },
+  "RekSai": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "JUNGLE": 1
+    }
+  },
+  "Rell": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "SUPPORT": 1
+    }
+  },
+  "Renata": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "SUPPORT": 1
+    }
+  },
+  "Renekton": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 1
+    }
+  },
+  "Rengar": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.3,
+      "JUNGLE": 0.7
+    }
+  },
+  "Riven": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 1
+    }
+  },
+  "Rumble": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.3,
+      "MID": 0.7
+    }
+  },
+  "Ryze": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 1
+    }
+  },
+  "Samira": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "ADC": 1
+    }
+  },
+  "Sejuani": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "JUNGLE": 1
+    }
+  },
+  "Senna": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "ADC": 0.7,
+      "SUPPORT": 0.3
+    }
+  },
+  "Seraphine": {
+    "durability": "SQUISHY",
+    "hpStacking": 1,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 2,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "MID": 0.1,
+      "ADC": 0.25,
+      "SUPPORT": 0.65
+    }
+  },
+  "Sett": {
+    "durability": "BRUISER",
+    "hpStacking": 3,
+    "armorStacking": 2,
+    "hardCcScore": 2,
+    "ccReliability": "POINT_AND_CLICK",
+    "mobilityScore": 1,
+    "shieldScore": 3,
+    "healingScore": 1,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.9,
+      "MID": 0.04,
+      "SUPPORT": 0.06
+    }
+  },
+  "Shaco": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 2,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "JUNGLE": 0.7,
+      "SUPPORT": 0.3
+    }
+  },
+  "Shen": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.3,
+      "SUPPORT": 0.7
+    }
+  },
+  "Shyvana": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "JUNGLE": 1
+    }
+  },
+  "Singed": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 1
+    }
+  },
+  "Sion": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 2,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 1
+    }
+  },
+  "Sivir": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "ADC": 1
+    }
+  },
+  "Skarner": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.3,
+      "JUNGLE": 0.7
+    }
+  },
+  "Smolder": {
+    "durability": "SQUISHY",
+    "hpStacking": 1,
+    "armorStacking": 0,
+    "hardCcScore": 0,
+    "ccReliability": "NONE",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 0,
+    "earlyJgThreat": null,
+    "damageProfile": "HYBRID",
+    "roleWeights": {
+      "TOP": 0.07,
+      "MID": 0.18,
+      "ADC": 0.75
+    }
+  },
+  "Sona": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "SUPPORT": 1
+    }
+  },
+  "Soraka": {
+    "durability": "SQUISHY",
+    "hpStacking": 1,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 1,
+    "healingScore": 3,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "TOP": 0.02,
+      "SUPPORT": 0.98
+    }
+  },
+  "Swain": {
+    "durability": "BRUISER",
+    "hpStacking": 3,
+    "armorStacking": 1,
+    "hardCcScore": 2,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 0,
+    "shieldScore": 0,
+    "healingScore": 3,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "TOP": 0.05,
+      "MID": 0.35,
+      "ADC": 0.15,
+      "SUPPORT": 0.45
+    }
+  },
+  "Sylas": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.3,
+      "MID": 0.7
+    }
+  },
+  "Syndra": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 0,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 0.96,
+      "ADC": 0.04
+    }
+  },
+  "TahmKench": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 2,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.3,
+      "SUPPORT": 0.7
+    }
+  },
+  "Taliyah": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 1,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "JUNGLE": 0.7,
+      "MID": 0.3
+    }
+  },
+  "Talon": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "JUNGLE": 1
+    }
+  },
+  "Taric": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "MID": 0.7,
+      "SUPPORT": 0.3
+    }
+  },
+  "Teemo": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": 1,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "TOP": 0.15,
+      "JUNGLE": 0.55,
+      "SUPPORT": 0.3
+    }
+  },
+  "Thresh": {
+    "orbProfileOverride": "BLUE",
+    "durability": "TANK",
+    "hpStacking": 2,
+    "armorStacking": 2,
+    "hardCcScore": 2,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 3,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "TOP": 0.01,
+      "SUPPORT": 0.99
+    }
+  },
+  "Tristana": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "MID": 0.3,
+      "ADC": 0.7
+    }
+  },
+  "Trundle": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 2,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.3,
+      "JUNGLE": 0.7
+    }
+  },
+  "Tryndamere": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 1
+    }
+  },
+  "TwistedFate": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.15,
+      "MID": 0.3,
+      "ADC": 0.55
+    }
+  },
+  "Twitch": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "ADC": 0.7,
+      "SUPPORT": 0.3
+    }
+  },
+  "Udyr": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.3,
+      "JUNGLE": 0.7
+    }
+  },
+  "Urgot": {
+    "orbProfileOverride": "BLUE",
+    "durability": "BRUISER",
+    "hpStacking": 3,
+    "armorStacking": 2,
+    "hardCcScore": 2,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.97,
+      "MID": 0.03
+    }
+  },
+  "Varus": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "ADC": 1
+    }
+  },
+  "Vayne": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.3,
+      "ADC": 0.7
+    }
+  },
+  "Veigar": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 0.7,
+      "SUPPORT": 0.3
+    }
+  },
+  "Velkoz": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 0.7,
+      "SUPPORT": 0.3
+    }
+  },
+  "Vex": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 1
+    }
+  },
+  "Vi": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "JUNGLE": 1
+    }
+  },
+  "Viego": {
+    "durability": "BRUISER",
+    "hpStacking": 1,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 2,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.03,
+      "JUNGLE": 0.92,
+      "MID": 0.05
+    }
+  },
+  "Viktor": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 1
+    }
+  },
+  "Vladimir": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "TOP": 0.3,
+      "MID": 0.7
+    }
+  },
+  "Volibear": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.3,
+      "JUNGLE": 0.7
+    }
+  },
+  "Warwick": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.3,
+      "JUNGLE": 0.7
+    }
+  },
+  "Xayah": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "ADC": 1
+    }
+  },
+  "Xerath": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 0.7,
+      "SUPPORT": 0.3
+    }
+  },
+  "XinZhao": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "JUNGLE": 1
+    }
+  },
+  "Yasuo": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 3,
+    "shieldScore": 2,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.25,
+      "MID": 0.65,
+      "ADC": 0.1
+    }
+  },
+  "Yone": {
+    "durability": "SQUISHY",
+    "hpStacking": 1,
+    "armorStacking": 1,
+    "hardCcScore": 2,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 3,
+    "shieldScore": 2,
+    "healingScore": 2,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "HYBRID",
+    "roleWeights": {
+      "TOP": 0.38,
+      "MID": 0.62
+    }
+  },
+  "Yorick": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 2,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 1
+    }
+  },
+  "Yunara": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "ADC": 1
+    }
+  },
+  "Yuumi": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "SUPPORT": 1
+    }
+  },
+  "Zaahen": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 2,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.7,
+      "JUNGLE": 0.3
+    }
+  },
+  "Zac": {
+    "durability": "BRUISER",
+    "hpStacking": 2,
+    "armorStacking": 1,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 2,
+    "shieldScore": 0,
+    "healingScore": 1,
+    "gankSetupScore": 2,
+    "earlyJgThreat": 2,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "TOP": 0.15,
+      "JUNGLE": 0.55,
+      "SUPPORT": 0.3
+    }
+  },
+  "Zed": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 0,
+    "ccReliability": "NONE",
+    "mobilityScore": 3,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": 1,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "JUNGLE": 0.15,
+      "MID": 0.85
+    }
+  },
+  "Zeri": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "ADC": 1
+    }
+  },
+  "Ziggs": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AD",
+    "roleWeights": {
+      "MID": 0.3,
+      "ADC": 0.7
+    }
+  },
+  "Zilean": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "SUPPORT": 1
+    }
+  },
+  "Zoe": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 1,
+    "ccReliability": "SKILLSHOT",
+    "mobilityScore": 1,
+    "shieldScore": 0,
+    "healingScore": 0,
+    "gankSetupScore": 1,
+    "earlyJgThreat": null,
+    "damageProfile": "AP",
+    "roleWeights": {
+      "MID": 1
+    }
+  },
+  "Zyra": {
+    "durability": "SQUISHY",
+    "hpStacking": 0,
+    "armorStacking": 0,
+    "hardCcScore": 2,
+    "ccReliability": "RELIABLE",
+    "mobilityScore": 1,
+    "shieldScore": 2,
+    "healingScore": 0,
+    "gankSetupScore": 2,
+    "earlyJgThreat": null,
+    "damageProfile": "UTILITY",
+    "roleWeights": {
+      "SUPPORT": 1
+    }
+  }
+}
