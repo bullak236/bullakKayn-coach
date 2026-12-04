@@ -46,8 +46,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 0.3,
-      "MID": 0.7
+      "TOP": 0.45,
+      "MID": 0.92
     }
   },
   "Akshan": {
@@ -63,7 +63,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "MID": 1
+      "MID": 0.95
     }
   },
   "Alistar": {
@@ -79,7 +79,7 @@
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
     "roleWeights": {
-      "SUPPORT": 1
+      "SUPPORT": 0.95
     }
   },
   "Ambessa": {
@@ -95,7 +95,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 1
+      "TOP": 0.95
     }
   },
   "Amumu": {
@@ -128,7 +128,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "MID": 1
+      "MID": 0.95
     }
   },
   "Annie": {
@@ -144,7 +144,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "MID": 1
+      "MID": 0.95
     }
   },
   "Aphelios": {
@@ -160,7 +160,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "ADC": 1
+      "ADC": 0.95
     }
   },
   "Ashe": {
@@ -176,8 +176,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "ADC": 0.7,
-      "SUPPORT": 0.3
+      "ADC": 0.92,
+      "SUPPORT": 0.45
     }
   },
   "AurelionSol": {
@@ -193,7 +193,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "MID": 1
+      "MID": 0.95
     }
   },
   "Aurora": {
@@ -209,8 +209,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "TOP": 0.3,
-      "MID": 0.7
+      "TOP": 0.45,
+      "MID": 0.92
     }
   },
   "Azir": {
@@ -226,7 +226,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "MID": 1
+      "MID": 0.95
     }
   },
   "Bard": {
@@ -242,7 +242,7 @@
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
     "roleWeights": {
-      "SUPPORT": 1
+      "SUPPORT": 0.95
     }
   },
   "Belveth": {
@@ -258,7 +258,7 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "JUNGLE": 1
+      "JUNGLE": 0.95
     }
   },
   "Blitzcrank": {
@@ -274,7 +274,7 @@
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
     "roleWeights": {
-      "SUPPORT": 1
+      "SUPPORT": 0.95
     }
   },
   "Brand": {
@@ -290,9 +290,9 @@
     "earlyJgThreat": 1,
     "damageProfile": "AP",
     "roleWeights": {
-      "JUNGLE": 0.55,
-      "MID": 0.3,
-      "SUPPORT": 0.15
+      "JUNGLE": 0.45,
+      "MID": 0.35,
+      "SUPPORT": 0.85
     }
   },
   "Braum": {
@@ -308,7 +308,7 @@
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
     "roleWeights": {
-      "SUPPORT": 1
+      "SUPPORT": 0.95
     }
   },
   "Briar": {
@@ -375,7 +375,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "MID": 1
+      "MID": 0.95
     }
   },
   "Chogath": {
@@ -391,7 +391,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 1
+      "TOP": 0.95
     }
   },
   "Corki": {
@@ -407,7 +407,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "MID": 1
+      "MID": 0.95
     }
   },
   "Darius": {
@@ -440,8 +440,8 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "JUNGLE": 0.7,
-      "MID": 0.3
+      "JUNGLE": 0.92,
+      "MID": 0.45
     }
   },
   "Draven": {
@@ -457,7 +457,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "ADC": 1
+      "ADC": 0.95
     }
   },
   "DrMundo": {
@@ -490,8 +490,8 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "JUNGLE": 0.7,
-      "MID": 0.3
+      "JUNGLE": 0.92,
+      "MID": 0.45
     }
   },
   "Elise": {
@@ -559,7 +559,7 @@
     "earlyJgThreat": 1,
     "damageProfile": "AP",
     "roleWeights": {
-      "JUNGLE": 1
+      "JUNGLE": 0.95
     }
   },
   "Fiora": {
@@ -575,7 +575,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 1
+      "TOP": 0.95
     }
   },
   "Fizz": {
@@ -591,7 +591,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "MID": 1
+      "MID": 0.95
     }
   },
   "Galio": {
@@ -607,8 +607,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "MID": 0.7,
-      "SUPPORT": 0.3
+      "MID": 0.92,
+      "SUPPORT": 0.45
     }
   },
   "Gangplank": {
@@ -624,7 +624,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 1
+      "TOP": 0.95
     }
   },
   "Garen": {
@@ -640,7 +640,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 1
+      "TOP": 0.95
     }
   },
   "Gnar": {
@@ -710,8 +710,8 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 0.3,
-      "JUNGLE": 0.7
+      "TOP": 0.92,
+      "JUNGLE": 0.35
     }
   },
   "Hecarim": {
@@ -727,7 +727,7 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "JUNGLE": 1
+      "JUNGLE": 0.95
     }
   },
   "Heimerdinger": {
@@ -743,9 +743,9 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "TOP": 0.15,
+      "TOP": 0.6,
       "MID": 0.55,
-      "SUPPORT": 0.3
+      "SUPPORT": 0.35
     }
   },
   "Hwei": {
@@ -761,8 +761,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "MID": 0.7,
-      "SUPPORT": 0.3
+      "MID": 0.92,
+      "SUPPORT": 0.45
     }
   },
   "Illaoi": {
@@ -778,7 +778,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 1
+      "TOP": 0.95
     }
   },
   "Irelia": {
@@ -794,8 +794,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 0.3,
-      "MID": 0.7
+      "TOP": 0.85,
+      "MID": 0.6
     }
   },
   "Ivern": {
@@ -811,7 +811,7 @@
     "earlyJgThreat": 1,
     "damageProfile": "AP",
     "roleWeights": {
-      "JUNGLE": 1
+      "JUNGLE": 0.95
     }
   },
   "Janna": {
@@ -827,7 +827,7 @@
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
     "roleWeights": {
-      "SUPPORT": 1
+      "SUPPORT": 0.95
     }
   },
   "JarvanIV": {
@@ -861,8 +861,8 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 0.3,
-      "JUNGLE": 0.7
+      "TOP": 0.92,
+      "JUNGLE": 0.4
     }
   },
   "Jayce": {
@@ -896,7 +896,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "ADC": 1
+      "ADC": 0.95
     }
   },
   "Jinx": {
@@ -946,7 +946,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "ADC": 1
+      "ADC": 0.95
     }
   },
   "Karma": {
@@ -998,7 +998,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "MID": 1
+      "MID": 0.95
     }
   },
   "Katarina": {
@@ -1014,7 +1014,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "MID": 1
+      "MID": 0.95
     }
   },
   "Kayle": {
@@ -1066,7 +1066,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "TOP": 1
+      "TOP": 0.95
     }
   },
   "Khazix": {
@@ -1099,7 +1099,7 @@
     "earlyJgThreat": 1,
     "damageProfile": "AP",
     "roleWeights": {
-      "JUNGLE": 1
+      "JUNGLE": 0.95
     }
   },
   "Kled": {
@@ -1115,7 +1115,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 1
+      "TOP": 0.95
     }
   },
   "KogMaw": {
@@ -1131,7 +1131,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "ADC": 1
+      "ADC": 0.95
     }
   },
   "KSante": {
@@ -1147,7 +1147,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 1
+      "TOP": 0.95
     }
   },
   "Leblanc": {
@@ -1163,7 +1163,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "MID": 1
+      "MID": 0.95
     }
   },
   "LeeSin": {
@@ -1248,8 +1248,8 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "JUNGLE": 0.3,
-      "MID": 0.7
+      "JUNGLE": 0.45,
+      "MID": 0.92
     }
   },
   "Lucian": {
@@ -1265,7 +1265,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "ADC": 1
+      "ADC": 0.95
     }
   },
   "Lulu": {
@@ -1315,9 +1315,9 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 0.15,
-      "MID": 0.55,
-      "SUPPORT": 0.3
+      "TOP": 0.9,
+      "MID": 0.25,
+      "SUPPORT": 0.2
     }
   },
   "Malzahar": {
@@ -1350,8 +1350,9 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "JUNGLE": 0.7,
-      "SUPPORT": 0.3
+      "TOP": 0.2,
+      "JUNGLE": 0.55,
+      "SUPPORT": 0.8
     }
   },
   "MasterYi": {
@@ -1367,7 +1368,7 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "JUNGLE": 1
+      "JUNGLE": 0.95
     }
   },
   "Mel": {
@@ -1383,8 +1384,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "MID": 0.7,
-      "SUPPORT": 0.3
+      "MID": 0.92,
+      "SUPPORT": 0.45
     }
   },
   "Milio": {
@@ -1400,7 +1401,7 @@
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
     "roleWeights": {
-      "SUPPORT": 1
+      "SUPPORT": 0.95
     }
   },
   "MissFortune": {
@@ -1416,7 +1417,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "ADC": 1
+      "ADC": 0.95
     }
   },
   "MonkeyKing": {
@@ -1466,7 +1467,7 @@
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
     "roleWeights": {
-      "SUPPORT": 1
+      "SUPPORT": 0.95
     }
   },
   "Naafiri": {
@@ -1482,7 +1483,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "MID": 1
+      "MID": 0.95
     }
   },
   "Nami": {
@@ -1498,7 +1499,7 @@
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
     "roleWeights": {
-      "SUPPORT": 1
+      "SUPPORT": 0.95
     }
   },
   "Nasus": {
@@ -1514,7 +1515,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 1
+      "TOP": 0.95
     }
   },
   "Nautilus": {
@@ -1548,8 +1549,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "MID": 0.7,
-      "SUPPORT": 0.3
+      "MID": 0.92,
+      "SUPPORT": 0.45
     }
   },
   "Nidalee": {
@@ -1619,7 +1620,7 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "JUNGLE": 1
+      "JUNGLE": 0.95
     }
   },
   "Olaf": {
@@ -1635,7 +1636,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 1
+      "TOP": 0.95
     }
   },
   "Orianna": {
@@ -1739,7 +1740,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "MID": 1
+      "MID": 0.95
     }
   },
   "Quinn": {
@@ -1755,7 +1756,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "TOP": 1
+      "TOP": 0.95
     }
   },
   "Rakan": {
@@ -1789,7 +1790,7 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "JUNGLE": 1
+      "JUNGLE": 0.95
     }
   },
   "RekSai": {
@@ -1805,7 +1806,7 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "JUNGLE": 1
+      "JUNGLE": 0.95
     }
   },
   "Rell": {
@@ -1821,7 +1822,7 @@
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
     "roleWeights": {
-      "SUPPORT": 1
+      "SUPPORT": 0.95
     }
   },
   "Renata": {
@@ -1837,7 +1838,7 @@
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
     "roleWeights": {
-      "SUPPORT": 1
+      "SUPPORT": 0.95
     }
   },
   "Renekton": {
@@ -1853,7 +1854,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 1
+      "TOP": 0.95
     }
   },
   "Rengar": {
@@ -1869,8 +1870,8 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 0.3,
-      "JUNGLE": 0.7
+      "TOP": 0.45,
+      "JUNGLE": 0.92
     }
   },
   "Riven": {
@@ -1886,7 +1887,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 1
+      "TOP": 0.95
     }
   },
   "Rumble": {
@@ -1902,8 +1903,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 0.3,
-      "MID": 0.7
+      "TOP": 0.92,
+      "MID": 0.35
     }
   },
   "Ryze": {
@@ -1919,7 +1920,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "MID": 1
+      "MID": 0.95
     }
   },
   "Samira": {
@@ -1935,7 +1936,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "ADC": 1
+      "ADC": 0.95
     }
   },
   "Sejuani": {
@@ -1951,7 +1952,7 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "JUNGLE": 1
+      "JUNGLE": 0.95
     }
   },
   "Senna": {
@@ -1967,8 +1968,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "ADC": 0.7,
-      "SUPPORT": 0.3
+      "ADC": 0.35,
+      "SUPPORT": 0.92
     }
   },
   "Seraphine": {
@@ -2020,8 +2021,8 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "JUNGLE": 0.7,
-      "SUPPORT": 0.3
+      "JUNGLE": 0.92,
+      "SUPPORT": 0.45
     }
   },
   "Shen": {
@@ -2037,8 +2038,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 0.3,
-      "SUPPORT": 0.7
+      "TOP": 0.92,
+      "SUPPORT": 0.35
     }
   },
   "Shyvana": {
@@ -2054,7 +2055,7 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "JUNGLE": 1
+      "JUNGLE": 0.95
     }
   },
   "Singed": {
@@ -2070,7 +2071,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 1
+      "TOP": 0.95
     }
   },
   "Sion": {
@@ -2086,7 +2087,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 1
+      "TOP": 0.95
     }
   },
   "Sivir": {
@@ -2102,7 +2103,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "ADC": 1
+      "ADC": 0.95
     }
   },
   "Skarner": {
@@ -2118,8 +2119,8 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 0.3,
-      "JUNGLE": 0.7
+      "TOP": 0.45,
+      "JUNGLE": 0.92
     }
   },
   "Smolder": {
@@ -2153,7 +2154,7 @@
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
     "roleWeights": {
-      "SUPPORT": 1
+      "SUPPORT": 0.95
     }
   },
   "Soraka": {
@@ -2205,8 +2206,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 0.3,
-      "MID": 0.7
+      "TOP": 0.45,
+      "MID": 0.92
     }
   },
   "Syndra": {
@@ -2239,8 +2240,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 0.3,
-      "SUPPORT": 0.7
+      "TOP": 0.65,
+      "SUPPORT": 0.6
     }
   },
   "Taliyah": {
@@ -2256,8 +2257,8 @@
     "earlyJgThreat": 1,
     "damageProfile": "AP",
     "roleWeights": {
-      "JUNGLE": 0.7,
-      "MID": 0.3
+      "JUNGLE": 0.92,
+      "MID": 0.45
     }
   },
   "Talon": {
@@ -2273,7 +2274,7 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "JUNGLE": 1
+      "JUNGLE": 0.95
     }
   },
   "Taric": {
@@ -2289,8 +2290,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "MID": 0.7,
-      "SUPPORT": 0.3
+      "TOP": 0.05,
+      "SUPPORT": 0.95
     }
   },
   "Teemo": {
@@ -2306,9 +2307,9 @@
     "earlyJgThreat": 1,
     "damageProfile": "AP",
     "roleWeights": {
-      "TOP": 0.15,
-      "JUNGLE": 0.55,
-      "SUPPORT": 0.3
+      "TOP": 0.9,
+      "JUNGLE": 0.25,
+      "SUPPORT": 0.2
     }
   },
   "Thresh": {
@@ -2342,8 +2343,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "MID": 0.3,
-      "ADC": 0.7
+      "MID": 0.45,
+      "ADC": 0.92
     }
   },
   "Trundle": {
@@ -2359,8 +2360,8 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 0.3,
-      "JUNGLE": 0.7
+      "TOP": 0.45,
+      "JUNGLE": 0.92
     }
   },
   "Tryndamere": {
@@ -2376,7 +2377,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 1
+      "TOP": 0.95
     }
   },
   "TwistedFate": {
@@ -2392,9 +2393,9 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 0.15,
-      "MID": 0.3,
-      "ADC": 0.55
+      "TOP": 0.25,
+      "MID": 0.92,
+      "ADC": 0.2
     }
   },
   "Twitch": {
@@ -2410,8 +2411,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "ADC": 0.7,
-      "SUPPORT": 0.3
+      "ADC": 0.92,
+      "SUPPORT": 0.45
     }
   },
   "Udyr": {
@@ -2427,8 +2428,8 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 0.3,
-      "JUNGLE": 0.7
+      "TOP": 0.45,
+      "JUNGLE": 0.92
     }
   },
   "Urgot": {
@@ -2462,7 +2463,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "ADC": 1
+      "ADC": 0.95
     }
   },
   "Vayne": {
@@ -2478,8 +2479,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 0.3,
-      "ADC": 0.7
+      "TOP": 0.45,
+      "ADC": 0.92
     }
   },
   "Veigar": {
@@ -2495,8 +2496,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "MID": 0.7,
-      "SUPPORT": 0.3
+      "MID": 0.92,
+      "SUPPORT": 0.45
     }
   },
   "Velkoz": {
@@ -2512,8 +2513,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "MID": 0.7,
-      "SUPPORT": 0.3
+      "MID": 0.58,
+      "SUPPORT": 0.78
     }
   },
   "Vex": {
@@ -2529,7 +2530,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "MID": 1
+      "MID": 0.95
     }
   },
   "Vi": {
@@ -2545,7 +2546,7 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "JUNGLE": 1
+      "JUNGLE": 0.95
     }
   },
   "Viego": {
@@ -2579,7 +2580,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "MID": 1
+      "MID": 0.95
     }
   },
   "Vladimir": {
@@ -2595,8 +2596,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "TOP": 0.3,
-      "MID": 0.7
+      "TOP": 0.45,
+      "MID": 0.92
     }
   },
   "Volibear": {
@@ -2612,8 +2613,8 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 0.3,
-      "JUNGLE": 0.7
+      "TOP": 0.45,
+      "JUNGLE": 0.92
     }
   },
   "Warwick": {
@@ -2629,8 +2630,8 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 0.3,
-      "JUNGLE": 0.7
+      "TOP": 0.45,
+      "JUNGLE": 0.92
     }
   },
   "Xayah": {
@@ -2646,7 +2647,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "ADC": 1
+      "ADC": 0.95
     }
   },
   "Xerath": {
@@ -2662,8 +2663,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "MID": 0.7,
-      "SUPPORT": 0.3
+      "MID": 0.6,
+      "SUPPORT": 0.8
     }
   },
   "XinZhao": {
@@ -2679,7 +2680,7 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "JUNGLE": 1
+      "JUNGLE": 0.95
     }
   },
   "Yasuo": {
@@ -2730,7 +2731,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 1
+      "TOP": 0.95
     }
   },
   "Yunara": {
@@ -2746,7 +2747,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "ADC": 1
+      "ADC": 0.95
     }
   },
   "Yuumi": {
@@ -2762,7 +2763,7 @@
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
     "roleWeights": {
-      "SUPPORT": 1
+      "SUPPORT": 0.95
     }
   },
   "Zaahen": {
@@ -2778,8 +2779,8 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 0.7,
-      "JUNGLE": 0.3
+      "TOP": 0.92,
+      "JUNGLE": 0.45
     }
   },
   "Zac": {
@@ -2795,9 +2796,9 @@
     "earlyJgThreat": 2,
     "damageProfile": "AD",
     "roleWeights": {
-      "TOP": 0.15,
-      "JUNGLE": 0.55,
-      "SUPPORT": 0.3
+      "TOP": 0.2,
+      "JUNGLE": 0.92,
+      "SUPPORT": 0.45
     }
   },
   "Zed": {
@@ -2830,7 +2831,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "ADC": 1
+      "ADC": 0.95
     }
   },
   "Ziggs": {
@@ -2846,8 +2847,8 @@
     "earlyJgThreat": null,
     "damageProfile": "AD",
     "roleWeights": {
-      "MID": 0.3,
-      "ADC": 0.7
+      "MID": 0.68,
+      "ADC": 0.72
     }
   },
   "Zilean": {
@@ -2863,7 +2864,7 @@
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
     "roleWeights": {
-      "SUPPORT": 1
+      "SUPPORT": 0.95
     }
   },
   "Zoe": {
@@ -2879,7 +2880,7 @@
     "earlyJgThreat": null,
     "damageProfile": "AP",
     "roleWeights": {
-      "MID": 1
+      "MID": 0.95
     }
   },
   "Zyra": {
@@ -2895,7 +2896,7 @@
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
     "roleWeights": {
-      "SUPPORT": 1
+      "SUPPORT": 0.95
     }
   }
 }

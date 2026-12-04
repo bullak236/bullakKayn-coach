@@ -99,6 +99,7 @@ export class LcuStateMachine {
         gameflowPhase: 'ChampSelect',
         draft: this.snapshot.draft ?? {
           mapSide: null,
+          localPlayerRole: null,
           enemyChampionIds: [],
           allies: [],
         },

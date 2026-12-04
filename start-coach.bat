@@ -1,19 +1,51 @@
 @echo off
 setlocal
-title BullakKayn Coach (Local Server)
+title BullakKayn Coach v1.2.0 (Local Server)
 cd /d "%~dp0"
 
 echo ============================================================
-echo   BULLAKKAYN COACH — Modo Produccion Liviano (Windows)
+echo   BULLAKKAYN COACH v1.2.0 - Asistente Local para Windows
 echo ============================================================
 echo.
 
+REM 1. Verificar si Node.js esta instalado
+where node >nul 2>nul
+if errorlevel 1 (
+  echo [ATENCION] No se encontro Node.js instalado en esta PC.
+  echo.
+  echo Para usar BullakKayn Coach segui estos pasos ^(solo se hace una vez^):
+  echo   1. Entra a: https://nodejs.org
+  echo   2. Descarga el boton verde que dice "LTS" ^(Recomendado^).
+  echo   3. Abri el instalador y apreta "Siguiente -> Siguiente -> Instalar".
+  echo   4. Cuando termine, volve a hacer doble clic en start-coach.bat.
+  echo.
+  pause
+  exit /b 1
+)
+
+REM 2. Primera ejecucion: instalar dependencias si no existe node_modules
+if not exist "node_modules\" (
+  echo Primera instalacion detectada: descargando librerias ^(solo pasa una vez^)...
+  echo Esto puede tardar entre 1 y 2 minutos segun tu internet.
+  echo.
+  call npm install
+  if errorlevel 1 (
+    echo.
+    echo [ERROR] No se pudieron descargar las librerias. Revisa tu conexion a internet e intenta de nuevo.
+    pause
+    exit /b 1
+  )
+  echo.
+)
+
+REM 3. Compilar modo produccion liviano si no existe .next\standalone\server.js
 if not exist ".next\standalone\server.js" (
-  echo [1/2] Compilando version standalone por unica vez...
+  echo Preparando la aplicacion por primera vez...
+  echo.
   call npm run build
   if errorlevel 1 (
     echo.
-    echo [ERROR] Fallo la compilacion inicial. Revisa que Node.js este instalado.
+    echo [ERROR] Fallo la preparacion inicial de la aplicacion.
     pause
     exit /b 1
   )
@@ -24,8 +56,8 @@ set "PORT=3000"
 set "HOSTNAME=127.0.0.1"
 set "KAYN_DATA_DIR=%~dp0data"
 
-echo Iniciando servidor local en http://127.0.0.1:3000 ...
-echo IMPORTANTE: Al cerrar esta ventana (o presionar Ctrl+C) se detiene
+echo Iniciando BullakKayn Coach en http://127.0.0.1:3000 ...
+echo IMPORTANTE: Al cerrar esta ventana ^(o presionar Ctrl+C^) se detiene
 echo             el servidor inmediatamente y se libera toda la memoria RAM.
 echo.
 

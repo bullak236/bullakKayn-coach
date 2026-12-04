@@ -22,6 +22,30 @@ const ALLY_NON_JUNGLE_ROLES: readonly Role[] = [
   'SUPPORT',
 ] as const;
 
+export interface PartialPickCandidate {
+  championId: number;
+  key: string;
+  roles?: readonly Role[];
+  attackRange?: number;
+}
+
+export type RoleWeightsMap = Readonly<
+  Record<
+    string,
+    Pick<ChampionTacticalTags, 'roleWeights'> & Partial<ChampionTacticalTags>
+  >
+>;
+
+export interface PartialRoleSlotAssignment {
+  championId: number;
+  roleLockedByUser: boolean;
+}
+
+export type PartialRoleAssignmentMap = Record<
+  Role,
+  PartialRoleSlotAssignment | null
+>;
+
 const championMapCache = new WeakMap<
   readonly ChampionStaticData[],
   ReadonlyMap<number, ChampionStaticData>
@@ -40,6 +64,163 @@ function getChampionByIdMap(
   return built;
 }
 
+/**
+ * Pure injective role solver for partial or full drafts (1..5 champions).
+ * Maximizes sum of roleWeights over P(|availableRoles|, k) <= 120 permutations (< 0.1ms),
+ * strictly honoring user-locked roles indexed by championId and leaving unfilled roles null.
+ */
+export function resolvePartialRoles(
+  picks: readonly PartialPickCandidate[],
+  tagsMap: RoleWeightsMap,
+  lockedRolesByChampId: Readonly<Record<number, Role>> = {},
+  availableRoles: readonly Role[] = ALL_ROLES
+): PartialRoleAssignmentMap {
+  const result: PartialRoleAssignmentMap = {
+    TOP: null,
+    JUNGLE: null,
+    MID: null,
+    ADC: null,
+    SUPPORT: null,
+  };
+
+  if (picks.length === 0 || availableRoles.length === 0) {
+    return result;
+  }
+
+  // Deduplicate picks by championId and cap at availableRoles.length
+  const uniquePicks: PartialPickCandidate[] = [];
+  const seenIds = new Set<number>();
+  for (const pick of picks) {
+    if (
+      pick.championId > 0 &&
+      !seenIds.has(pick.championId) &&
+      uniquePicks.length < availableRoles.length
+    ) {
+      seenIds.add(pick.championId);
+      uniquePicks.push(pick);
+    }
+  }
+
+  if (uniquePicks.length === 0) {
+    return result;
+  }
+
+  const allowedRoleSet = new Set<Role>(availableRoles);
+  const usedLockedRoles = new Set<Role>();
+  const fixedRoleByIndex = new Array<Role | null>(uniquePicks.length).fill(
+    null
+  );
+  const unlockedPickIndices: number[] = [];
+
+  uniquePicks.forEach((pick, idx) => {
+    const requestedLock = lockedRolesByChampId[pick.championId];
+    if (
+      requestedLock &&
+      allowedRoleSet.has(requestedLock) &&
+      !usedLockedRoles.has(requestedLock)
+    ) {
+      usedLockedRoles.add(requestedLock);
+      fixedRoleByIndex[idx] = requestedLock;
+    } else {
+      unlockedPickIndices.push(idx);
+    }
+  });
+
+  const remainingRoles = availableRoles.filter((r) => !usedLockedRoles.has(r));
+
+  let bestRoles: Role[] | null = null;
+  let bestScore = -Infinity;
+
+  const workingRoles: Role[] = fixedRoleByIndex.map(
+    (locked) => locked ?? remainingRoles[0] ?? 'TOP'
+  );
+  const usedRemainingIdx = new Array<boolean>(remainingRoles.length).fill(
+    false
+  );
+
+  function search(depth: number) {
+    if (depth === unlockedPickIndices.length) {
+      let score = 0;
+      for (let i = 0; i < uniquePicks.length; i++) {
+        const pick = uniquePicks[i]!;
+        const role = workingRoles[i]!;
+        const tagEntry = tagsMap[pick.key];
+        score += computePartialRoleAffinity(pick, tagEntry, role, i);
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        bestRoles = workingRoles.slice();
+      }
+      return;
+    }
+
+    const pickIdx = unlockedPickIndices[depth]!;
+    for (let rIdx = 0; rIdx < remainingRoles.length; rIdx++) {
+      if (usedRemainingIdx[rIdx]) continue;
+      usedRemainingIdx[rIdx] = true;
+      workingRoles[pickIdx] = remainingRoles[rIdx]!;
+      search(depth + 1);
+      usedRemainingIdx[rIdx] = false;
+    }
+  }
+
+  search(0);
+
+  const chosen = bestRoles ?? workingRoles;
+  uniquePicks.forEach((pick, idx) => {
+    const role = chosen[idx]!;
+    result[role] = {
+      championId: pick.championId,
+      roleLockedByUser: fixedRoleByIndex[idx] !== null,
+    };
+  });
+
+  return result;
+}
+
+function computePartialRoleAffinity(
+  pick: PartialPickCandidate,
+  tags:
+    | (Pick<ChampionTacticalTags, 'roleWeights'> & Partial<ChampionTacticalTags>)
+    | undefined,
+  role: Role,
+  pickIndex: number
+): number {
+  const explicit = tags?.roleWeights?.[role];
+  if (explicit !== undefined && explicit > 0) {
+    return explicit + (5 - pickIndex) * 1e-6;
+  }
+
+  let fallback = 0.001;
+  if (pick.roles?.includes(role)) {
+    fallback += 0.08;
+  }
+  if (role === 'JUNGLE' && tags?.earlyJgThreat !== undefined && tags.earlyJgThreat !== null) {
+    fallback += 0.025;
+  } else if (
+    role === 'ADC' &&
+    (pick.attackRange ?? 0) >= 450 &&
+    tags?.damageProfile === 'AD'
+  ) {
+    fallback += 0.025;
+  } else if (
+    role === 'SUPPORT' &&
+    (tags?.hardCcScore ?? 0) + (tags?.shieldScore ?? 0) + (tags?.healingScore ?? 0) >= 3
+  ) {
+    fallback += 0.025;
+  } else if (role === 'TOP' && tags?.durability && tags.durability !== 'SQUISHY') {
+    fallback += 0.02;
+  } else if (
+    role === 'MID' &&
+    (tags?.damageProfile === 'AP' || (tags?.mobilityScore ?? 0) >= 2)
+  ) {
+    fallback += 0.02;
+  }
+
+  const roleOrderIdx = ALL_ROLES.indexOf(role);
+  return fallback + (5 - pickIndex) * 1e-5 + (5 - roleOrderIdx) * 1e-6;
+}
+
 export function resolveEnemyRoles(
   enemySlots: readonly [DraftSlot, DraftSlot, DraftSlot, DraftSlot, DraftSlot],
   context: Pick<EngineContext, 'champions' | 'championTags'>
@@ -55,7 +236,6 @@ export function resolveAllyParticipants(
     return [];
   }
 
-  // Kayn occupies JUNGLE on the allied team; allow explicit role override if passed, else infer from non-Jungle pool
   const explicitRoles = new Set(
     allySlots.map((s) => s.role).filter((r): r is Role => Boolean(r))
   );
@@ -92,7 +272,6 @@ function assignOptimalUniqueRoles(
     };
   });
 
-  // Verify no duplicate user-locked roles
   const lockedRoles = new Set<Role>();
   for (const entry of hydratedSlots) {
     const locked = entry.slot.role;
@@ -116,7 +295,6 @@ function assignOptimalUniqueRoles(
   let bestAssignment: Role[] | null = null;
   let bestScore = -Infinity;
 
-  // Single pre-allocated working buffer across at most 5! = 120 permutations
   const workingRoles: Role[] = hydratedSlots.map((e) => e.slot.role ?? 'TOP');
   const usedRoleIdx = new Array<boolean>(remainingRoles.length).fill(false);
 
@@ -126,7 +304,7 @@ function assignOptimalUniqueRoles(
       for (let idx = 0; idx < hydratedSlots.length; idx++) {
         const { champ, tags } = hydratedSlots[idx]!;
         const role = workingRoles[idx]!;
-        score += computeRoleAffinityScore(champ, tags, role, idx);
+        score += computePartialRoleAffinity(champ, tags, role, idx);
       }
 
       if (score > bestScore) {
@@ -165,41 +343,4 @@ function assignOptimalUniqueRoles(
     orbProfile: tags.orbProfileOverride ?? champ.orbProfile,
     tags,
   }));
-}
-
-function computeRoleAffinityScore(
-  champ: ChampionStaticData,
-  tags: ChampionTacticalTags,
-  role: Role,
-  slotIndex: number
-): number {
-  const explicit = tags.roleWeights[role];
-  if (explicit !== undefined && explicit > 0) {
-    // Slight deterministic tie-break favoring higher primary base weight & earlier slot order
-    return explicit + (5 - slotIndex) * 1e-6;
-  }
-
-  // Deterministic fallback when champion has no explicit weight for a leftover role
-  let fallback = 0.001;
-  if (champ.roles.includes(role)) {
-    fallback += 0.04;
-  }
-
-  if (role === 'JUNGLE' && tags.earlyJgThreat !== null) {
-    fallback += 0.025;
-  } else if (role === 'ADC' && champ.attackRange >= 450 && tags.damageProfile === 'AD') {
-    fallback += 0.025;
-  } else if (
-    role === 'SUPPORT' &&
-    tags.hardCcScore + tags.shieldScore + tags.healingScore >= 3
-  ) {
-    fallback += 0.025;
-  } else if (role === 'TOP' && tags.durability !== 'SQUISHY') {
-    fallback += 0.02;
-  } else if (role === 'MID' && (tags.damageProfile === 'AP' || tags.mobilityScore >= 2)) {
-    fallback += 0.02;
-  }
-
-  const roleOrderIdx = ALL_ROLES.indexOf(role);
-  return fallback + (5 - slotIndex) * 1e-5 + (5 - roleOrderIdx) * 1e-6;
 }

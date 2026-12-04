@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
   DataFreshness,
   DraftAnalysisResult,
@@ -11,6 +11,13 @@ import type {
   OtpStatsApiResponse,
   Role,
 } from '@/engine/types';
+import {
+  ALL_ROLES,
+  resolvePartialRoles,
+  type PartialPickCandidate,
+  type RoleWeightsMap,
+} from '@/engine/roleResolver';
+import { BrandFooter } from '@/components/BrandFooter';
 import type { ChampionPickerOption } from '@/components/ChampionPicker';
 import {
   DraftInputPanel,
@@ -27,7 +34,7 @@ import {
   TacticalHeader,
   type PresetDraftKey,
 } from '@/components/TacticalHeader';
-import { mergeLcuEnemiesWithLockedRoles } from '@/lib/lcuMapper';
+import { getAllySlotRoles } from '@/lib/lcuMapper';
 import type { LcuConnectionStatus, LcuWatcherSnapshot } from '@/lib/lcuWatcher';
 
 interface DraftCoachWorkspaceProps {
@@ -57,13 +64,13 @@ function createEmptyEnemies(): FiveEnemySlots {
   ];
 }
 
-function createEmptyAllies(): EditableAllySlot[] {
-  return [
-    { slotRole: 'TOP', championId: null },
-    { slotRole: 'MID', championId: null },
-    { slotRole: 'ADC', championId: null },
-    { slotRole: 'SUPPORT', championId: null },
-  ];
+function createEmptyAllies(
+  localRole: Role | null = null
+): EditableAllySlot[] {
+  return getAllySlotRoles(localRole).map((slotRole) => ({
+    slotRole,
+    championId: null,
+  }));
 }
 
 const PRESET_DEFINITIONS: Readonly<
@@ -98,20 +105,83 @@ export function DraftCoachWorkspace({
   initialOtpStatus,
 }: DraftCoachWorkspaceProps) {
   const [mapSide, setMapSide] = useState<MapSide>('BLUE_SIDE');
-  const [enemySlots, setEnemySlots] = useState<FiveEnemySlots>(createEmptyEnemies);
-  const [allySlots, setAllySlots] = useState<EditableAllySlot[]>(createEmptyAllies);
+  const [enemySlots, setEnemySlots] =
+    useState<FiveEnemySlots>(createEmptyEnemies);
+  const [lockedRolesByChampId, setLockedRolesByChampId] = useState<
+    Record<number, Role>
+  >({});
+  const [allySlots, setAllySlots] = useState<EditableAllySlot[]>(() =>
+    createEmptyAllies(null)
+  );
   const [analysis, setAnalysis] = useState<DraftAnalysisResult | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [lcuStatus, setLcuStatus] = useState<LcuConnectionStatus>('DISCONNECTED');
+  const [lcuStatus, setLcuStatus] =
+    useState<LcuConnectionStatus>('DISCONNECTED');
   const [lcuAutoSync, setLcuAutoSync] = useState(true);
   const [otpStats, setOtpStats] = useState<OtpMetaStats | null>(
     initialOtpStatus.stats
   );
 
+  // Synchronized ref so SSE EventSource reads latest manual locks without re-subscribing
+  const lockedRolesRef = useRef<Record<number, Role>>(lockedRolesByChampId);
+  useEffect(() => {
+    lockedRolesRef.current = lockedRolesByChampId;
+  }, [lockedRolesByChampId]);
+
+  const champById = useMemo(
+    () => new Map(champions.map((c) => [c.championId, c])),
+    [champions]
+  );
+
   const champIdByKey = useMemo(
     () => new Map(champions.map((c) => [c.key, c.championId])),
     [champions]
+  );
+
+  const clientRoleWeightsMap = useMemo<RoleWeightsMap>(() => {
+    const map: Record<string, { roleWeights: Partial<Record<Role, number>> }> =
+      {};
+    for (const c of champions) {
+      map[c.key] = { roleWeights: c.roleWeights ?? {} };
+    }
+    return map;
+  }, [champions]);
+
+  const buildOrderedEnemySlots = useCallback(
+    (
+      champIds: readonly number[],
+      locks: Readonly<Record<number, Role>>
+    ): FiveEnemySlots => {
+      const candidates: PartialPickCandidate[] = [];
+      for (const id of champIds) {
+        const meta = champById.get(id);
+        if (meta) {
+          candidates.push({
+            championId: meta.championId,
+            key: meta.key,
+            roles: meta.roles,
+            attackRange: meta.attackRange,
+          });
+        }
+      }
+
+      const assigned = resolvePartialRoles(
+        candidates,
+        clientRoleWeightsMap,
+        locks,
+        ALL_ROLES
+      );
+
+      return ALL_ROLES.map((role) => {
+        const hit = assigned[role];
+        if (!hit) return { championId: null };
+        return hit.roleLockedByUser
+          ? { championId: hit.championId, role }
+          : { championId: hit.championId };
+      }) as FiveEnemySlots;
+    },
+    [champById, clientRoleWeightsMap]
   );
 
   const filledEnemiesCount = enemySlots.filter(
@@ -133,7 +203,7 @@ export function DraftCoachWorkspace({
       .filter((a) => a.championId !== null)
       .map((a) => ({
         championId: a.championId!,
-        role: a.slotRole as Role,
+        role: a.slotRole,
       }));
     return picked.length > 0 ? picked : undefined;
   }, [allySlots]);
@@ -209,46 +279,89 @@ export function DraftCoachWorkspace({
             setMapSide(incomingDraft.mapSide);
           }
 
-          setEnemySlots((prev) =>
-            mergeLcuEnemiesWithLockedRoles(prev, incomingDraft.enemyChampionIds)
+          // 1. Prune manual locks whose championId is no longer present in LCU enemy draft
+          const presentEnemySet = new Set(incomingDraft.enemyChampionIds);
+          const currentLocks = lockedRolesRef.current;
+          const prunedLocks: Record<number, Role> = {};
+          let locksChanged = false;
+          for (const [rawId, lockedRole] of Object.entries(currentLocks)) {
+            const numId = Number(rawId);
+            if (presentEnemySet.has(numId)) {
+              prunedLocks[numId] = lockedRole;
+            } else {
+              locksChanged = true;
+            }
+          }
+          if (locksChanged) {
+            lockedRolesRef.current = prunedLocks;
+            setLockedRolesByChampId(prunedLocks);
+          }
+
+          // 2. Auto-sort 1..5 enemies into logical TOP/JG/MID/ADC/SUPP slots respecting manual locks
+          setEnemySlots(
+            buildOrderedEnemySlots(incomingDraft.enemyChampionIds, prunedLocks)
           );
 
-          setAllySlots(() => {
-            const nextAllies = createEmptyAllies();
-            const roleIndexMap: Record<Exclude<Role, 'JUNGLE'>, number> = {
-              TOP: 0,
-              MID: 1,
-              ADC: 2,
-              SUPPORT: 3,
-            };
-            const unassigned: number[] = [];
+          // 3. Auto-sort allies by assignedPosition (handling position swaps & champion trades) + partial fallback
+          const targetAllyRoles = getAllySlotRoles(
+            incomingDraft.localPlayerRole ?? null
+          );
+          const nextAllies: EditableAllySlot[] = targetAllyRoles.map(
+            (slotRole) => ({
+              slotRole,
+              championId: null,
+            })
+          );
+          const slotIdxByRole = new Map<Role, number>(
+            targetAllyRoles.map((r, idx) => [r, idx])
+          );
 
-            for (const ally of incomingDraft.allies) {
-              if (ally.role && ally.role !== 'JUNGLE') {
-                const targetIdx = roleIndexMap[ally.role];
-                if (nextAllies[targetIdx]!.championId === null) {
-                  nextAllies[targetIdx] = {
-                    slotRole: ally.role,
-                    championId: ally.championId,
-                  };
-                  continue;
-                }
+          const unassignedCandidates: PartialPickCandidate[] = [];
+          for (const ally of incomingDraft.allies) {
+            if (ally.role && slotIdxByRole.has(ally.role)) {
+              const idx = slotIdxByRole.get(ally.role)!;
+              if (nextAllies[idx]!.championId === null) {
+                nextAllies[idx] = {
+                  slotRole: ally.role,
+                  championId: ally.championId,
+                };
+                continue;
               }
-              unassigned.push(ally.championId);
             }
+            const meta = champById.get(ally.championId);
+            if (meta) {
+              unassignedCandidates.push({
+                championId: meta.championId,
+                key: meta.key,
+                roles: meta.roles,
+                attackRange: meta.attackRange,
+              });
+            }
+          }
 
-            for (const champId of unassigned) {
-              const freeIdx = nextAllies.findIndex((a) => a.championId === null);
-              if (freeIdx !== -1) {
-                nextAllies[freeIdx] = {
-                  ...nextAllies[freeIdx]!,
-                  championId: champId,
+          if (unassignedCandidates.length > 0) {
+            const openRoles = nextAllies
+              .filter((a) => a.championId === null)
+              .map((a) => a.slotRole);
+            const fallbackSolved = resolvePartialRoles(
+              unassignedCandidates,
+              clientRoleWeightsMap,
+              {},
+              openRoles
+            );
+            for (const role of openRoles) {
+              const hit = fallbackSolved[role];
+              const idx = slotIdxByRole.get(role);
+              if (hit && idx !== undefined) {
+                nextAllies[idx] = {
+                  slotRole: role,
+                  championId: hit.championId,
                 };
               }
             }
+          }
 
-            return nextAllies;
-          });
+          setAllySlots(nextAllies);
         }
       } catch {
         // Ignore malformed SSE payload
@@ -256,14 +369,13 @@ export function DraftCoachWorkspace({
     };
 
     source.onerror = () => {
-      // Browser EventSource retries automatically; reflect disconnected if closed
       setLcuStatus('DISCONNECTED');
     };
 
     return () => {
       source.close();
     };
-  }, [lcuAutoSync]);
+  }, [lcuAutoSync, buildOrderedEnemySlots, champById, clientRoleWeightsMap]);
 
   const handleLoadPreset = useCallback(
     (presetKey: PresetDraftKey) => {
@@ -271,19 +383,23 @@ export function DraftCoachWorkspace({
         setLcuAutoSync(false);
       }
       const def = PRESET_DEFINITIONS[presetKey];
-      const mapped = def.enemyKeys.map((k) => ({
-        championId: champIdByKey.get(k) ?? null,
-      })) as FiveEnemySlots;
+      const ids = def.enemyKeys
+        .map((k) => champIdByKey.get(k))
+        .filter((id): id is number => id !== undefined);
+      setLockedRolesByChampId({});
+      lockedRolesRef.current = {};
       setMapSide(def.mapSide);
-      setEnemySlots(mapped);
-      setAllySlots(createEmptyAllies());
+      setEnemySlots(buildOrderedEnemySlots(ids, {}));
+      setAllySlots(createEmptyAllies(null));
     },
-    [champIdByKey, lcuStatus]
+    [champIdByKey, lcuStatus, buildOrderedEnemySlots]
   );
 
   const handleClearDraft = useCallback(() => {
+    setLockedRolesByChampId({});
+    lockedRolesRef.current = {};
     setEnemySlots(createEmptyEnemies());
-    setAllySlots(createEmptyAllies());
+    setAllySlots(createEmptyAllies(null));
     setAnalysis(null);
     setErrorMsg(null);
   }, []);
@@ -301,6 +417,16 @@ export function DraftCoachWorkspace({
 
   const handleClearEnemySlot = useCallback((slotIndex: number) => {
     setEnemySlots((prev) => {
+      const removedId = prev[slotIndex]?.championId;
+      if (removedId !== null && removedId !== undefined) {
+        setLockedRolesByChampId((prevLocks) => {
+          if (!(removedId in prevLocks)) return prevLocks;
+          const nextLocks = { ...prevLocks };
+          delete nextLocks[removedId];
+          lockedRolesRef.current = nextLocks;
+          return nextLocks;
+        });
+      }
       const next = [...prev] as FiveEnemySlots;
       next[slotIndex] = { championId: null };
       return next;
@@ -312,33 +438,72 @@ export function DraftCoachWorkspace({
       setEnemySlots((prev) => {
         const slotA = prev[indexA];
         const slotB = prev[indexB];
-        if (!slotA?.championId || !slotB?.championId) return prev;
+        if (!slotA || !slotB || indexA === indexB) return prev;
+        if (slotA.championId === null && slotB.championId === null) return prev;
 
         const resolvedById = new Map(
           (analysis?.resolvedEnemies ?? []).map((p) => [p.championId, p.role])
         );
 
         const roleA: Role =
-          slotA.role ?? resolvedById.get(slotA.championId) ?? 'TOP';
+          (slotA.championId !== null
+            ? slotA.role ?? resolvedById.get(slotA.championId)
+            : undefined) ?? ALL_ROLES[indexA]!;
         const roleB: Role =
-          slotB.role ?? resolvedById.get(slotB.championId) ?? 'JUNGLE';
+          (slotB.championId !== null
+            ? slotB.role ?? resolvedById.get(slotB.championId)
+            : undefined) ?? ALL_ROLES[indexB]!;
 
         if (roleA === roleB) return prev;
 
+        // Persist manual lock(s) indexed strictly by championId
+        const nextLocks: Record<number, Role> = { ...lockedRolesRef.current };
+        if (slotA.championId !== null) {
+          nextLocks[slotA.championId] = roleB;
+        }
+        if (slotB.championId !== null) {
+          nextLocks[slotB.championId] = roleA;
+        }
+        lockedRolesRef.current = nextLocks;
+        setLockedRolesByChampId(nextLocks);
+
+        // If moving into an empty slot during partial draft (1..4 picks), re-solve around the new lock
+        const presentIds = prev
+          .map((s) => s.championId)
+          .filter((id): id is number => id !== null);
+        if (presentIds.length < 5) {
+          return buildOrderedEnemySlots(presentIds, nextLocks);
+        }
+
+        // Full 5-champion draft: swap the locked roles directly on the two slots
         const next = [...prev] as FiveEnemySlots;
-        next[indexA] = { ...slotA, role: roleB };
-        next[indexB] = { ...slotB, role: roleA };
+        next[indexA] =
+          slotA.championId !== null
+            ? { championId: slotA.championId, role: roleB }
+            : { championId: null };
+        next[indexB] =
+          slotB.championId !== null
+            ? { championId: slotB.championId, role: roleA }
+            : { championId: null };
         return next;
       });
     },
-    [analysis]
+    [analysis, buildOrderedEnemySlots]
   );
 
   const handleResetEnemyRoles = useCallback(() => {
-    setEnemySlots((prev) =>
-      prev.map((s) => ({ championId: s.championId })) as FiveEnemySlots
-    );
-  }, []);
+    lockedRolesRef.current = {};
+    setLockedRolesByChampId({});
+    setEnemySlots((prev) => {
+      const presentIds = prev
+        .map((s) => s.championId)
+        .filter((id): id is number => id !== null);
+      if (presentIds.length > 0 && presentIds.length < 5) {
+        return buildOrderedEnemySlots(presentIds, {});
+      }
+      return prev.map((s) => ({ championId: s.championId })) as FiveEnemySlots;
+    });
+  }, [buildOrderedEnemySlots]);
 
   const handleSelectAllyChampion = useCallback(
     (slotIndex: number, championId: number | null) => {
@@ -366,7 +531,7 @@ export function DraftCoachWorkspace({
   }, [analysis, otpStats]);
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] pb-12">
+    <div className="min-h-screen bg-[var(--bg-canvas)] pb-8">
       <TacticalHeader
         patchVersion={patchVersion}
         dataFreshness={dataFreshness}
@@ -433,7 +598,7 @@ export function DraftCoachWorkspace({
               </h2>
               <p className="mx-auto mt-2 max-w-[62ch] text-sm leading-relaxed text-[var(--text-secondary)]">
                 {lcuStatus === 'CHAMP_SELECT'
-                  ? 'A medida que el equipo rival muestre o fije sus picks, cada slot se irá completando automáticamente y al llegar a 5/5 se calcularán forma, ítems, runas y ruta.'
+                  ? 'Cada pick enemigo y aliado se ubica automáticamente en su rol probable (podés fijar o mover picks raros en 1 clic). Al llegar a 5/5 se calculan forma, ítems, runas y ruta.'
                   : 'Hacé clic en el primer slot rival para buscar por teclado y avanzar con Enter entre posiciones, o cargá un escenario real para inspeccionar forma, secuencia de ítems y ruta en el minimapa.'}
               </p>
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
@@ -521,6 +686,8 @@ export function DraftCoachWorkspace({
           onOtpStatsSynced={setOtpStats}
         />
       </main>
+
+      <BrandFooter />
     </div>
   );
 }

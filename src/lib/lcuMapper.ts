@@ -1,4 +1,10 @@
 import type { DraftSlot, MapSide, Role } from '@/engine/types';
+import {
+  ALL_ROLES,
+  resolvePartialRoles,
+  type PartialPickCandidate,
+  type RoleWeightsMap,
+} from '@/engine/roleResolver';
 
 export interface RawLcuTeamMember {
   cellId?: number;
@@ -29,6 +35,7 @@ export interface RawLcuChampSelectSession {
 
 export interface NormalizedLcuDraftPayload {
   mapSide: MapSide | null;
+  localPlayerRole: Role | null;
   enemyChampionIds: number[];
   allies: DraftSlot[];
 }
@@ -36,6 +43,11 @@ export interface NormalizedLcuDraftPayload {
 export interface LockableEnemySlot {
   championId: number | null;
   role?: Role;
+}
+
+export interface LcuAllyFallbackContext {
+  championsById: ReadonlyMap<number, PartialPickCandidate>;
+  tagsMap: RoleWeightsMap;
 }
 
 const LCU_POSITION_TO_ROLE: Readonly<Record<string, Role>> = {
@@ -49,6 +61,14 @@ const LCU_POSITION_TO_ROLE: Readonly<Record<string, Role>> = {
   utility: 'SUPPORT',
   support: 'SUPPORT',
 };
+
+export function getAllySlotRoles(
+  localPlayerRole: Role | null
+): [Role, Role, Role, Role] {
+  const excluded: Role = localPlayerRole ?? 'JUNGLE';
+  const remaining = ALL_ROLES.filter((r) => r !== excluded);
+  return remaining.slice(0, 4) as [Role, Role, Role, Role];
+}
 
 function resolveTeamCodeToMapSide(code: unknown): MapSide | null {
   if (code === 1 || code === 100) return 'BLUE_SIDE';
@@ -69,10 +89,16 @@ function positiveChampId(val: unknown): number | null {
 }
 
 export function mapChampSelectSession(
-  rawSession: unknown
+  rawSession: unknown,
+  fallbackContext?: LcuAllyFallbackContext
 ): NormalizedLcuDraftPayload {
   if (!rawSession || typeof rawSession !== 'object') {
-    return { mapSide: null, enemyChampionIds: [], allies: [] };
+    return {
+      mapSide: null,
+      localPlayerRole: null,
+      enemyChampionIds: [],
+      allies: [],
+    };
   }
 
   const session = rawSession as RawLcuChampSelectSession;
@@ -147,6 +173,20 @@ export function mapChampSelectSession(
     return 0;
   };
 
+  // Detect localPlayerRole from localPlayerCellId's assignedPosition
+  let localPlayerRole: Role | null = null;
+  if (session.localPlayerCellId !== undefined) {
+    const localMember = myTeam.find(
+      (m) => m.cellId === session.localPlayerCellId
+    );
+    if (localMember?.assignedPosition) {
+      localPlayerRole =
+        LCU_POSITION_TO_ROLE[
+          localMember.assignedPosition.trim().toLowerCase()
+        ] ?? null;
+    }
+  }
+
   // Extract progressive enemy picks/hovers (> 0), deduplicated and capped at 5
   const seenEnemyIds = new Set<number>();
   const enemyChampionIds: number[] = [];
@@ -171,7 +211,10 @@ export function mapChampSelectSession(
 
   // Extract up to 4 progressive ally picks/hovers excluding localPlayerCellId
   const seenAllyIds = new Set<number>();
-  const allies: DraftSlot[] = [];
+  const claimedRoles = new Set<Role>();
+  const roleBoundAllies: Array<{ championId: number; role: Role }> = [];
+  const unassignedAllyIds: number[] = [];
+
   for (const member of myTeam) {
     if (
       session.localPlayerCellId !== undefined &&
@@ -180,19 +223,69 @@ export function mapChampSelectSession(
       continue;
     }
     const id = resolveMemberChampId(member);
-    if (id <= 0 || seenAllyIds.has(id) || allies.length >= 4) continue;
+    if (id <= 0 || seenAllyIds.has(id)) continue;
+    if (roleBoundAllies.length + unassignedAllyIds.length >= 4) break;
 
     seenAllyIds.add(id);
     const posKey = (member.assignedPosition ?? '').trim().toLowerCase();
     const mappedRole = LCU_POSITION_TO_ROLE[posKey];
 
-    allies.push(
-      mappedRole ? { championId: id, role: mappedRole } : { championId: id }
-    );
+    if (mappedRole && !claimedRoles.has(mappedRole)) {
+      claimedRoles.add(mappedRole);
+      roleBoundAllies.push({ championId: id, role: mappedRole });
+    } else {
+      unassignedAllyIds.push(id);
+    }
   }
+
+  // Fallback auto-sort via resolvePartialRoles when assignedPosition is empty (Custom/Bots)
+  const fallbackUnresolved: DraftSlot[] = [];
+  if (unassignedAllyIds.length > 0) {
+    if (fallbackContext) {
+      const openAllyRoles = getAllySlotRoles(localPlayerRole).filter(
+        (r) => !claimedRoles.has(r)
+      );
+      const candidates: PartialPickCandidate[] = [];
+      for (const id of unassignedAllyIds) {
+        const meta = fallbackContext.championsById.get(id);
+        if (meta) {
+          candidates.push(meta);
+        } else {
+          fallbackUnresolved.push({ championId: id });
+        }
+      }
+
+      if (candidates.length > 0 && openAllyRoles.length > 0) {
+        const solved = resolvePartialRoles(
+          candidates,
+          fallbackContext.tagsMap,
+          {},
+          openAllyRoles
+        );
+        for (const role of openAllyRoles) {
+          const hit = solved[role];
+          if (hit) {
+            roleBoundAllies.push({ championId: hit.championId, role });
+          }
+        }
+      }
+    } else {
+      for (const id of unassignedAllyIds) {
+        fallbackUnresolved.push({ championId: id });
+      }
+    }
+  }
+
+  // Sort role-bound allies in canonical ALL_ROLES order (TOP -> JUNGLE -> MID -> ADC -> SUPPORT)
+  roleBoundAllies.sort(
+    (a, b) => ALL_ROLES.indexOf(a.role) - ALL_ROLES.indexOf(b.role)
+  );
+
+  const allies: DraftSlot[] = [...roleBoundAllies, ...fallbackUnresolved];
 
   return {
     mapSide,
+    localPlayerRole,
     enemyChampionIds,
     allies,
   };

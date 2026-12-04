@@ -138,32 +138,21 @@ export function inferBaseChampionTags(
   });
 }
 
+const ROLE_DECAY_WEIGHTS = [0.92, 0.45, 0.2, 0.1, 0.05] as const;
+
 function buildDefaultRoleWeights(
   roles: Role[]
 ): Partial<Record<Role, number>> {
-  const uniqueRoles = roles.length > 0 ? Array.from(new Set(roles)) : (['TOP'] as Role[]);
+  const uniqueRoles =
+    roles.length > 0 ? Array.from(new Set(roles)) : (['TOP'] as Role[]);
   if (uniqueRoles.length === 1) {
-    return { [uniqueRoles[0]!]: 1 };
-  }
-  if (uniqueRoles.length === 2) {
-    return {
-      [uniqueRoles[0]!]: 0.7,
-      [uniqueRoles[1]!]: 0.3,
-    };
-  }
-  if (uniqueRoles.length === 3) {
-    return {
-      [uniqueRoles[0]!]: 0.55,
-      [uniqueRoles[1]!]: 0.3,
-      [uniqueRoles[2]!]: 0.15,
-    };
+    return { [uniqueRoles[0]!]: 0.95 };
   }
 
-  const equalShare = Number((1 / uniqueRoles.length).toFixed(2));
   const weights: Partial<Record<Role, number>> = {};
-  for (const r of uniqueRoles) {
-    weights[r] = equalShare;
-  }
+  uniqueRoles.forEach((role, idx) => {
+    weights[role] = ROLE_DECAY_WEIGHTS[idx] ?? 0.05;
+  });
   return weights;
 }
 

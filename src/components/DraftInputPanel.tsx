@@ -25,7 +25,7 @@ export type EditableEnemySlot = {
 };
 
 export type EditableAllySlot = {
-  slotRole: Exclude<Role, 'JUNGLE'>;
+  slotRole: Role;
   championId: number | null;
 };
 
@@ -151,6 +151,7 @@ export function DraftInputPanel({
 
   const filledAlliesCount = allySlots.filter((a) => a.championId !== null).length;
   const hasLockedEnemyRoles = enemySlots.some((e) => Boolean(e.role));
+  const anyEnemiesFilled = enemySlots.some((e) => e.championId !== null);
   const allEnemiesFilled = enemySlots.every((e) => e.championId !== null);
 
   // Global keyboard shortcuts (1-5 opens enemy slot 1-5; "/" opens first empty slot)
@@ -258,11 +259,13 @@ export function DraftInputPanel({
             Draft de Partida
           </h2>
 
-          {allEnemiesFilled ? (
+          {anyEnemiesFilled ? (
             <span className="text-xs text-[var(--text-muted)]">
               {swapSourceIndex !== null
-                ? 'Hacé clic en otro rival para intercambiar su rol al instante'
-                : 'Roles rivales inferidos — intercambialos en 1 clic si hay flex pick'}
+                ? 'Hacé clic en otro casillero (ocupado o vacío) para fijar su rol al instante'
+                : allEnemiesFilled
+                  ? 'Roles rivales inferidos — intercambialos en 1 clic si hay flex pick'
+                  : 'Auto-ordenando rivales por rol — podés mover cualquier pick en 1 clic'}
             </span>
           ) : (
             <span className="text-xs text-[var(--text-muted)]">
@@ -335,7 +338,7 @@ export function DraftInputPanel({
             activePicker?.team === 'ENEMY' && activePicker.index === idx;
           const isSwapSource = swapSourceIndex === idx;
           const isSwapCandidate =
-            swapSourceIndex !== null && swapSourceIndex !== idx && allEnemiesFilled;
+            swapSourceIndex !== null && swapSourceIndex !== idx;
           const orbMeta = champ ? ORB_BADGE_META[champ.orbProfile] : null;
 
           return (
@@ -448,8 +451,8 @@ export function DraftInputPanel({
                 )}
               </button>
 
-              {/* 1-Click Role Swap control when all 5 enemies are present */}
-              {allEnemiesFilled ? (
+              {/* 1-Click Role Move / Swap control (works on partial 1..4 and full 5/5 drafts) */}
+              {champ || isSwapCandidate ? (
                 <button
                   type="button"
                   data-testid={`enemy-swap-btn-${idx}`}
@@ -464,9 +467,11 @@ export function DraftInputPanel({
                 >
                   <SwapIcon className="h-3.5 w-3.5" />
                   {isSwapSource
-                    ? 'Cancelar swap'
+                    ? 'Cancelar cambio'
                     : isSwapCandidate
-                      ? `Pasar a ${ROLE_SHORT_LABELS[resolvedEnemies?.[swapSourceIndex!]?.role ?? enemySlots[swapSourceIndex!]?.role ?? DEFAULT_ENEMY_SLOT_HINTS[swapSourceIndex!]!]}`
+                      ? champ
+                        ? `Cambiar por ${ROLE_SHORT_LABELS[displayRole]}`
+                        : `Mover a ${ROLE_SHORT_LABELS[displayRole]}`
                       : 'Intercambiar rol'}
                 </button>
               ) : null}
@@ -497,13 +502,50 @@ export function DraftInputPanel({
           onClick={() => setAlliesExpanded((prev) => !prev)}
           className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
         >
-          <span className="flex items-center gap-2">
+          <span className="flex flex-wrap items-center gap-2">
             <span>
-              Aliados (Opcional — refina frontline, Full AD y setup)
+              {filledAlliesCount > 0
+                ? `Aliados: ${filledAlliesCount}/4 detectados`
+                : 'Aliados (Opcional — refina frontline, Full AD y setup)'}
             </span>
-            <span className="rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 tabular-nums text-[var(--text-muted)]">
-              {filledAlliesCount}/4
-            </span>
+            {filledAlliesCount === 0 ? (
+              <span className="rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 tabular-nums text-[var(--text-muted)]">
+                0/4
+              </span>
+            ) : (
+              <span
+                data-testid="allies-collapsed-preview"
+                className="inline-flex flex-wrap items-center gap-1.5"
+              >
+                {allySlots.map((ally) => {
+                  const allyChamp =
+                    ally.championId !== null
+                      ? champById.get(ally.championId)
+                      : undefined;
+                  if (!allyChamp) return null;
+                  return (
+                    <span
+                      key={ally.slotRole}
+                      className="inline-flex items-center gap-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-[11px] text-[var(--text-primary)]"
+                    >
+                      <img
+                        src={allyChamp.iconUrl}
+                        alt=""
+                        width={16}
+                        height={16}
+                        className="h-4 w-4 rounded-sm object-cover"
+                      />
+                      <span className="font-semibold text-emerald-300">
+                        {ROLE_SHORT_LABELS[ally.slotRole]}
+                      </span>
+                      <span translate="no" className="text-[var(--text-secondary)]">
+                        {allyChamp.name}
+                      </span>
+                    </span>
+                  );
+                })}
+              </span>
+            )}
           </span>
           <ChevronDownIcon
             className={`h-4 w-4 transition-transform ${

@@ -765,5 +765,56 @@
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
     "roleWeights": { "SUPPORT": 0.65, "ADC": 0.25, "MID": 0.10 }
+  },
+  "Senna": {
+    "roleWeights": { "SUPPORT": 0.92, "ADC": 0.35 }
+  },
+  "Taric": {
+    "roleWeights": { "SUPPORT": 0.95, "TOP": 0.05 }
+  },
+  "Malphite": {
+    "roleWeights": { "TOP": 0.90, "MID": 0.25, "SUPPORT": 0.20 }
+  },
+  "Shen": {
+    "roleWeights": { "TOP": 0.92, "SUPPORT": 0.35 }
+  },
+  "Gwen": {
+    "roleWeights": { "TOP": 0.92, "JUNGLE": 0.35 }
+  },
+  "Jax": {
+    "roleWeights": { "TOP": 0.92, "JUNGLE": 0.40 }
+  },
+  "Rumble": {
+    "roleWeights": { "TOP": 0.92, "MID": 0.35 }
+  },
+  "Irelia": {
+    "roleWeights": { "TOP": 0.85, "MID": 0.60 }
+  },
+  "Teemo": {
+    "roleWeights": { "TOP": 0.90, "JUNGLE": 0.25, "SUPPORT": 0.20 }
+  },
+  "TwistedFate": {
+    "roleWeights": { "MID": 0.92, "TOP": 0.25, "ADC": 0.20 }
+  },
+  "TahmKench": {
+    "roleWeights": { "TOP": 0.65, "SUPPORT": 0.60 }
+  },
+  "Brand": {
+    "roleWeights": { "SUPPORT": 0.85, "JUNGLE": 0.45, "MID": 0.35 }
+  },
+  "Maokai": {
+    "roleWeights": { "SUPPORT": 0.80, "JUNGLE": 0.55, "TOP": 0.20 }
+  },
+  "Xerath": {
+    "roleWeights": { "SUPPORT": 0.80, "MID": 0.60 }
+  },
+  "Velkoz": {
+    "roleWeights": { "SUPPORT": 0.78, "MID": 0.58 }
+  },
+  "Ziggs": {
+    "roleWeights": { "ADC": 0.72, "MID": 0.68 }
+  },
+  "Heimerdinger": {
+    "roleWeights": { "TOP": 0.60, "MID": 0.55, "SUPPORT": 0.35 }
   }
 }

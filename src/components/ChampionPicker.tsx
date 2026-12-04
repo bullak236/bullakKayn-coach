@@ -11,6 +11,8 @@ export interface ChampionPickerOption {
   iconUrl: string;
   orbProfile: OrbProfile;
   roles: Role[];
+  attackRange?: number;
+  roleWeights?: Partial<Record<Role, number>>;
 }
 
 interface ChampionPickerProps {
