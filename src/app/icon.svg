@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="BullakKayn Coach Icon">
+  <defs>
+    <!-- Shield dark obsidian gradient -->
+    <linearGradient id="shieldBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#131926" />
+      <stop offset="48%" stop-color="#0D111A" />
+      <stop offset="100%" stop-color="#080B12" />
+    </linearGradient>
+
+    <!-- Symmetrical left-blue / right-red beveled rim -->
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="32%" stop-color="#0EA5E9" />
+      <stop offset="48%" stop-color="#4F46E5" />
+      <stop offset="52%" stop-color="#BE123C" />
+      <stop offset="70%" stop-color="#F43F5E" />
+      <stop offset="100%" stop-color="#FB7185" />
+    </linearGradient>
+
+    <!-- Subtle inner metallic border -->
+    <linearGradient id="innerRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#FDA4AF" stop-opacity="0.45" />
+    </linearGradient>
+
+    <!-- Ambient split energy auras -->
+    <radialGradient id="blueAura" cx="24%" cy="38%" r="46%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="redAura" cx="76%" cy="38%" r="46%">
+      <stop offset="0%" stop-color="#F43F5E" stop-opacity="0.42" />
+      <stop offset="100%" stop-color="#0B0F17" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Shadow Assassin (Blue) blade -->
+    <linearGradient id="blueBlade" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE" />
+      <stop offset="22%" stop-color="#38BDF8" />
+      <stop offset="68%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#0C4A6E" />
+    </linearGradient>
+
+    <!-- Rhaast Darkin (Red) blade -->
+    <linearGradient id="redBlade" x1="85%" y1="0%" x2="15%" y2="100%">
+      <stop offset="0%" stop-color="#FFE4E6" />
+      <stop offset="22%" stop-color="#F43F5E" />
+      <stop offset="68%" stop-color="#BE123C" />
+      <stop offset="100%" stop-color="#7F1D1D" />
+    </linearGradient>
+
+    <!-- Shaft gradients -->
+    <linearGradient id="shaftBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#64748B" />
+      <stop offset="45%" stop-color="#1E293B" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <linearGradient id="shaftRed" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5B2130" />
+      <stop offset="45%" stop-color="#27121A" />
+      <stop offset="100%" stop-color="#11090D" />
+    </linearGradient>
+
+    <!-- Metallic White/Silver Monogram B -->
+    <linearGradient id="letterB" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="44%" stop-color="#F1F5F9" />
+      <stop offset="52%" stop-color="#CBD5E1" />
+      <stop offset="100%" stop-color="#94A3B8" />
+    </linearGradient>
+
+    <!-- Subtle B outer bevel highlight -->
+    <linearGradient id="bEdgeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#BAE6FD" />
+      <stop offset="50%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FECDD3" />
+    </linearGradient>
+
+    <!-- Darkin Eye Glow -->
+    <radialGradient id="eyeGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="40%" stop-color="#F43F5E" />
+      <stop offset="100%" stop-color="#F43F5E" stop-opacity="0" />
+    </radialGradient>
+
+    <clipPath id="shieldClip">
+      <path d="M 256 34 L 456 88 C 464 90 468 97 468 106 L 468 258 C 468 358 392 434 264 476 C 259 478 253 478 248 476 C 120 434 44 358 44 258 L 44 106 C 44 97 48 90 56 88 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Outer beveled shield frame -->
+  <path d="M 256 20 L 468 77 C 478 80 484 89 484 100 L 484 260 C 484 369 402 448 266 492 C 259 494 253 494 246 492 C 110 448 28 369 28 260 L 28 100 C 28 89 34 80 44 77 Z"
+        fill="url(#rimGrad)" />
+
+  <!-- Dark separation groove -->
+  <path d="M 256 28 L 462 83 C 470 85 475 93 475 103 L 475 259 C 475 362 396 440 265 483 C 259 485 253 485 247 483 C 116 440 37 362 37 259 L 37 103 C 37 93 42 85 50 83 Z"
+        fill="#070A10" />
+
+  <!-- Main obsidian shield body -->
+  <path d="M 256 34 L 456 88 C 464 90 468 97 468 106 L 468 258 C 468 358 392 434 264 476 C 259 478 253 478 248 476 C 120 434 44 358 44 258 L 44 106 C 44 97 48 90 56 88 Z"
+        fill="url(#shieldBg)" />
+
+  <!-- Clipped shield interior -->
+  <g clip-path="url(#shieldClip)">
+    <!-- Dual energy auras -->
+    <rect x="44" y="34" width="424" height="444" fill="url(#blueAura)" />
+    <rect x="44" y="34" width="424" height="444" fill="url(#redAura)" />
+
+    <!-- Subtle vertical split seam -->
+    <line x1="256" y1="34" x2="256" y2="478" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="2" />
+
+    <!-- Subtle inner top chevron -->
+    <path d="M 52 108 L 256 52 L 460 108" fill="none" stroke="url(#innerRim)" stroke-width="2.5" />
+
+    <!-- === CROSSED SCYTHE SHAFTS (X behind everything) === -->
+    <!-- Shadow Assassin shaft (top-left -> bottom-right) -->
+    <g id="blue-shaft">
+      <polygon points="154,104 176,120 388,396 364,414"
+               fill="url(#shaftBlue)" stroke="#070A10" stroke-width="7" stroke-linejoin="round" />
+      <line x1="168" y1="118" x2="374" y2="400" stroke="#38BDF8" stroke-width="4" stroke-opacity="0.7" stroke-linecap="round" />
+      <!-- Pommel spike -->
+      <polygon points="364,414 388,396 410,434"
+               fill="#38BDF8" stroke="#070A10" stroke-width="6" stroke-linejoin="round" />
+    </g>
+
+    <!-- Rhaast Darkin shaft (top-right -> bottom-left) -->
+    <g id="red-shaft">
+      <polygon points="358,104 336,120 124,396 148,414"
+               fill="url(#shaftRed)" stroke="#070A10" stroke-width="7" stroke-linejoin="round" />
+      <line x1="344" y1="118" x2="138" y2="400" stroke="#F43F5E" stroke-width="4" stroke-opacity="0.72" stroke-linecap="round" />
+      <!-- Pommel claw -->
+      <polygon points="148,414 124,396 102,434"
+               fill="#F43F5E" stroke="#070A10" stroke-width="6" stroke-linejoin="round" />
+    </g>
+
+    <!-- === LEFT SCYTHE BLADE: SHADOW ASSASSIN (BLUE) === -->
+    <g id="blue-scythe-blade">
+      <!-- Sleek sweeping crescent wrapping down the left flank -->
+      <path d="M 168 100
+               C 118 92, 66 132, 58 202
+               C 53 250, 68 302, 100 342
+               C 90 288, 96 226, 128 176
+               C 142 154, 158 138, 178 128
+               Z"
+            fill="url(#blueBlade)" stroke="#070A10" stroke-width="8" stroke-linejoin="round" />
+      <!-- Bright outer spine / razor edge highlight -->
+      <path d="M 162 110 C 118 106, 76 142, 68 204 C 63 242, 72 282, 90 314"
+            fill="none" stroke="#E0F2FE" stroke-width="4.5" stroke-linecap="round" stroke-opacity="0.88" />
+      <!-- Inner concave razor glint -->
+      <path d="M 156 126 C 122 146, 98 184, 92 232"
+            fill="none" stroke="#7DD3FC" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.65" />
+      <!-- Sleek collar at top-left neck -->
+      <polygon points="142,116 172,88 194,114 164,142"
+               fill="#0EA5E9" stroke="#070A10" stroke-width="6" stroke-linejoin="round" />
+      <polygon points="154,116 172,99 182,111 164,128"
+               fill="#BAE6FD" fill-opacity="0.7" />
+    </g>
+
+    <!-- === RIGHT SCYTHE BLADE: RHAAST DARKIN (RED) === -->
+    <g id="red-scythe-blade">
+      <!-- Aggressive notched Darkin crescent wrapping down the right flank -->
+      <path d="M 344 100
+               C 394 92, 446 132, 454 202
+               C 459 250, 444 302, 412 342
+               C 422 292, 418 238, 392 192
+               L 378 200
+               L 372 174
+               C 358 152, 344 138, 334 128
+               Z"
+            fill="url(#redBlade)" stroke="#070A10" stroke-width="8" stroke-linejoin="round" />
+      <!-- Outer crimson spine highlight -->
+      <path d="M 350 110 C 394 106, 436 142, 444 204 C 449 242, 440 282, 422 314"
+            fill="none" stroke="#FFE4E6" stroke-width="4.5" stroke-linecap="round" stroke-opacity="0.86" />
+      <!-- Jagged Darkin inner glint -->
+      <path d="M 356 126 C 388 148, 412 184, 418 232"
+            fill="none" stroke="#FDA4AF" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.65" />
+      <!-- Darkin horned collar -->
+      <polygon points="370,116 340,88 318,114 348,142"
+               fill="#E11D48" stroke="#070A10" stroke-width="6" stroke-linejoin="round" />
+      <polygon points="358,116 340,99 330,111 348,128"
+               fill="#FECDD3" fill-opacity="0.65" />
+    </g>
+
+    <!-- Center dark halo so the B pops effortlessly at 16px–32px -->
+    <ellipse cx="256" cy="264" rx="118" ry="132" fill="#070A10" fill-opacity="0.55" />
+
+    <!-- Subtle glowing Darkin Eye crest above the B -->
+    <g transform="translate(256, 118)">
+      <ellipse cx="0" cy="0" rx="40" ry="22" fill="url(#eyeGlow)" opacity="0.92" />
+      <path d="M -28 0 Q 0 -17 28 0 Q 0 17 -28 0 Z" fill="#18050A" stroke="#070A10" stroke-width="5" />
+      <path d="M -20 0 Q 0 -11 20 0 Q 0 11 -20 0 Z" fill="#F43F5E" />
+      <ellipse cx="0" cy="0" rx="5.5" ry="10.5" fill="#FEF08A" />
+      <ellipse cx="0" cy="0" rx="2.2" ry="9" fill="#0F172A" />
+    </g>
+
+    <!-- === BOLD GEOMETRIC ESPORTS MONOGRAM "B" === -->
+    <g id="monogram-b" transform="translate(0, 12)">
+      <!-- Heavy dark silhouette stroke for ultra-clean separation -->
+      <path d="M 168 158 L 284 158 C 328 158 350 179 350 212 C 350 235 336 250 315 258 C 342 266 358 286 358 313 C 358 352 329 378 280 378 L 168 378 L 184 336 L 184 200 Z
+               M 234 200 L 234 242 L 274 242 C 292 242 301 234 301 221 C 301 208 292 200 274 200 Z
+               M 234 282 L 234 336 L 278 336 C 297 336 308 326 308 309 C 308 292 297 282 278 282 Z"
+            fill="url(#letterB)"
+            fill-rule="evenodd"
+            stroke="#070A10"
+            stroke-width="28"
+            stroke-linejoin="round"
+            paint-order="stroke fill" />
+
+      <!-- Crisp top edge metallic highlight -->
+      <path d="M 180 166 L 282 166 C 316 166 335 178 340 198"
+            fill="none"
+            stroke="url(#bEdgeGrad)"
+            stroke-width="3.5"
+            stroke-linecap="round"
+            stroke-opacity="0.85" />
+
+      <!-- Subtle left spine facet for metallic depth -->
+      <path d="M 186 176 L 222 176 L 222 362 L 186 362 Z"
+            fill="#FFFFFF"
+            fill-opacity="0.2" />
+    </g>
+  </g>
+</svg>

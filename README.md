@@ -37,6 +37,7 @@ No necesitás usar la consola ni escribir comandos. Seguí estos **3 pasos** por
 ### Paso 3: Abrir la app con doble clic
 1. Entrá a la carpeta que extrajiste y hacé **doble clic en `start-coach.bat`**.
 2. **Importante:** la primera vez va a tardar entre **1 y 2 minutos** mientras descarga e instala todo sola automáticamente. Cuando termine, se abrirá la ventana de **BullakKayn Coach** lista para usar junto a tu cliente de LoL. *(Las próximas veces abrirá en menos de 1 segundo).*
+3. *(Opcional)* Ejecutá **`crear-acceso-directo.bat`** para crear el acceso directo **BullakKayn Coach** en tu Escritorio con el ícono oficial de las dos guadañas.
 
 <details>
 <summary><strong>Instalación con Git (usuarios avanzados)</strong></summary>

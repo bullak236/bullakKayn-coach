@@ -5,10 +5,20 @@ export const metadata: Metadata = {
   title: 'BullakKayn Coach — Asistente Táctico de Champ Select',
   description:
     'Calculadora táctica local para Kayn en League of Legends: forma óptima, secuencia exacta de ítems, runas y ruta de jungla en vivo.',
+  manifest: '/manifest.webmanifest',
+  icons: {
+    icon: [
+      { url: '/bullakkayn.ico', sizes: '16x16 32x32 48x48 64x64 128x128 256x256', type: 'image/x-icon' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    shortcut: '/bullakkayn.ico',
+    apple: '/icon-192.png',
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0b0d12',
+  themeColor: '#0B0F17',
   width: 'device-width',
   initialScale: 1,
 };

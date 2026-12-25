@@ -59,6 +59,9 @@ set "KAYN_DATA_DIR=%~dp0data"
 echo Iniciando BullakKayn Coach en http://127.0.0.1:3000 ...
 echo IMPORTANTE: Al cerrar esta ventana ^(o presionar Ctrl+C^) se detiene
 echo             el servidor inmediatamente y se libera toda la memoria RAM.
+if not exist "%USERPROFILE%\Desktop\BullakKayn Coach.lnk" if not exist "%USERPROFILE%\OneDrive\Desktop\BullakKayn Coach.lnk" if not exist "%USERPROFILE%\OneDrive\Escritorio\BullakKayn Coach.lnk" (
+  echo TIP: Ejecuta crear-acceso-directo.bat para tener el icono de BullakKayn en tu Escritorio.
+)
 echo.
 
 REM Espera en segundo plano a que 127.0.0.1:3000 responda y abre ventana limpia estilo App
