@@ -31,6 +31,10 @@
     "roleWeights": {
       "MID": 0.97,
       "SUPPORT": 0.03
+    },
+    "keyThreatSpell": {
+      "slot": "E",
+      "note": "Encanto te frena el engage: amagá desde muro o usá Filo de la Noche para absorberlo."
     }
   },
   "Akali": {
@@ -113,6 +117,10 @@
     "roleWeights": {
       "JUNGLE": 0.85,
       "SUPPORT": 0.15
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Maldición de la Momia Triste detiene todo el engage: no te agrupes y esperá a que la gaste."
     }
   },
   "Anivia": {
@@ -360,6 +368,10 @@
     "roleWeights": {
       "TOP": 0.88,
       "SUPPORT": 0.12
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Ultimátum Hextech te encierra: guardá R para ganar tiempo dentro o esperar que la use en otro aliado."
     }
   },
   "Cassiopeia": {
@@ -425,6 +437,10 @@
     "roleWeights": {
       "TOP": 0.93,
       "JUNGLE": 0.07
+    },
+    "keyThreatSpell": {
+      "slot": "E",
+      "note": "Aprehender cancela tu escape: no te dejes agarrar antes de que gaste E en tu equipo."
     }
   },
   "Diana": {
@@ -914,6 +930,10 @@
     "roleWeights": {
       "MID": 0.01,
       "ADC": 0.99
+    },
+    "keyThreatSpell": {
+      "slot": "E",
+      "note": "No pises Mascafuegos en choke points; flanqueá por detrás del muro para borrarla antes de que arme distancia."
     }
   },
   "Kaisa": {
@@ -1033,6 +1053,10 @@
     "roleWeights": {
       "TOP": 0.85,
       "MID": 0.15
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Intervención Divina anula tu ejecución: forzala con poke de W/Q antes de comprometer tu R."
     }
   },
   "Kayn": {
@@ -1100,6 +1124,10 @@
     "damageProfile": "AP",
     "roleWeights": {
       "JUNGLE": 0.95
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Respiro de Cordera salva al carry: no gastes R para rematar dentro del círculo, esperá al cierre."
     }
   },
   "Kled": {
@@ -1181,6 +1209,10 @@
     "roleWeights": {
       "TOP": 0.08,
       "JUNGLE": 0.92
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Ira del Dragón te saca del objetivo y remata con Q: respetá su R para no quedar pegado a una pared enemiga."
     }
   },
   "Leona": {
@@ -1198,6 +1230,10 @@
     "roleWeights": {
       "TOP": 0.01,
       "SUPPORT": 0.99
+    },
+    "keyThreatSpell": {
+      "slot": "Q",
+      "note": "Stun corto en cooldown bajo: no te quedes pegado si falla su E; reseteá ángulo con E."
     }
   },
   "Lillia": {
@@ -1233,6 +1269,10 @@
     "roleWeights": {
       "MID": 0.94,
       "SUPPORT": 0.06
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Tumba Congelada corta tu entrada en seco: respetá su rango y esperá que la use en tu frontline."
     }
   },
   "Locke": {
@@ -1283,6 +1323,10 @@
     "roleWeights": {
       "MID": 0.03,
       "SUPPORT": 0.97
+    },
+    "keyThreatSpell": {
+      "slot": "W",
+      "note": "Polimorfia te corta el combo por completo: esperá a que la gaste antes de comprometer Q/W o entrá con Filo de la Noche."
     }
   },
   "Lux": {
@@ -1300,6 +1344,10 @@
     "roleWeights": {
       "MID": 0.55,
       "SUPPORT": 0.45
+    },
+    "keyThreatSpell": {
+      "slot": "Q",
+      "note": "Esquivá el Hechizo de Luz lateralmente con Q/E antes de comprometer todo el combo."
     }
   },
   "Malphite": {
@@ -1335,6 +1383,10 @@
     "roleWeights": {
       "TOP": 0.05,
       "MID": 0.95
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Supresión point-and-click: no entres primero ni sin Filo de la Noche; castigá cuando esté en enfriamiento."
     }
   },
   "Maokai": {
@@ -1452,6 +1504,10 @@
     "roleWeights": {
       "TOP": 0.88,
       "JUNGLE": 0.12
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Reino de la Muerte aísla al carry: esquivá su E y usá Q para salir de su pasiva."
     }
   },
   "Morgana": {
@@ -1468,6 +1524,10 @@
     "damageProfile": "UTILITY",
     "roleWeights": {
       "SUPPORT": 0.95
+    },
+    "keyThreatSpell": {
+      "slot": "Q",
+      "note": "Cárcel larga + Escudo Negro frenan tu burst: flanqueá desde muro lateral para evitar la Q de frente."
     }
   },
   "Naafiri": {
@@ -1534,6 +1594,10 @@
       "TOP": 0.02,
       "JUNGLE": 0.04,
       "SUPPORT": 0.94
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Carga de Profundidad es inevitable sin R: guardá Invasión Umbría para esquivarla o esperá a que la gaste."
     }
   },
   "Neeko": {
@@ -1654,6 +1718,10 @@
     "roleWeights": {
       "MID": 0.96,
       "SUPPORT": 0.04
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Onda de Choque cambia la pelea: guardá tu R para esquivarla o entrá recién tras su casteo."
     }
   },
   "Ornn": {
@@ -1690,6 +1758,10 @@
       "JUNGLE": 0.2,
       "MID": 0.15,
       "SUPPORT": 0.3
+    },
+    "keyThreatSpell": {
+      "slot": "W",
+      "note": "Stun point-and-click: entrá cuando esté gastado o absorbelo con Filo de la Noche."
     }
   },
   "Poppy": {
@@ -1708,6 +1780,10 @@
       "TOP": 0.35,
       "JUNGLE": 0.25,
       "SUPPORT": 0.4
+    },
+    "keyThreatSpell": {
+      "slot": "W",
+      "note": "Presencia Inalterable cancela tu Q: no deshes cerca de ella mientras tenga W activa."
     }
   },
   "Pyke": {
@@ -2006,6 +2082,10 @@
       "TOP": 0.9,
       "MID": 0.04,
       "SUPPORT": 0.06
+    },
+    "keyThreatSpell": {
+      "slot": "W",
+      "note": "Esquivá el centro de daño verdadero de W usando Q lateral o entrando dentro de R."
     }
   },
   "Shaco": {
@@ -2191,6 +2271,10 @@
       "MID": 0.35,
       "ADC": 0.15,
       "SUPPORT": 0.45
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Cortá el combate si no tenés anti-heal o esperá a que se apague su Ascensión Demoníaca."
     }
   },
   "Sylas": {
@@ -2225,6 +2309,10 @@
     "roleWeights": {
       "MID": 0.96,
       "ADC": 0.04
+    },
+    "keyThreatSpell": {
+      "slot": "E",
+      "note": "Dispersar a los Débiles te frena el dash: entrá en ángulo lateral fuera de la línea de orbes."
     }
   },
   "TahmKench": {
@@ -2328,6 +2416,10 @@
     "roleWeights": {
       "TOP": 0.01,
       "SUPPORT": 0.99
+    },
+    "keyThreatSpell": {
+      "slot": "E",
+      "note": "Despellejar cancela tu dash de Q: entrá por detrás tras gastar su E o Q."
     }
   },
   "Tristana": {
@@ -2547,6 +2639,10 @@
     "damageProfile": "AD",
     "roleWeights": {
       "JUNGLE": 0.95
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Asalto y Batería te fija en equipo: guardá R para volverte inalcanzable cuando te apunte."
     }
   },
   "Viego": {
@@ -2565,6 +2661,10 @@
       "TOP": 0.03,
       "JUNGLE": 0.92,
       "MID": 0.05
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Rompecorazones ejecuta y le da reset: evitá darle tu cuerpo en pelea cerrada."
     }
   },
   "Viktor": {

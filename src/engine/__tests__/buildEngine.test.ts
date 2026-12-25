@@ -80,7 +80,7 @@ describe('buildEngine', () => {
     const form = scoreDraftForm(enemies, [], ctx.weights);
     expect(form.recommendedForm).toBe('BLUE');
 
-    const { orderedBuild, runes } = buildOrderedPlanAndRunes(
+    const { orderedBuild, runes, firstBackPlan } = buildOrderedPlanAndRunes(
       form.recommendedForm,
       enemies,
       [],
@@ -92,6 +92,22 @@ describe('buildEngine', () => {
     expect(orderedBuild.starter.itemId).toBe(1102); // Gustwalker
     expect(orderedBuild.secondCore.itemId).toBe(6695); // Serpent's Fang rushed!
     expect(orderedBuild.secondCore.reason).toMatch(/Lulu|Orianna/);
+
+    // Verify First Back breakpoints match item-components catalog & firstCore recipe tree
+    expect(firstBackPlan.firstCoreItemId).toBe(orderedBuild.firstCore.itemId);
+    expect(firstBackPlan.tiers).toHaveLength(3);
+    const compMap = new Map(ctx.itemComponents.map((c) => [c.id, c]));
+    for (const tier of firstBackPlan.tiers) {
+      expect(tier.components.length).toBeGreaterThanOrEqual(1);
+      for (const comp of tier.components) {
+        expect(compMap.get(comp.id)?.totalGold).toBe(comp.totalGold);
+      }
+      const sumGold = tier.components.reduce(
+        (acc, c) => acc + c.totalGold * c.quantity,
+        0
+      );
+      expect(tier.totalGold).toBe(sumGold);
+    }
 
     const runeCatalogIds = new Set(ctx.runes.map((r) => r.id));
     expect(runeCatalogIds.has(runes.keystone.id)).toBe(true);

@@ -100,6 +100,9 @@ export class LcuStateMachine {
         draft: this.snapshot.draft ?? {
           mapSide: null,
           localPlayerRole: null,
+          localPlayerSpells: [],
+          localPlayerHasSmite: null,
+          missingSmiteWarning: false,
           enemyChampionIds: [],
           allies: [],
         },

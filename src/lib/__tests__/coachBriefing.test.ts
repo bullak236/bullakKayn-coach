@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { analyzeDraft } from '@/engine/analyzeDraft';
 import { loadChampionTagsCatalog } from '@/lib/championTags';
+import { loadKaynClearGuides } from '@/lib/clearGuides';
 import { loadEngineWeights } from '@/lib/engineWeights';
 import { loadJungleMapNodes } from '@/lib/mapNodes';
 import { syncPatchData } from '@/lib/patchSync';
@@ -8,12 +9,14 @@ import { generateCoachBriefing } from '@/lib/coachBriefing';
 import { CoachBriefingResponseSchema } from '@/lib/schemas';
 
 async function buildGoldenDraftAnalysis() {
-  const [patch, championTags, weights, mapNodes] = await Promise.all([
-    syncPatchData(),
-    loadChampionTagsCatalog(),
-    loadEngineWeights(),
-    loadJungleMapNodes(),
-  ]);
+  const [patch, championTags, weights, mapNodes, clearGuides] =
+    await Promise.all([
+      syncPatchData(),
+      loadChampionTagsCatalog(),
+      loadEngineWeights(),
+      loadJungleMapNodes(),
+      loadKaynClearGuides(),
+    ]);
   const idByKey = new Map(patch.champions.map((c) => [c.key, c.championId]));
 
   return analyzeDraft(
@@ -31,10 +34,13 @@ async function buildGoldenDraftAnalysis() {
       patchVersion: patch.meta.patchVersion,
       champions: patch.champions,
       items: patch.items,
+      itemComponents: patch.itemComponents,
+      kaynSpells: patch.kaynSpells,
       runes: patch.runes,
       championTags,
       weights,
       mapNodes,
+      clearGuides,
     }
   );
 }

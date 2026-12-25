@@ -1,5 +1,6 @@
 import type { EngineContext } from '@/engine/types';
 import { loadChampionTagsCatalog } from '@/lib/championTags';
+import { loadKaynClearGuides } from '@/lib/clearGuides';
 import { loadEngineWeights } from '@/lib/engineWeights';
 import { loadJungleMapNodes } from '@/lib/mapNodes';
 import { syncPatchData } from '@/lib/patchSync';
@@ -13,14 +14,18 @@ export function getRealEngineContext(): Promise<EngineContext> {
       loadChampionTagsCatalog(),
       loadEngineWeights(),
       loadJungleMapNodes(),
-    ]).then(([patch, championTags, weights, mapNodes]) => ({
+      loadKaynClearGuides(),
+    ]).then(([patch, championTags, weights, mapNodes, clearGuides]) => ({
       patchVersion: patch.meta.patchVersion,
       champions: patch.champions,
       items: patch.items,
+      itemComponents: patch.itemComponents,
+      kaynSpells: patch.kaynSpells,
       runes: patch.runes,
       championTags,
       weights,
       mapNodes,
+      clearGuides,
     }));
   }
   return cachedContextPromise;

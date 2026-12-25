@@ -55,6 +55,20 @@ describe('macroCoach', () => {
     ).toBe('LANE_BOT');
     expect(noAlliesResult.macroPlan.teamfightPlan).toHaveLength(3);
 
+    // Enemy Key Cooldowns extracted from championFull.json real spell cooldowns
+    const keyCds = noAlliesResult.macroPlan.enemyKeyCooldowns;
+    expect(keyCds.length).toBeGreaterThanOrEqual(3);
+    expect(keyCds.length).toBeLessThanOrEqual(4);
+    for (const cd of keyCds) {
+      expect(cd.cooldownRank1).toBeGreaterThan(0);
+      expect(cd.cooldownMaxRank).toBeGreaterThan(0);
+      expect(cd.spellIconUrl).toContain('ddragon.leagueoflegends.com');
+      expect(cd.windowNote.length).toBeGreaterThan(10);
+    }
+    expect(keyCds.some((c) => c.championName === 'Lulu' && c.slot === 'W')).toBe(true);
+    expect(keyCds.some((c) => c.championName === 'Lee Sin' && c.slot === 'R')).toBe(true);
+    expect(keyCds.some((c) => c.championName === 'Orianna' && c.slot === 'R')).toBe(true);
+
     // Loading Leona SUPPORT increases BOT gank score further
     const withLeona = resolveAllyParticipants(
       [{ championId: champIdByKey(ctx, 'Leona'), role: 'SUPPORT' }],

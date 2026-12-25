@@ -26,6 +26,7 @@ function makeItem(
     totalGold,
     tags,
     passiveDescription: '',
+    from: [],
     stats: {
       ad: 0,
       lethality: 0,

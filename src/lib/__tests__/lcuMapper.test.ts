@@ -194,4 +194,60 @@ describe('lcuMapper', () => {
       { championId: 117 },
     ]);
   });
+
+  it('detects missing Smite (11) when local player is JUNGLE or Kayn (141) with Flash + Ignite [4, 14]', () => {
+    const missingSmite = mapChampSelectSession({
+      localPlayerCellId: 1,
+      myTeam: [
+        {
+          cellId: 1,
+          championId: 141,
+          assignedPosition: 'jungle',
+          spell1Id: 4,
+          spell2Id: 14,
+          team: 1,
+        },
+      ],
+      theirTeam: [],
+    });
+    expect(missingSmite.localPlayerSpells).toEqual([4, 14]);
+    expect(missingSmite.localPlayerHasSmite).toBe(false);
+    expect(missingSmite.missingSmiteWarning).toBe(true);
+
+    const hasSmite = mapChampSelectSession({
+      localPlayerCellId: 1,
+      myTeam: [
+        {
+          cellId: 1,
+          championId: 141,
+          assignedPosition: 'jungle',
+          spell1Id: 4,
+          spell2Id: 11,
+          team: 1,
+        },
+      ],
+      theirTeam: [],
+    });
+    expect(hasSmite.localPlayerSpells).toEqual([4, 11]);
+    expect(hasSmite.localPlayerHasSmite).toBe(true);
+    expect(hasSmite.missingSmiteWarning).toBe(false);
+
+    // Non-jungle without Kayn -> no warning
+    const topLaner = mapChampSelectSession({
+      localPlayerCellId: 0,
+      myTeam: [
+        {
+          cellId: 0,
+          championId: 122,
+          assignedPosition: 'top',
+          spell1Id: 4,
+          spell2Id: 12,
+          team: 1,
+        },
+      ],
+      theirTeam: [],
+    });
+    expect(topLaner.localPlayerHasSmite).toBe(false);
+    expect(topLaner.missingSmiteWarning).toBe(false);
+  });
 });

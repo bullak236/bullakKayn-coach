@@ -95,6 +95,7 @@ describe('champion-tags-overrides and tactical catalog builder', () => {
         roles: ['JUNGLE', 'TOP'],
         baseStats: { hp: 610, hpPerLevel: 99, armor: 31, armorPerLevel: 4.7, mr: 28 },
         resource: 'Mana',
+        spells: [],
       },
       {
         championId: 904,
@@ -106,6 +107,7 @@ describe('champion-tags-overrides and tactical catalog builder', () => {
         roles: ['TOP', 'JUNGLE'],
         baseStats: { hp: 645, hpPerLevel: 104, armor: 36, armorPerLevel: 4.6, mr: 32 },
         resource: 'Mana',
+        spells: [],
       },
     ];
 

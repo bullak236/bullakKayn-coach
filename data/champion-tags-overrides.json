@@ -12,7 +12,10 @@
     "gankSetupScore": 1,
     "earlyJgThreat": 1,
     "damageProfile": "AD",
-    "roleWeights": { "JUNGLE": 0.98, "TOP": 0.02 }
+    "roleWeights": {
+      "JUNGLE": 0.98,
+      "TOP": 0.02
+    }
   },
   "Lillia": {
     "orbProfileOverride": "RED",
@@ -27,7 +30,10 @@
     "gankSetupScore": 2,
     "earlyJgThreat": 2,
     "damageProfile": "AP",
-    "roleWeights": { "JUNGLE": 0.93, "TOP": 0.07 }
+    "roleWeights": {
+      "JUNGLE": 0.93,
+      "TOP": 0.07
+    }
   },
   "Rakan": {
     "orbProfileOverride": "RED",
@@ -42,7 +48,10 @@
     "gankSetupScore": 3,
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
-    "roleWeights": { "SUPPORT": 0.98, "MID": 0.02 }
+    "roleWeights": {
+      "SUPPORT": 0.98,
+      "MID": 0.02
+    }
   },
   "Nilah": {
     "orbProfileOverride": "RED",
@@ -57,7 +66,10 @@
     "gankSetupScore": 2,
     "earlyJgThreat": null,
     "damageProfile": "AD",
-    "roleWeights": { "ADC": 0.98, "TOP": 0.02 }
+    "roleWeights": {
+      "ADC": 0.98,
+      "TOP": 0.02
+    }
   },
   "Urgot": {
     "orbProfileOverride": "BLUE",
@@ -72,7 +84,10 @@
     "gankSetupScore": 2,
     "earlyJgThreat": null,
     "damageProfile": "AD",
-    "roleWeights": { "TOP": 0.97, "MID": 0.03 }
+    "roleWeights": {
+      "TOP": 0.97,
+      "MID": 0.03
+    }
   },
   "Thresh": {
     "orbProfileOverride": "BLUE",
@@ -87,7 +102,14 @@
     "gankSetupScore": 3,
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
-    "roleWeights": { "SUPPORT": 0.99, "TOP": 0.01 }
+    "roleWeights": {
+      "SUPPORT": 0.99,
+      "TOP": 0.01
+    },
+    "keyThreatSpell": {
+      "slot": "E",
+      "note": "Despellejar cancela tu dash de Q: entrá por detrás tras gastar su E o Q."
+    }
   },
   "Jayce": {
     "orbProfileOverride": "TRANSFORMER",
@@ -102,7 +124,10 @@
     "gankSetupScore": 1,
     "earlyJgThreat": null,
     "damageProfile": "AD",
-    "roleWeights": { "TOP": 0.65, "MID": 0.35 }
+    "roleWeights": {
+      "TOP": 0.65,
+      "MID": 0.35
+    }
   },
   "Nidalee": {
     "orbProfileOverride": "TRANSFORMER",
@@ -117,7 +142,10 @@
     "gankSetupScore": 0,
     "earlyJgThreat": 3,
     "damageProfile": "AP",
-    "roleWeights": { "JUNGLE": 0.95, "SUPPORT": 0.05 }
+    "roleWeights": {
+      "JUNGLE": 0.95,
+      "SUPPORT": 0.05
+    }
   },
   "Elise": {
     "orbProfileOverride": "TRANSFORMER",
@@ -132,7 +160,10 @@
     "gankSetupScore": 2,
     "earlyJgThreat": 3,
     "damageProfile": "AP",
-    "roleWeights": { "JUNGLE": 0.82, "SUPPORT": 0.18 }
+    "roleWeights": {
+      "JUNGLE": 0.82,
+      "SUPPORT": 0.18
+    }
   },
   "Gnar": {
     "orbProfileOverride": "TRANSFORMER",
@@ -147,7 +178,10 @@
     "gankSetupScore": 2,
     "earlyJgThreat": null,
     "damageProfile": "AD",
-    "roleWeights": { "TOP": 0.98, "MID": 0.02 }
+    "roleWeights": {
+      "TOP": 0.98,
+      "MID": 0.02
+    }
   },
   "Kayle": {
     "orbProfileOverride": "KAYLE_SCALING",
@@ -162,7 +196,14 @@
     "gankSetupScore": 1,
     "earlyJgThreat": null,
     "damageProfile": "HYBRID",
-    "roleWeights": { "TOP": 0.85, "MID": 0.15 }
+    "roleWeights": {
+      "TOP": 0.85,
+      "MID": 0.15
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Intervención Divina anula tu ejecución: forzala con poke de W/Q antes de comprometer tu R."
+    }
   },
   "LeeSin": {
     "durability": "BRUISER",
@@ -176,7 +217,14 @@
     "gankSetupScore": 2,
     "earlyJgThreat": 3,
     "damageProfile": "AD",
-    "roleWeights": { "JUNGLE": 0.92, "TOP": 0.08 }
+    "roleWeights": {
+      "JUNGLE": 0.92,
+      "TOP": 0.08
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Ira del Dragón te saca del objetivo y remata con Q: respetá su R para no quedar pegado a una pared enemiga."
+    }
   },
   "Briar": {
     "durability": "BRUISER",
@@ -190,7 +238,10 @@
     "gankSetupScore": 2,
     "earlyJgThreat": 3,
     "damageProfile": "AD",
-    "roleWeights": { "JUNGLE": 0.94, "TOP": 0.06 }
+    "roleWeights": {
+      "JUNGLE": 0.94,
+      "TOP": 0.06
+    }
   },
   "Viego": {
     "durability": "BRUISER",
@@ -204,7 +255,15 @@
     "gankSetupScore": 1,
     "earlyJgThreat": 2,
     "damageProfile": "AD",
-    "roleWeights": { "JUNGLE": 0.92, "MID": 0.05, "TOP": 0.03 }
+    "roleWeights": {
+      "JUNGLE": 0.92,
+      "MID": 0.05,
+      "TOP": 0.03
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Rompecorazones ejecuta y le da reset: evitá darle tu cuerpo en pelea cerrada."
+    }
   },
   "Graves": {
     "durability": "BRUISER",
@@ -218,7 +277,10 @@
     "gankSetupScore": 1,
     "earlyJgThreat": 3,
     "damageProfile": "AD",
-    "roleWeights": { "JUNGLE": 0.95, "MID": 0.05 }
+    "roleWeights": {
+      "JUNGLE": 0.95,
+      "MID": 0.05
+    }
   },
   "Amumu": {
     "durability": "TANK",
@@ -232,7 +294,14 @@
     "gankSetupScore": 3,
     "earlyJgThreat": 0,
     "damageProfile": "AP",
-    "roleWeights": { "JUNGLE": 0.85, "SUPPORT": 0.15 }
+    "roleWeights": {
+      "JUNGLE": 0.85,
+      "SUPPORT": 0.15
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Maldición de la Momia Triste detiene todo el engage: no te agrupes y esperá a que la gaste."
+    }
   },
   "Evelynn": {
     "durability": "SQUISHY",
@@ -246,7 +315,10 @@
     "gankSetupScore": 2,
     "earlyJgThreat": 0,
     "damageProfile": "AP",
-    "roleWeights": { "JUNGLE": 0.99, "MID": 0.01 }
+    "roleWeights": {
+      "JUNGLE": 0.99,
+      "MID": 0.01
+    }
   },
   "Karthus": {
     "durability": "SQUISHY",
@@ -260,7 +332,11 @@
     "gankSetupScore": 1,
     "earlyJgThreat": 0,
     "damageProfile": "AP",
-    "roleWeights": { "JUNGLE": 0.78, "ADC": 0.14, "MID": 0.08 }
+    "roleWeights": {
+      "JUNGLE": 0.78,
+      "ADC": 0.14,
+      "MID": 0.08
+    }
   },
   "Zed": {
     "durability": "SQUISHY",
@@ -274,7 +350,10 @@
     "gankSetupScore": 1,
     "earlyJgThreat": 1,
     "damageProfile": "AD",
-    "roleWeights": { "MID": 0.85, "JUNGLE": 0.15 }
+    "roleWeights": {
+      "MID": 0.85,
+      "JUNGLE": 0.15
+    }
   },
   "Pyke": {
     "durability": "SQUISHY",
@@ -288,7 +367,10 @@
     "gankSetupScore": 3,
     "earlyJgThreat": null,
     "damageProfile": "AD",
-    "roleWeights": { "SUPPORT": 0.96, "MID": 0.04 }
+    "roleWeights": {
+      "SUPPORT": 0.96,
+      "MID": 0.04
+    }
   },
   "Yasuo": {
     "durability": "SQUISHY",
@@ -302,7 +384,11 @@
     "gankSetupScore": 1,
     "earlyJgThreat": null,
     "damageProfile": "AD",
-    "roleWeights": { "MID": 0.65, "TOP": 0.25, "ADC": 0.10 }
+    "roleWeights": {
+      "MID": 0.65,
+      "TOP": 0.25,
+      "ADC": 0.1
+    }
   },
   "Khazix": {
     "durability": "SQUISHY",
@@ -316,7 +402,10 @@
     "gankSetupScore": 1,
     "earlyJgThreat": 3,
     "damageProfile": "AD",
-    "roleWeights": { "JUNGLE": 0.98, "TOP": 0.02 }
+    "roleWeights": {
+      "JUNGLE": 0.98,
+      "TOP": 0.02
+    }
   },
   "JarvanIV": {
     "durability": "BRUISER",
@@ -330,7 +419,11 @@
     "gankSetupScore": 3,
     "earlyJgThreat": 3,
     "damageProfile": "AD",
-    "roleWeights": { "JUNGLE": 0.88, "TOP": 0.08, "SUPPORT": 0.04 }
+    "roleWeights": {
+      "JUNGLE": 0.88,
+      "TOP": 0.08,
+      "SUPPORT": 0.04
+    }
   },
   "Nocturne": {
     "durability": "BRUISER",
@@ -344,7 +437,11 @@
     "gankSetupScore": 2,
     "earlyJgThreat": 3,
     "damageProfile": "AD",
-    "roleWeights": { "JUNGLE": 0.92, "TOP": 0.05, "MID": 0.03 }
+    "roleWeights": {
+      "JUNGLE": 0.92,
+      "TOP": 0.05,
+      "MID": 0.03
+    }
   },
   "Pantheon": {
     "durability": "BRUISER",
@@ -358,7 +455,16 @@
     "gankSetupScore": 3,
     "earlyJgThreat": 3,
     "damageProfile": "AD",
-    "roleWeights": { "TOP": 0.35, "SUPPORT": 0.30, "JUNGLE": 0.20, "MID": 0.15 }
+    "roleWeights": {
+      "TOP": 0.35,
+      "SUPPORT": 0.3,
+      "JUNGLE": 0.2,
+      "MID": 0.15
+    },
+    "keyThreatSpell": {
+      "slot": "W",
+      "note": "Stun point-and-click: entrá cuando esté gastado o absorbelo con Filo de la Noche."
+    }
   },
   "Poppy": {
     "durability": "TANK",
@@ -372,7 +478,15 @@
     "gankSetupScore": 3,
     "earlyJgThreat": 3,
     "damageProfile": "AD",
-    "roleWeights": { "SUPPORT": 0.40, "TOP": 0.35, "JUNGLE": 0.25 }
+    "roleWeights": {
+      "SUPPORT": 0.4,
+      "TOP": 0.35,
+      "JUNGLE": 0.25
+    },
+    "keyThreatSpell": {
+      "slot": "W",
+      "note": "Presencia Inalterable cancela tu Q: no deshes cerca de ella mientras tenga W activa."
+    }
   },
   "Gragas": {
     "durability": "BRUISER",
@@ -386,7 +500,12 @@
     "gankSetupScore": 3,
     "earlyJgThreat": 2,
     "damageProfile": "AP",
-    "roleWeights": { "TOP": 0.45, "JUNGLE": 0.35, "MID": 0.15, "SUPPORT": 0.05 }
+    "roleWeights": {
+      "TOP": 0.45,
+      "JUNGLE": 0.35,
+      "MID": 0.15,
+      "SUPPORT": 0.05
+    }
   },
   "MonkeyKing": {
     "durability": "BRUISER",
@@ -400,7 +519,10 @@
     "gankSetupScore": 2,
     "earlyJgThreat": 3,
     "damageProfile": "AD",
-    "roleWeights": { "JUNGLE": 0.65, "TOP": 0.35 }
+    "roleWeights": {
+      "JUNGLE": 0.65,
+      "TOP": 0.35
+    }
   },
   "Darius": {
     "durability": "BRUISER",
@@ -414,7 +536,14 @@
     "gankSetupScore": 2,
     "earlyJgThreat": 2,
     "damageProfile": "AD",
-    "roleWeights": { "TOP": 0.93, "JUNGLE": 0.07 }
+    "roleWeights": {
+      "TOP": 0.93,
+      "JUNGLE": 0.07
+    },
+    "keyThreatSpell": {
+      "slot": "E",
+      "note": "Aprehender cancela tu escape: no te dejes agarrar antes de que gaste E en tu equipo."
+    }
   },
   "Mordekaiser": {
     "durability": "BRUISER",
@@ -428,7 +557,14 @@
     "gankSetupScore": 2,
     "earlyJgThreat": 1,
     "damageProfile": "AP",
-    "roleWeights": { "TOP": 0.88, "JUNGLE": 0.12 }
+    "roleWeights": {
+      "TOP": 0.88,
+      "JUNGLE": 0.12
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Reino de la Muerte aísla al carry: esquivá su E y usá Q para salir de su pasiva."
+    }
   },
   "Sett": {
     "durability": "BRUISER",
@@ -442,7 +578,15 @@
     "gankSetupScore": 2,
     "earlyJgThreat": null,
     "damageProfile": "AD",
-    "roleWeights": { "TOP": 0.90, "SUPPORT": 0.06, "MID": 0.04 }
+    "roleWeights": {
+      "TOP": 0.9,
+      "SUPPORT": 0.06,
+      "MID": 0.04
+    },
+    "keyThreatSpell": {
+      "slot": "W",
+      "note": "Esquivá el centro de daño verdadero de W usando Q lateral o entrando dentro de R."
+    }
   },
   "Aatrox": {
     "durability": "BRUISER",
@@ -456,7 +600,10 @@
     "gankSetupScore": 2,
     "earlyJgThreat": null,
     "damageProfile": "AD",
-    "roleWeights": { "TOP": 0.94, "MID": 0.06 }
+    "roleWeights": {
+      "TOP": 0.94,
+      "MID": 0.06
+    }
   },
   "DrMundo": {
     "durability": "TANK",
@@ -470,7 +617,10 @@
     "gankSetupScore": 1,
     "earlyJgThreat": 1,
     "damageProfile": "HYBRID",
-    "roleWeights": { "TOP": 0.85, "JUNGLE": 0.15 }
+    "roleWeights": {
+      "TOP": 0.85,
+      "JUNGLE": 0.15
+    }
   },
   "Ornn": {
     "durability": "TANK",
@@ -484,7 +634,10 @@
     "gankSetupScore": 3,
     "earlyJgThreat": null,
     "damageProfile": "HYBRID",
-    "roleWeights": { "TOP": 0.97, "SUPPORT": 0.03 }
+    "roleWeights": {
+      "TOP": 0.97,
+      "SUPPORT": 0.03
+    }
   },
   "Camille": {
     "durability": "BRUISER",
@@ -498,7 +651,14 @@
     "gankSetupScore": 3,
     "earlyJgThreat": null,
     "damageProfile": "AD",
-    "roleWeights": { "TOP": 0.88, "SUPPORT": 0.12 }
+    "roleWeights": {
+      "TOP": 0.88,
+      "SUPPORT": 0.12
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Ultimátum Hextech te encierra: guardá R para ganar tiempo dentro o esperar que la use en otro aliado."
+    }
   },
   "Lulu": {
     "durability": "SQUISHY",
@@ -512,7 +672,14 @@
     "gankSetupScore": 2,
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
-    "roleWeights": { "SUPPORT": 0.97, "MID": 0.03 }
+    "roleWeights": {
+      "SUPPORT": 0.97,
+      "MID": 0.03
+    },
+    "keyThreatSpell": {
+      "slot": "W",
+      "note": "Polimorfia te corta el combo por completo: esperá a que la gaste antes de comprometer Q/W o entrá con Filo de la Noche."
+    }
   },
   "Leona": {
     "durability": "TANK",
@@ -526,7 +693,14 @@
     "gankSetupScore": 3,
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
-    "roleWeights": { "SUPPORT": 0.99, "TOP": 0.01 }
+    "roleWeights": {
+      "SUPPORT": 0.99,
+      "TOP": 0.01
+    },
+    "keyThreatSpell": {
+      "slot": "Q",
+      "note": "Stun corto en cooldown bajo: no te quedes pegado si falla su E; reseteá ángulo con E."
+    }
   },
   "Nautilus": {
     "durability": "TANK",
@@ -540,7 +714,15 @@
     "gankSetupScore": 3,
     "earlyJgThreat": 1,
     "damageProfile": "UTILITY",
-    "roleWeights": { "SUPPORT": 0.94, "JUNGLE": 0.04, "TOP": 0.02 }
+    "roleWeights": {
+      "SUPPORT": 0.94,
+      "JUNGLE": 0.04,
+      "TOP": 0.02
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Carga de Profundidad es inevitable sin R: guardá Invasión Umbría para esquivarla o esperá a que la gaste."
+    }
   },
   "Soraka": {
     "durability": "SQUISHY",
@@ -554,7 +736,10 @@
     "gankSetupScore": 1,
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
-    "roleWeights": { "SUPPORT": 0.98, "TOP": 0.02 }
+    "roleWeights": {
+      "SUPPORT": 0.98,
+      "TOP": 0.02
+    }
   },
   "Karma": {
     "durability": "SQUISHY",
@@ -568,7 +753,11 @@
     "gankSetupScore": 2,
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
-    "roleWeights": { "SUPPORT": 0.78, "MID": 0.16, "TOP": 0.06 }
+    "roleWeights": {
+      "SUPPORT": 0.78,
+      "MID": 0.16,
+      "TOP": 0.06
+    }
   },
   "Malzahar": {
     "durability": "SQUISHY",
@@ -582,7 +771,14 @@
     "gankSetupScore": 3,
     "earlyJgThreat": null,
     "damageProfile": "AP",
-    "roleWeights": { "MID": 0.95, "TOP": 0.05 }
+    "roleWeights": {
+      "MID": 0.95,
+      "TOP": 0.05
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Supresión point-and-click: no entres primero ni sin Filo de la Noche; castigá cuando esté en enfriamiento."
+    }
   },
   "Orianna": {
     "durability": "SQUISHY",
@@ -596,7 +792,14 @@
     "gankSetupScore": 2,
     "earlyJgThreat": null,
     "damageProfile": "AP",
-    "roleWeights": { "MID": 0.96, "SUPPORT": 0.04 }
+    "roleWeights": {
+      "MID": 0.96,
+      "SUPPORT": 0.04
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Onda de Choque cambia la pelea: guardá tu R para esquivarla o entrá recién tras su casteo."
+    }
   },
   "Lux": {
     "durability": "SQUISHY",
@@ -610,7 +813,14 @@
     "gankSetupScore": 2,
     "earlyJgThreat": null,
     "damageProfile": "AP",
-    "roleWeights": { "MID": 0.55, "SUPPORT": 0.45 }
+    "roleWeights": {
+      "MID": 0.55,
+      "SUPPORT": 0.45
+    },
+    "keyThreatSpell": {
+      "slot": "Q",
+      "note": "Esquivá el Hechizo de Luz lateralmente con Q/E antes de comprometer todo el combo."
+    }
   },
   "Syndra": {
     "durability": "SQUISHY",
@@ -624,7 +834,14 @@
     "gankSetupScore": 2,
     "earlyJgThreat": null,
     "damageProfile": "AP",
-    "roleWeights": { "MID": 0.96, "ADC": 0.04 }
+    "roleWeights": {
+      "MID": 0.96,
+      "ADC": 0.04
+    },
+    "keyThreatSpell": {
+      "slot": "E",
+      "note": "Dispersar a los Débiles te frena el dash: entrá en ángulo lateral fuera de la línea de orbes."
+    }
   },
   "Yone": {
     "durability": "SQUISHY",
@@ -638,7 +855,10 @@
     "gankSetupScore": 2,
     "earlyJgThreat": null,
     "damageProfile": "HYBRID",
-    "roleWeights": { "MID": 0.62, "TOP": 0.38 }
+    "roleWeights": {
+      "MID": 0.62,
+      "TOP": 0.38
+    }
   },
   "Ahri": {
     "durability": "SQUISHY",
@@ -652,7 +872,14 @@
     "gankSetupScore": 2,
     "earlyJgThreat": null,
     "damageProfile": "AP",
-    "roleWeights": { "MID": 0.97, "SUPPORT": 0.03 }
+    "roleWeights": {
+      "MID": 0.97,
+      "SUPPORT": 0.03
+    },
+    "keyThreatSpell": {
+      "slot": "E",
+      "note": "Encanto te frena el engage: amagá desde muro o usá Filo de la Noche para absorberlo."
+    }
   },
   "Lissandra": {
     "durability": "SQUISHY",
@@ -666,7 +893,14 @@
     "gankSetupScore": 3,
     "earlyJgThreat": null,
     "damageProfile": "AP",
-    "roleWeights": { "MID": 0.94, "SUPPORT": 0.06 }
+    "roleWeights": {
+      "MID": 0.94,
+      "SUPPORT": 0.06
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Tumba Congelada corta tu entrada en seco: respetá su rango y esperá que la use en tu frontline."
+    }
   },
   "Jinx": {
     "durability": "SQUISHY",
@@ -680,7 +914,14 @@
     "gankSetupScore": 1,
     "earlyJgThreat": null,
     "damageProfile": "AD",
-    "roleWeights": { "ADC": 0.99, "MID": 0.01 }
+    "roleWeights": {
+      "ADC": 0.99,
+      "MID": 0.01
+    },
+    "keyThreatSpell": {
+      "slot": "E",
+      "note": "No pises Mascafuegos en choke points; flanqueá por detrás del muro para borrarla antes de que arme distancia."
+    }
   },
   "Ezreal": {
     "durability": "SQUISHY",
@@ -694,7 +935,10 @@
     "gankSetupScore": 0,
     "earlyJgThreat": null,
     "damageProfile": "HYBRID",
-    "roleWeights": { "ADC": 0.95, "MID": 0.05 }
+    "roleWeights": {
+      "ADC": 0.95,
+      "MID": 0.05
+    }
   },
   "Smolder": {
     "durability": "SQUISHY",
@@ -708,7 +952,11 @@
     "gankSetupScore": 0,
     "earlyJgThreat": null,
     "damageProfile": "HYBRID",
-    "roleWeights": { "ADC": 0.75, "MID": 0.18, "TOP": 0.07 }
+    "roleWeights": {
+      "ADC": 0.75,
+      "MID": 0.18,
+      "TOP": 0.07
+    }
   },
   "Caitlyn": {
     "durability": "SQUISHY",
@@ -722,7 +970,10 @@
     "gankSetupScore": 1,
     "earlyJgThreat": null,
     "damageProfile": "AD",
-    "roleWeights": { "ADC": 0.97, "MID": 0.03 }
+    "roleWeights": {
+      "ADC": 0.97,
+      "MID": 0.03
+    }
   },
   "Kaisa": {
     "durability": "SQUISHY",
@@ -736,7 +987,10 @@
     "gankSetupScore": 0,
     "earlyJgThreat": null,
     "damageProfile": "HYBRID",
-    "roleWeights": { "ADC": 0.95, "MID": 0.05 }
+    "roleWeights": {
+      "ADC": 0.95,
+      "MID": 0.05
+    }
   },
   "Swain": {
     "durability": "BRUISER",
@@ -750,7 +1004,16 @@
     "gankSetupScore": 2,
     "earlyJgThreat": null,
     "damageProfile": "AP",
-    "roleWeights": { "SUPPORT": 0.45, "MID": 0.35, "ADC": 0.15, "TOP": 0.05 }
+    "roleWeights": {
+      "SUPPORT": 0.45,
+      "MID": 0.35,
+      "ADC": 0.15,
+      "TOP": 0.05
+    },
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Cortá el combate si no tenés anti-heal o esperá a que se apague su Ascensión Demoníaca."
+    }
   },
   "Seraphine": {
     "durability": "SQUISHY",
@@ -764,57 +1027,136 @@
     "gankSetupScore": 2,
     "earlyJgThreat": null,
     "damageProfile": "UTILITY",
-    "roleWeights": { "SUPPORT": 0.65, "ADC": 0.25, "MID": 0.10 }
+    "roleWeights": {
+      "SUPPORT": 0.65,
+      "ADC": 0.25,
+      "MID": 0.1
+    }
   },
   "Senna": {
-    "roleWeights": { "SUPPORT": 0.92, "ADC": 0.35 }
+    "roleWeights": {
+      "SUPPORT": 0.92,
+      "ADC": 0.35
+    }
   },
   "Taric": {
-    "roleWeights": { "SUPPORT": 0.95, "TOP": 0.05 }
+    "roleWeights": {
+      "SUPPORT": 0.95,
+      "TOP": 0.05
+    }
   },
   "Malphite": {
-    "roleWeights": { "TOP": 0.90, "MID": 0.25, "SUPPORT": 0.20 }
+    "roleWeights": {
+      "TOP": 0.9,
+      "MID": 0.25,
+      "SUPPORT": 0.2
+    }
   },
   "Shen": {
-    "roleWeights": { "TOP": 0.92, "SUPPORT": 0.35 }
+    "roleWeights": {
+      "TOP": 0.92,
+      "SUPPORT": 0.35
+    }
   },
   "Gwen": {
-    "roleWeights": { "TOP": 0.92, "JUNGLE": 0.35 }
+    "roleWeights": {
+      "TOP": 0.92,
+      "JUNGLE": 0.35
+    }
   },
   "Jax": {
-    "roleWeights": { "TOP": 0.92, "JUNGLE": 0.40 }
+    "roleWeights": {
+      "TOP": 0.92,
+      "JUNGLE": 0.4
+    }
   },
   "Rumble": {
-    "roleWeights": { "TOP": 0.92, "MID": 0.35 }
+    "roleWeights": {
+      "TOP": 0.92,
+      "MID": 0.35
+    }
   },
   "Irelia": {
-    "roleWeights": { "TOP": 0.85, "MID": 0.60 }
+    "roleWeights": {
+      "TOP": 0.85,
+      "MID": 0.6
+    }
   },
   "Teemo": {
-    "roleWeights": { "TOP": 0.90, "JUNGLE": 0.25, "SUPPORT": 0.20 }
+    "roleWeights": {
+      "TOP": 0.9,
+      "JUNGLE": 0.25,
+      "SUPPORT": 0.2
+    }
   },
   "TwistedFate": {
-    "roleWeights": { "MID": 0.92, "TOP": 0.25, "ADC": 0.20 }
+    "roleWeights": {
+      "MID": 0.92,
+      "TOP": 0.25,
+      "ADC": 0.2
+    }
   },
   "TahmKench": {
-    "roleWeights": { "TOP": 0.65, "SUPPORT": 0.60 }
+    "roleWeights": {
+      "TOP": 0.65,
+      "SUPPORT": 0.6
+    }
   },
   "Brand": {
-    "roleWeights": { "SUPPORT": 0.85, "JUNGLE": 0.45, "MID": 0.35 }
+    "roleWeights": {
+      "SUPPORT": 0.85,
+      "JUNGLE": 0.45,
+      "MID": 0.35
+    }
   },
   "Maokai": {
-    "roleWeights": { "SUPPORT": 0.80, "JUNGLE": 0.55, "TOP": 0.20 }
+    "roleWeights": {
+      "SUPPORT": 0.8,
+      "JUNGLE": 0.55,
+      "TOP": 0.2
+    }
   },
   "Xerath": {
-    "roleWeights": { "SUPPORT": 0.80, "MID": 0.60 }
+    "roleWeights": {
+      "SUPPORT": 0.8,
+      "MID": 0.6
+    }
   },
   "Velkoz": {
-    "roleWeights": { "SUPPORT": 0.78, "MID": 0.58 }
+    "roleWeights": {
+      "SUPPORT": 0.78,
+      "MID": 0.58
+    }
   },
   "Ziggs": {
-    "roleWeights": { "ADC": 0.72, "MID": 0.68 }
+    "roleWeights": {
+      "ADC": 0.72,
+      "MID": 0.68
+    }
   },
   "Heimerdinger": {
-    "roleWeights": { "TOP": 0.60, "MID": 0.55, "SUPPORT": 0.35 }
+    "roleWeights": {
+      "TOP": 0.6,
+      "MID": 0.55,
+      "SUPPORT": 0.35
+    }
+  },
+  "Morgana": {
+    "keyThreatSpell": {
+      "slot": "Q",
+      "note": "Cárcel larga + Escudo Negro frenan tu burst: flanqueá desde muro lateral para evitar la Q de frente."
+    }
+  },
+  "Kindred": {
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Respiro de Cordera salva al carry: no gastes R para rematar dentro del círculo, esperá al cierre."
+    }
+  },
+  "Vi": {
+    "keyThreatSpell": {
+      "slot": "R",
+      "note": "Asalto y Batería te fija en equipo: guardá R para volverte inalcanzable cuando te apunte."
+    }
   }
 }

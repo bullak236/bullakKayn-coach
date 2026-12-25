@@ -1,10 +1,10 @@
 @echo off
 setlocal
-title BullakKayn Coach v1.2.0 (Local Server)
+title BullakKayn Coach v1.3.0 (Local Server)
 cd /d "%~dp0"
 
 echo ============================================================
-echo   BULLAKKAYN COACH v1.2.0 - Asistente Local para Windows
+echo   BULLAKKAYN COACH v1.3.0 - Asistente Local para Windows
 echo ============================================================
 echo.
 

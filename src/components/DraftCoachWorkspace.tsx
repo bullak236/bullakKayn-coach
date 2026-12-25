@@ -30,6 +30,8 @@ import { MacroBriefingPanel } from '@/components/MacroBriefingPanel';
 import { OrderedBuildTrack } from '@/components/OrderedBuildTrack';
 import { OtpMetaPanel } from '@/components/OtpMetaPanel';
 import { RunePagePanel } from '@/components/RunePagePanel';
+import { SkillOrderPanel } from '@/components/SkillOrderPanel';
+import { AlertTriangleIcon } from '@/components/icons';
 import {
   TacticalHeader,
   type PresetDraftKey,
@@ -119,6 +121,7 @@ export function DraftCoachWorkspace({
   const [lcuStatus, setLcuStatus] =
     useState<LcuConnectionStatus>('DISCONNECTED');
   const [lcuAutoSync, setLcuAutoSync] = useState(true);
+  const [missingSmiteWarning, setMissingSmiteWarning] = useState(false);
   const [otpStats, setOtpStats] = useState<OtpMetaStats | null>(
     initialOtpStatus.stats
   );
@@ -275,6 +278,7 @@ export function DraftCoachWorkspace({
 
         if (snapshot.status === 'CHAMP_SELECT' && snapshot.draft) {
           const incomingDraft = snapshot.draft;
+          setMissingSmiteWarning(Boolean(incomingDraft.missingSmiteWarning));
           if (incomingDraft.mapSide) {
             setMapSide(incomingDraft.mapSide);
           }
@@ -362,6 +366,8 @@ export function DraftCoachWorkspace({
           }
 
           setAllySlots(nextAllies);
+        } else {
+          setMissingSmiteWarning(false);
         }
       } catch {
         // Ignore malformed SSE payload
@@ -547,6 +553,19 @@ export function DraftCoachWorkspace({
         id="main-cockpit"
         className="mx-auto max-w-[1440px] space-y-4 px-4 pt-4 sm:px-6"
       >
+        {missingSmiteWarning && lcuStatus === 'CHAMP_SELECT' ? (
+          <div
+            role="alert"
+            data-testid="missing-smite-banner"
+            className="flex items-center gap-2.5 rounded-xl border border-rose-500/70 bg-rose-950/80 px-4 py-3 text-sm font-semibold text-rose-100"
+          >
+            <AlertTriangleIcon className="h-5 w-5 shrink-0 text-rose-300" />
+            <span>
+              ¡Atención! No tenés Aplastar (Smite) equipado en Champ Select. Cambiá uno de tus hechizos antes de que cierre la sala.
+            </span>
+          </div>
+        ) : null}
+
         <DraftInputPanel
           mapSide={mapSide}
           enemySlots={enemySlots}
@@ -648,13 +667,20 @@ export function DraftCoachWorkspace({
                 </div>
               </div>
 
-              {/* Row 2: Strictly Ordered 7-Slot Build Track */}
+              {/* Row 2: Skill Order (1-18) */}
+              <SkillOrderPanel
+                skillOrder={analysis.skillOrder}
+                recommendedForm={analysis.formRecommendation.recommendedForm}
+              />
+
+              {/* Row 3: Strictly Ordered 7-Slot Build Track + First Back Breakpoints */}
               <OrderedBuildTrack
                 orderedBuild={analysis.orderedBuild}
                 otpTopCoreItemIds={otpTopCoreItemIds}
+                firstBackPlan={analysis.firstBackPlan}
               />
 
-              {/* Row 3: Interactive Minimap SVG + Macro Briefing */}
+              {/* Row 4: Interactive Minimap SVG + Clear Timers + Macro Briefing */}
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
                 <div className="lg:col-span-7">
                   <JunglePathingMap
@@ -662,6 +688,7 @@ export function DraftCoachWorkspace({
                     mapNodes={mapNodes}
                     pathingPlan={analysis.pathingPlan}
                     recommendedForm={analysis.formRecommendation.recommendedForm}
+                    clearGuide={analysis.clearGuide}
                   />
                 </div>
                 <div className="lg:col-span-5">
@@ -687,7 +714,7 @@ export function DraftCoachWorkspace({
         />
       </main>
 
-      <BrandFooter />
+      <BrandFooter currentVersion="1.3.0" />
     </div>
   );
 }

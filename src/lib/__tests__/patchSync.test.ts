@@ -191,6 +191,28 @@ function buildCompleteMockPayloads(version = '16.23.1') {
           attackrange: 175,
         },
       },
+      Kayn: {
+        id: 'Kayn',
+        key: '141',
+        name: 'Kayn',
+        partype: 'Mana',
+        tags: ['Fighter', 'Assassin'],
+        image: { full: 'Kayn.png' },
+        stats: {
+          hp: 650,
+          hpperlevel: 109,
+          armor: 38,
+          armorperlevel: 4.5,
+          spellblock: 32,
+          attackrange: 175,
+        },
+        spells: [
+          { id: 'KaynQ', name: 'Reaping Slash', cooldown: [7, 6.5, 6, 5.5, 5], image: { full: 'KaynQ.png' } },
+          { id: 'KaynW', name: "Blade's Reach", cooldown: [13, 12, 11, 10, 9], image: { full: 'KaynW.png' } },
+          { id: 'KaynE', name: 'Shadow Step', cooldown: [21, 19, 17, 15, 13], image: { full: 'KaynE.png' } },
+          { id: 'KaynR', name: 'Umbral Trespass', cooldown: [120, 100, 80], image: { full: 'KaynR.png' } },
+        ],
+      },
     },
   };
 
@@ -225,6 +247,37 @@ function buildCompleteMockPayloads(version = '16.23.1') {
         maps: { '11': true },
         stats: { FlatMovementSpeedMod: 45 },
       },
+      '1001': {
+        name: 'Boots',
+        description: '<mainText>Move speed.</mainText>',
+        image: { full: '1001.png' },
+        gold: { base: 300, purchasable: true, total: 300, sell: 210 },
+        tags: ['Boots'],
+        into: ['3158'],
+        maps: { '11': true },
+        stats: { FlatMovementSpeedMod: 25 },
+      },
+      '1036': {
+        name: 'Long Sword',
+        description: '<mainText>AD.</mainText>',
+        image: { full: '1036.png' },
+        gold: { base: 350, purchasable: true, total: 350, sell: 245 },
+        tags: ['Damage'],
+        into: ['3134'],
+        maps: { '11': true },
+        stats: { FlatPhysicalDamageMod: 10 },
+      },
+      '3134': {
+        name: 'Serrated Dirk',
+        description: '<mainText>AD + Lethality.</mainText>',
+        image: { full: '3134.png' },
+        gold: { base: 300, purchasable: true, total: 1000, sell: 700 },
+        tags: ['Damage'],
+        from: ['1036', '1036'],
+        into: ['6697'],
+        maps: { '11': true },
+        stats: { FlatPhysicalDamageMod: 20 },
+      },
       '6697': {
         name: 'Hubris',
         description:
@@ -232,6 +285,7 @@ function buildCompleteMockPayloads(version = '16.23.1') {
         image: { full: '6697.png' },
         gold: { base: 750, purchasable: true, total: 2800, sell: 1960 },
         tags: ['Damage', 'ArmorPenetration', 'AbilityHaste'],
+        from: ['3134'],
         maps: { '11': true },
         stats: { FlatPhysicalDamageMod: 55 },
       },
@@ -361,7 +415,7 @@ describe('syncPatchData', () => {
         return new Response(JSON.stringify(['16.23.1', '16.22.1']), { status: 200 });
       }
       dataFetchCount++;
-      if (url.endsWith('/champion.json')) {
+      if (url.endsWith('/championFull.json')) {
         return new Response(JSON.stringify(mock.ddragonChampions), { status: 200 });
       }
       if (url.endsWith('/item.json')) {
@@ -417,7 +471,16 @@ describe('syncPatchData', () => {
     const hubris = result.items.find((i) => i.id === 6697);
     expect(hubris?.stats.ad).toBe(55);
     expect(hubris?.stats.lethality).toBe(18);
+    expect(hubris?.from).toEqual([3134]);
     expect(hubris?.passiveDescription).toContain('15 (+ 2 per statue) bonus AD');
+
+    // Kayn spells & item components extracted from championFull.json / item.json
+    expect(result.kaynSpells).toHaveLength(4);
+    expect(result.kaynSpells[0]?.slot).toBe('Q');
+    expect(result.kaynSpells[0]?.cooldowns).toEqual([7, 6.5, 6, 5.5, 5]);
+    expect(result.itemComponents.map((c) => c.id)).toEqual(
+      expect.arrayContaining([1001, 1036, 3134])
+    );
 
     // Runes
     expect(result.runes).toHaveLength(2);
@@ -457,7 +520,7 @@ describe('syncPatchData', () => {
         }
         return new Response(JSON.stringify(activeMock.merakiItems), { status: 200 });
       }
-      if (url.endsWith('/champion.json')) {
+      if (url.endsWith('/championFull.json')) {
         return new Response(JSON.stringify(activeMock.ddragonChampions), { status: 200 });
       }
       if (url.endsWith('/item.json')) {

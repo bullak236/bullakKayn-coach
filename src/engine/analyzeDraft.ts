@@ -1,10 +1,12 @@
 import { buildOrderedPlanAndRunes } from '@/engine/buildEngine';
+import { buildClearGuidePlan } from '@/engine/clearGuideEngine';
 import { scoreDraftForm } from '@/engine/formScorer';
 import { buildMacroAndPathingPlan } from '@/engine/macroCoach';
 import {
   resolveAllyParticipants,
   resolveEnemyRoles,
 } from '@/engine/roleResolver';
+import { buildSkillOrderPlan } from '@/engine/skillOrderEngine';
 import type {
   DraftAnalysisResult,
   DraftInput,
@@ -26,7 +28,7 @@ export function analyzeDraft(
     context.weights
   );
 
-  const { orderedBuild, runes } = buildOrderedPlanAndRunes(
+  const { orderedBuild, runes, firstBackPlan } = buildOrderedPlanAndRunes(
     formRecommendation.recommendedForm,
     resolvedEnemies,
     resolvedAllies,
@@ -41,6 +43,20 @@ export function analyzeDraft(
     context
   );
 
+  const skillOrder = buildSkillOrderPlan(
+    formRecommendation,
+    pathingPlan,
+    macroPlan,
+    context.kaynSpells
+  );
+
+  const clearGuide = buildClearGuidePlan(
+    pathingPlan,
+    skillOrder,
+    macroPlan,
+    context.clearGuides
+  );
+
   const computeTimeMs = Number((performance.now() - startMs).toFixed(3));
 
   return {
@@ -50,9 +66,12 @@ export function analyzeDraft(
     resolvedAllies,
     formRecommendation,
     runes,
+    skillOrder,
     orderedBuild,
+    firstBackPlan,
     macroPlan,
     pathingPlan,
+    clearGuide,
     computeTimeMs,
   };
 }

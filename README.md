@@ -3,12 +3,12 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v1.2.0-38BDF8?style=flat-square" alt="v1.2.0" />
+  <img src="https://img.shields.io/badge/Version-v1.3.0-38BDF8?style=flat-square" alt="v1.3.0" />
   <img src="https://img.shields.io/badge/Next.js-15-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 15" />
   <img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript Strict" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
   <img src="https://img.shields.io/badge/Zod-Validated-3E67B1?style=flat-square" alt="Zod" />
-  <img src="https://img.shields.io/badge/Vitest-84_Tests-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest 84 Tests" />
+  <img src="https://img.shields.io/badge/Vitest-90_Tests-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest 90 Tests" />
   <img src="https://img.shields.io/badge/Riot_LCU_API-Read--Only-D32936?style=flat-square" alt="Riot LCU API Read-Only" />
   <img src="https://img.shields.io/badge/Platform-Windows_Local-0078D6?style=flat-square" alt="Windows Local" />
   <img src="https://img.shields.io/badge/License-MIT-22C55E?style=flat-square" alt="MIT License" />
@@ -82,6 +82,11 @@ Detección de **Rhaast Bruiser (Rojo)** frente a tanques/frontline (`Ornn, Grave
 
 ## Características principales
 
+- **Orden dinámico de habilidades (1–18):** grilla completa con íconos reales de Q, W, E y R de Kayn (`championFull.json`). Bifurca automáticamente el **nivel 3** entre `Q2 Fast Clear` (recorta ~4–5 s antes del Cangrejo de `2:55`) y `W Early Play` (slow de 90% para gank/invade), aplicando **`3Q → W → Q → E`** en Azul y **`Q → W → E`** en Rojo/Morado.
+- **Guía de ejecución del Clear + Benchmarks de Temporada 26:** acoplada 1:1 al minimapa SVG con spawn de `0:55` (Gromp/Krugs `1:07`, Cangrejo `2:55`), subida exacta de habilidad por campamento, uso recomendado de **Smite**, técnica mecánica de cancelación/kiteo y ventana de primer respawn *(solo referencia estática pre-partida; mantiene Modo Silencio en juego)*.
+- **Breakpoints de Primer Back:** calcula 3 escalones reales de oro (`temprano`, `estándar`, `con kill`) leyendo el árbol `from` del `firstCore` desde `item-components.normalized.json`.
+- **Ventanas de Cooldowns Clave rivales:** extrae desde `championFull.json` los cooldowns reales (rango 1 → máximo) de las 3–4 habilidades más peligrosas contra Kayn (ej. Lulu W, Lee Sin R, Orianna R).
+- **Alerta de Smite olvidado (LCU solo lectura):** detecta en Champ Select si sos `JUNGLE` o elegiste a Kayn sin **Aplastar (`spellId 11`)** equipado y muestra una alerta inmediata.
 - **Auto-ordenamiento progresivo en vivo (1 a 5 picks):** desde el primer campeón que muestra el enemigo (ej. Aphelios + Seraphine), el solver parcial ubica cada pick directamente en su casillero lógico (`TOP`, `JG`, `MID`, `ADC`, `SUPP`). Si ves un pick fuera de meta (ej. Vayne Top), podés moverlo en 1 clic a un casillero ocupado o vacío y quedará fijado por `championId` mientras entra el resto del draft.
 - **Roster aliado inteligente + Swaps en tiempo real:** detecta tu rol y ordena a tus 4 compañeros por su `assignedPosition` real en LCU, reflejando al instante tanto **swaps de línea/posición** como **swaps de campeón** (y usando inferencia automática en personalizadas/bots).
 - **Motor de Forma (`Azul` / `Morado` / `Rojo`):** puntaje ponderado con porcentaje de confianza, desglose trazable por campeón y **alerta de conflicto de orbes**.
@@ -95,7 +100,7 @@ Detección de **Rhaast Bruiser (Rojo)** frente a tanques/frontline (`Ornn, Grave
 ## Arquitectura e Ingeniería destacada
 
 - **Motor determinístico puro (`< 1 ms` en caliente):** todo `src/engine/` corre en TypeScript estricto sin dependencias de React ni red, incluyendo `resolvePartialRoles` ($P(5, k) \le 120$ permutaciones en `< 0.1 ms`) sobre pesos de rol curados para los **173 campeones**.
-- **Calidad verificada por TDD (`84 tests` en `20 archivos` Vitest):** cobertura unitaria y de integración sobre escenarios *Golden Draft*, solver parcial con bloqueos manuales por `championId`, swaps de posición/campeón en LCU, Modo Silencio, comparador `semver` y clasificador `match-v5`.
+- **Calidad verificada por TDD (`90 tests` en `22 archivos` Vitest):** cobertura unitaria y de integración sobre escenarios *Golden Draft*, `skillOrderEngine`, `clearGuideEngine` (Temporada 26), `firstBackPlan`, `enemyKeyCooldowns`, chequeo de Smite en LCU, solver parcial con bloqueos manuales por `championId`, swaps de posición/campeón, Modo Silencio, comparador `semver` y clasificador `match-v5`.
 - **Sincronización multi-fuente tolerante a desfase (`DDragon + CommunityDragon + Meraki`):** validación estricta con **Zod** y respaldo automático ante campos faltantes entre parches.
 - **Empaquetado `standalone` liviano en Windows:** `start-coach.bat` y `actualizar-coach.bat` operan sin `wmic` ni procesos residentes ocultos; al cerrar la consola se libera toda la RAM.
 
@@ -117,7 +122,10 @@ La aplicación funciona al **100 % offline sin ninguna clave**. Si querés habil
 <details>
 <summary><strong>English Summary (International Overview)</strong></summary>
 
-**BullakKayn Coach v1.2.0** is a local-first Windows tactical assistant for **League of Legends** built with **Next.js 15 (standalone)**, **TypeScript**, **Tailwind CSS**, **Zod**, and **Vitest (84 tests)**.
+**BullakKayn Coach v1.3.0** is a local-first Windows tactical assistant for **League of Legends** built with **Next.js 15 (standalone)**, **TypeScript**, **Tailwind CSS**, **Zod**, and **Vitest (90 tests)**.
+
+- **Dynamic Skill Order (1–18) & Season 26 Clear Guide:** Adapts level 3 between `Q2 Fast Clear` and `W Early Play` (`3Q → W → Q → E` for Blue, `Q → W → E` for Red/Purple) and maps camp-by-camp static S26 timers (`0:55` spawn, `1:07` Gromp/Krugs, `2:55` Scuttle), Smite usage, and kiting tips directly onto the SVG pathing route.
+- **First Back, Enemy Key Cooldowns & Forgotten Smite Alert:** Extracts real spell cooldowns from `championFull.json`, recipe component breakpoints from `item.json`, and checks local summoner spells via read-only LCU API to warn if Smite (`11`) is missing.
 
 - **Progressive Partial Role Solver (`< 0.1 ms`):** Auto-sorts 1 to 5 enemy picks into logical `TOP / JG / MID / ADC / SUPP` slots as they appear in Champ Select while honoring persistent `championId`-keyed manual locks (e.g. pinning Vayne to Top) and live allied position/champion swaps.
 - **Instant Deterministic Decision Engine (`< 1 ms`):** Computes Kayn's optimal form (**Shadow Assassin / Blue**, **Purple Lethality Rhaast**, or **Bruiser Red Rhaast**), confidence score, orb conflict warnings, and a strictly ordered **7-slot item build** adapted to the active patch.

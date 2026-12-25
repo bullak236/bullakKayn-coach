@@ -2,6 +2,10 @@ import type {
   BuildAlternative,
   BuildSlotRecommendation,
   EngineContext,
+  FirstBackComponentEntry,
+  FirstBackPlan,
+  FirstBackTier,
+  ItemComponentStaticData,
   ItemStaticData,
   KaynForm,
   OrderedBuildPlan,
@@ -294,14 +298,30 @@ function analyzeDraftSignals(
   };
 }
 
+const itemComponentMapCache = new WeakMap<
+  readonly ItemComponentStaticData[],
+  ReadonlyMap<number, ItemComponentStaticData>
+>();
+
+function getItemComponentsByIdMap(
+  components: readonly ItemComponentStaticData[]
+): ReadonlyMap<number, ItemComponentStaticData> {
+  const cached = itemComponentMapCache.get(components);
+  if (cached) return cached;
+  const built = new Map(components.map((c) => [c.id, c]));
+  itemComponentMapCache.set(components, built);
+  return built;
+}
+
 export function buildOrderedPlanAndRunes(
   form: KaynForm,
   enemies: readonly ResolvedDraftParticipant[],
   allies: readonly ResolvedDraftParticipant[],
-  context: Pick<EngineContext, 'items' | 'runes' | 'weights'>
+  context: Pick<EngineContext, 'items' | 'itemComponents' | 'runes' | 'weights'>
 ): {
   orderedBuild: OrderedBuildPlan;
   runes: RunePageRecommendation;
+  firstBackPlan: FirstBackPlan;
 } {
   const signals = analyzeDraftSignals(
     enemies,
@@ -319,7 +339,137 @@ export function buildOrderedPlanAndRunes(
 
   const runes = selectRunePage(form, signals, context.runes);
 
-  return { orderedBuild, runes };
+  const firstCoreItem = getItemsByIdMap(context.items).get(
+    orderedBuild.firstCore.itemId
+  )!;
+  const firstBackPlan = buildFirstBackPlan(
+    firstCoreItem,
+    context.itemComponents
+  );
+
+  return { orderedBuild, runes, firstBackPlan };
+}
+
+function buildFirstBackPlan(
+  firstCore: ItemStaticData,
+  itemComponents: readonly ItemComponentStaticData[]
+): FirstBackPlan {
+  const compById = getItemComponentsByIdMap(itemComponents);
+
+  const directComponents = firstCore.from
+    .map((id) => compById.get(id))
+    .filter((c): c is ItemComponentStaticData => Boolean(c));
+
+  const longSword = compById.get(1036); // Long Sword (350g)
+  const boots = compById.get(1001); // Boots (300g)
+
+  // Pick main epic component (highest gold <= 1350g inside firstCore.from)
+  const epicCandidates = [...directComponents]
+    .filter((c) => c.totalGold >= 800 && c.totalGold <= 1350)
+    .sort((a, b) => b.totalGold - a.totalGold);
+  const primaryEpic = epicCandidates[0] ?? directComponents[0] ?? null;
+
+  const secondaryBasic =
+    directComponents.find(
+      (c) => c.id !== primaryEpic?.id && c.totalGold <= 500
+    ) ?? longSword;
+
+  const toEntry = (
+    comp: ItemComponentStaticData,
+    quantity = 1
+  ): FirstBackComponentEntry => ({
+    id: comp.id,
+    name: comp.name,
+    iconUrl: comp.iconUrl,
+    totalGold: comp.totalGold,
+    quantity,
+  });
+
+  // 1. Early Back (~700-850g)
+  const earlyComps: FirstBackComponentEntry[] = [];
+  if (longSword) {
+    earlyComps.push(toEntry(longSword, 2));
+  } else if (secondaryBasic) {
+    earlyComps.push(toEntry(secondaryBasic, 1));
+    if (boots) earlyComps.push(toEntry(boots, 1));
+  }
+  if (earlyComps.length === 0 && primaryEpic) {
+    earlyComps.push(toEntry(primaryEpic, 1));
+  }
+  const earlyGold = earlyComps.reduce(
+    (sum, c) => sum + c.totalGold * c.quantity,
+    0
+  );
+
+  // 2. Standard Back (~1000-1200g): primary epic component of firstCore
+  const standardComps: FirstBackComponentEntry[] = [];
+  if (primaryEpic) {
+    standardComps.push(toEntry(primaryEpic, 1));
+  } else if (longSword) {
+    standardComps.push(toEntry(longSword, 2));
+    if (boots) standardComps.push(toEntry(boots, 1));
+  }
+  const standardGold = standardComps.reduce(
+    (sum, c) => sum + c.totalGold * c.quantity,
+    0
+  );
+
+  // 3. Kill Back (~1350-1500g): primary epic + Boots (or extra Long Sword)
+  const killComps: FirstBackComponentEntry[] = [];
+  if (primaryEpic) {
+    killComps.push(toEntry(primaryEpic, 1));
+    const bonusComp =
+      boots && primaryEpic.totalGold + boots.totalGold <= 1650
+        ? boots
+        : secondaryBasic && secondaryBasic.id !== primaryEpic.id
+          ? secondaryBasic
+          : longSword;
+    if (bonusComp) {
+      killComps.push(toEntry(bonusComp, 1));
+    }
+  } else if (longSword) {
+    killComps.push(toEntry(longSword, 3));
+    if (boots) killComps.push(toEntry(boots, 1));
+  }
+  const killGold = killComps.reduce(
+    (sum, c) => sum + c.totalGold * c.quantity,
+    0
+  );
+
+  const earlyTier: FirstBackTier = {
+    tierKey: 'EARLY',
+    label: 'Back temprano',
+    goldRangeLabel: '~700–850g',
+    totalGold: earlyGold,
+    components: earlyComps,
+    note: `Si volvés sin cangrejo o sin kill, asegurá daño base rumbo a ${firstCore.name}.`,
+  };
+
+  const standardTier: FirstBackTier = {
+    tierKey: 'STANDARD',
+    label: 'Back estándar',
+    goldRangeLabel: '~1000–1200g',
+    totalGold: standardGold,
+    components: standardComps,
+    note: primaryEpic
+      ? `Pico ideal tras full clear + cangrejo: cerrás ${primaryEpic.name} camino a ${firstCore.name}.`
+      : `Asegurá tus componentes directos de ${firstCore.name}.`,
+  };
+
+  const killTier: FirstBackTier = {
+    tierKey: 'KILL',
+    label: 'Back con kill',
+    goldRangeLabel: '~1350–1500g',
+    totalGold: killGold,
+    components: killComps,
+    note: `Con kill/asistencia temprana acelerás el tempo sumando movilidad o daño extra hacia ${firstCore.name}.`,
+  };
+
+  return {
+    firstCoreItemId: firstCore.id,
+    firstCoreItemName: firstCore.name,
+    tiers: [earlyTier, standardTier, killTier],
+  };
 }
 
 function buildBlueSequence(

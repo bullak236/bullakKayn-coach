@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "seasonLabel": "Temporada 26",
+  "timers": {
+    "buffAndMinorSpawnSec": 55,
+    "grompAndKrugsSpawnSec": 67,
+    "scuttleSpawnSec": 175,
+    "minorRespawnSec": 135,
+    "buffRespawnSec": 300,
+    "q2ClearBonusSec": 5
+  },
+  "camps": {
+    "RAPTORS": {
+      "baseDurationSec": 14,
+      "travelSec": 4,
+      "abilitiesToUse": "Q al centro golpeando a los 6 + AA al grande + Q contra el muro (cancela animación) -> dejar que la mascota remate a los chicos.",
+      "kitingTip": "Si abrís acá, salí caminando al Buff Rojo o cruzá con E apenas queden los chicos con quemadura de mascota.",
+      "actionNotes": {
+        "INVADE": "Robá Picuchillos enemigos sin Smite usando doble Q pegada a la pared para salir rápido hacia el Buff o tus campamentos."
+      }
+    },
+    "RED": {
+      "baseDurationSec": 18,
+      "travelSec": 5,
+      "abilitiesToUse": "Q pegado al muro (cancela el dash) + AA constante; usá E a través de la pared cercana para curarte y evitar tiempo muerto.",
+      "kitingTip": "Arrastrá el Buff Rojo hacia el siguiente campamento (Krugs o Picuchillos) y cancelá la animación de Q contra la pared.",
+      "actionNotes": {
+        "INVADE": "Rematá el Buff Rojo enemigo con Smite apenas baje del rango de ejecución y escapá con E por el muro grueso."
+      }
+    },
+    "KRUGS": {
+      "baseDurationSec": 18,
+      "travelSec": 5,
+      "abilitiesToUse": "Entrá con E por el muro si venís de Rojo/Picuchillos -> Q a ambos -> enfocar el grande y rematar los medianos en una sola Q.",
+      "kitingTip": "No gastes AA en los mini-krugs con poca vida; la mascota + una última Q en área los limpian mientras caminás al río o al siguiente camp."
+    },
+    "WOLVES": {
+      "baseDurationSec": 13,
+      "travelSec": 5,
+      "abilitiesToUse": "Q atravesando los 3 lobos + AA al grande + 2.ª Q pegada a la pared hacia el centro del mapa.",
+      "kitingTip": "Arrastrá los lobos hacia la salida del cuadrante antes de tirar la 2.ª Q para ahorrar ~1.5 s de caminata."
+    },
+    "BLUE": {
+      "baseDurationSec": 18,
+      "travelSec": 5,
+      "abilitiesToUse": "Q al centro pegado al muro (cancela dash) + AA rítmico; usá E para curarte si bajás de 70% HP antes del río.",
+      "kitingTip": "Arrastrá el Buff Azul hacia Gromp o Lobos según el siguiente nodo para mantener el campamento al borde de la paciencia."
+    },
+    "GROMP": {
+      "baseDurationSec": 15,
+      "travelSec": 4,
+      "abilitiesToUse": "Q contra el muro de piedra + AA; tirá W cuando la tengas en nivel 4 para cerrar rápido con burst + curación de E.",
+      "kitingTip": "Mantenelo pegado a la salida hacia Lobos o río para ganar segundos hacia el Cangrejo de 2:55."
+    },
+    "SCUTTLE": {
+      "baseDurationSec": 10,
+      "travelSec": 5,
+      "abilitiesToUse": "Q + W (si ya la subiste) + AA; asegurá el último golpe con Smite si hay riesgo de robo o rival cerca.",
+      "kitingTip": "Llevá el cangrejo hacia el lado de tus aliados con prioridad para poder salir por muro con E si aparece el jungla rival."
+    },
+    "LANE_GANK": {
+      "baseDurationSec": 12,
+      "travelSec": 5,
+      "abilitiesToUse": "Entrá con E atravesando el muro grueso lateral -> W para slow/setup -> Q encima del objetivo para cosechar orbes.",
+      "kitingTip": "No fuerces dive sin aliados; aunque no salga kill, pegá 1–2 combos para cargar la barra de orbes y volvé a resetear."
+    }
+  }
+}

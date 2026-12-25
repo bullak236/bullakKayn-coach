@@ -1,6 +1,8 @@
 import type {
+  ChampionStaticData,
   DangerZoneAlert,
   EarlyGameTempo,
+  EnemyKeyCooldown,
   EngineContext,
   JungleMatchupAnalysis,
   KaynForm,
@@ -17,12 +19,27 @@ import type {
 
 const LANES: readonly LaneId[] = ['TOP', 'MID', 'BOT'] as const;
 
+const championStaticMapCache = new WeakMap<
+  readonly ChampionStaticData[],
+  ReadonlyMap<number, ChampionStaticData>
+>();
+
+function getChampionStaticById(
+  champions: readonly ChampionStaticData[]
+): ReadonlyMap<number, ChampionStaticData> {
+  const cached = championStaticMapCache.get(champions);
+  if (cached) return cached;
+  const built = new Map(champions.map((c) => [c.championId, c]));
+  championStaticMapCache.set(champions, built);
+  return built;
+}
+
 export function buildMacroAndPathingPlan(
   mapSide: MapSide,
   form: KaynForm,
   enemies: readonly ResolvedDraftParticipant[],
   allies: readonly ResolvedDraftParticipant[],
-  context: Pick<EngineContext, 'weights' | 'mapNodes'>
+  context: Pick<EngineContext, 'champions' | 'weights' | 'mapNodes'>
 ): {
   macroPlan: MacroPlan;
   pathingPlan: PathingPlan;
@@ -47,6 +64,10 @@ export function buildMacroAndPathingPlan(
   });
 
   const teamfightPlan = buildTeamfightPlan(form, enemies);
+  const enemyKeyCooldowns = buildEnemyKeyCooldowns(
+    enemies,
+    getChampionStaticById(context.champions)
+  );
 
   void easiestRawGankLane;
 
@@ -58,9 +79,64 @@ export function buildMacroAndPathingPlan(
       earlyGameTempo,
       orbAlignmentNote,
       teamfightPlan,
+      enemyKeyCooldowns,
     },
     pathingPlan,
   };
+}
+
+function buildEnemyKeyCooldowns(
+  enemies: readonly ResolvedDraftParticipant[],
+  championsById: ReadonlyMap<number, ChampionStaticData>
+): EnemyKeyCooldown[] {
+  const scored: Array<{ priority: number; entry: EnemyKeyCooldown }> = [];
+
+  for (const enemy of enemies) {
+    const staticChamp = championsById.get(enemy.championId);
+    if (!staticChamp || !staticChamp.spells || staticChamp.spells.length === 0) {
+      continue;
+    }
+
+    const override = enemy.tags.keyThreatSpell;
+    const targetSlot = override?.slot ?? 'R';
+    const spell = staticChamp.spells.find((s) => s.slot === targetSlot);
+    if (!spell || spell.cooldowns.length === 0) continue;
+
+    const cooldownRank1 = spell.cooldowns[0] ?? 0;
+    const cooldownMaxRank = spell.cooldowns[spell.cooldowns.length - 1] ?? cooldownRank1;
+    if (cooldownRank1 <= 0) continue;
+
+    const priority =
+      (override ? 10 : 0) +
+      (enemy.tags.ccReliability === 'POINT_AND_CLICK' ? 4 : 0) +
+      enemy.tags.hardCcScore * 2 +
+      enemy.tags.shieldScore;
+
+    const windowNote =
+      override?.note ??
+      `Definitiva de ${enemy.name} (${spell.name}): respetá su ventana antes de comprometer tu entrada o usá R para esquivarla.`;
+
+    scored.push({
+      priority,
+      entry: {
+        championId: enemy.championId,
+        championName: enemy.name,
+        championIconUrl: enemy.iconUrl,
+        role: enemy.role,
+        slot: spell.slot,
+        spellName: spell.name,
+        spellIconUrl: spell.iconUrl,
+        cooldownRank1,
+        cooldownMaxRank,
+        windowNote,
+      },
+    });
+  }
+
+  return scored
+    .sort((a, b) => b.priority - a.priority)
+    .slice(0, 4)
+    .map((x) => x.entry);
 }
 
 function evaluateJungleMatchup(

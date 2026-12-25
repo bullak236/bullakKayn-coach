@@ -284,6 +284,61 @@ export function MacroBriefingPanel({
           ))}
         </ul>
       </div>
+
+      {/* Key Enemy Cooldown Windows */}
+      {macroPlan.enemyKeyCooldowns.length > 0 ? (
+        <div
+          data-testid="enemy-key-cooldowns-panel"
+          className="mt-3.5 border-t border-[var(--border-subtle)] pt-3.5"
+        >
+          <h3 className="text-xs font-semibold text-[var(--text-primary)]">
+            Ventanas de Cooldowns a Respetar
+          </h3>
+          <ul className="mt-2 space-y-2">
+            {macroPlan.enemyKeyCooldowns.map((cd) => (
+              <li
+                key={`${cd.championId}-${cd.slot}`}
+                className="flex items-start gap-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-2"
+              >
+                <div className="relative shrink-0">
+                  <img
+                    src={cd.spellIconUrl}
+                    alt=""
+                    width={32}
+                    height={32}
+                    className="h-8 w-8 rounded border border-[var(--border-strong)] object-cover"
+                  />
+                  <span className="absolute -right-1 -bottom-1 rounded bg-slate-950 px-1 text-[10px] font-bold text-slate-100 ring-1 ring-slate-600">
+                    {cd.slot}
+                  </span>
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5">
+                    <p className="text-xs font-semibold text-[var(--text-primary)]">
+                      <span translate="no">{cd.championName}</span> ·{' '}
+                      <span translate="no" className="font-normal text-[var(--text-secondary)]">
+                        {cd.spellName}
+                      </span>
+                    </p>
+                    <span
+                      style={{ fontFamily: 'var(--font-mono), monospace' }}
+                      className="rounded border border-amber-400/30 bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-amber-200"
+                    >
+                      CD: {cd.cooldownRank1}s
+                      {cd.cooldownMaxRank !== cd.cooldownRank1
+                        ? ` → ${cd.cooldownMaxRank}s`
+                        : ''}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-[11px] leading-snug text-[var(--text-muted)]">
+                    {cd.windowNote}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </section>
   );
 }

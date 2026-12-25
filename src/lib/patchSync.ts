@@ -2,13 +2,16 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { z } from 'zod';
 import type {
+  ChampionSpellSummary,
   ChampionStaticData,
   ChampionTagsOverridesCatalog,
   DataFreshness,
+  ItemComponentStaticData,
   ItemStaticData,
   PatchMeta,
   Role,
   RuneStaticData,
+  SpellSlot,
 } from '@/engine/types';
 import {
   extractItemStatsFromDDragon,
@@ -19,12 +22,14 @@ import { resolveProjectDataDir } from '@/lib/dataDir';
 import {
   CDragonChampionSummarySchema,
   CDragonPerksSchema,
+  ChampionSpellSummarySchema,
   ChampionStaticDataSchema,
   ChampionTagsOverridesFileSchema,
   DDragonChampionsResponseSchema,
   DDragonItemsResponseSchema,
   DDragonRunesResponseSchema,
   DDragonVersionsSchema,
+  ItemComponentStaticDataSchema,
   ItemStaticDataSchema,
   MerakiChampionsMapSchema,
   MerakiItemsMapSchema,
@@ -53,8 +58,12 @@ export interface SyncedPatchBundle {
   meta: PatchMeta;
   champions: ChampionStaticData[];
   items: ItemStaticData[];
+  itemComponents: ItemComponentStaticData[];
+  kaynSpells: ChampionSpellSummary[];
   runes: RuneStaticData[];
 }
+
+const SPELL_SLOTS: readonly SpellSlot[] = ['Q', 'W', 'E', 'R'] as const;
 
 const inFlightByDir = new Map<string, Promise<SyncedPatchBundle>>();
 
@@ -110,7 +119,11 @@ async function executeSyncPatchData(
     cdPerksRaw,
     merakiResult,
   ] = await Promise.all([
-    fetchJson(`${DDRAGON_BASE}/cdn/${version}/data/en_US/champion.json`, fetchFn),
+    fetchJson(
+      `${DDRAGON_BASE}/cdn/${version}/data/en_US/championFull.json`,
+      fetchFn,
+      25_000
+    ),
     fetchJson(`${DDRAGON_BASE}/cdn/${version}/data/en_US/item.json`, fetchFn),
     fetchJson(
       `${DDRAGON_BASE}/cdn/${version}/data/en_US/runesReforged.json`,
@@ -165,6 +178,17 @@ async function executeSyncPatchData(
         override: overrides[ddChamp.id]?.orbProfileOverride,
       });
 
+      const spells: ChampionSpellSummary[] = (ddChamp.spells ?? [])
+        .slice(0, 4)
+        .map((spell, idx) =>
+          ChampionSpellSummarySchema.parse({
+            slot: SPELL_SLOTS[idx]!,
+            name: spell.name,
+            iconUrl: `${DDRAGON_BASE}/cdn/${version}/img/spell/${spell.image.full}`,
+            cooldowns: spell.cooldown ?? [],
+          })
+        );
+
       const normalizedChamp: ChampionStaticData = {
         championId: resolvedChampionId,
         key: ddChamp.id,
@@ -181,11 +205,16 @@ async function executeSyncPatchData(
           mr: ddChamp.stats.spellblock,
         },
         resource: ddChamp.partype || merakiEntry?.resource || 'None',
+        spells,
       };
 
       return ChampionStaticDataSchema.parse(normalizedChamp);
     })
     .sort((a, b) => a.name.localeCompare(b.name));
+
+  const kaynSpells: ChampionSpellSummary[] =
+    champions.find((c) => c.championId === 141 || c.key === 'Kayn')?.spells ??
+    [];
 
   // 2. Filter & Normalize Items (Map 11 relevant for Kayn)
   const items: ItemStaticData[] = [];
@@ -216,6 +245,10 @@ async function executeSyncPatchData(
     const merakiItem = merakiResult.items?.[rawId];
     const passiveDescription = buildItemPassiveDescription(ddItem, merakiItem);
 
+    const fromIds = (ddItem.from ?? [])
+      .map((s) => Number(s))
+      .filter((n) => Number.isInteger(n) && n > 0);
+
     items.push(
       ItemStaticDataSchema.parse({
         id,
@@ -225,10 +258,68 @@ async function executeSyncPatchData(
         stats,
         tags: ddItem.tags,
         passiveDescription,
+        from: fromIds,
       })
     );
   }
   items.sort((a, b) => a.id - b.id);
+
+  // 2b. Extract purchasable SR item components (basic & epic) for First Back breakpoints
+  const referencedComponentIds = new Set<number>();
+  const componentQueue: number[] = [];
+  for (const item of items) {
+    for (const parentId of item.from) {
+      if (!referencedComponentIds.has(parentId)) {
+        referencedComponentIds.add(parentId);
+        componentQueue.push(parentId);
+      }
+    }
+  }
+  while (componentQueue.length > 0) {
+    const cid = componentQueue.shift()!;
+    const rawComp = ddItems.data[String(cid)];
+    if (!rawComp?.from) continue;
+    for (const subRaw of rawComp.from) {
+      const subId = Number(subRaw);
+      if (
+        Number.isInteger(subId) &&
+        subId > 0 &&
+        !referencedComponentIds.has(subId)
+      ) {
+        referencedComponentIds.add(subId);
+        componentQueue.push(subId);
+      }
+    }
+  }
+
+  const itemComponents: ItemComponentStaticData[] = [];
+  for (const [rawId, ddItem] of Object.entries(ddItems.data)) {
+    const id = Number(rawId);
+    if (!Number.isInteger(id) || id < 1000 || id >= 10000) continue;
+    if (!ddItem.name.trim()) continue;
+    if (!ddItem.maps['11']) continue;
+    if (!ddItem.gold.purchasable || ddItem.inStore === false) continue;
+    if (ddItem.requiredChampion || ddItem.requiredAlly) continue;
+
+    const isReferencedOrLowCost =
+      referencedComponentIds.has(id) ||
+      (ddItem.gold.total > 0 &&
+        ddItem.gold.total <= 1800 &&
+        (ddItem.into?.length ?? 0) > 0);
+    if (!isReferencedOrLowCost) continue;
+    if (ddItem.gold.total <= 0) continue;
+
+    itemComponents.push(
+      ItemComponentStaticDataSchema.parse({
+        id,
+        name: ddItem.name,
+        iconUrl: `${DDRAGON_BASE}/cdn/${version}/img/item/${ddItem.image.full}`,
+        totalGold: ddItem.gold.total,
+        tags: ddItem.tags,
+      })
+    );
+  }
+  itemComponents.sort((a, b) => a.id - b.id);
 
   // 3. Normalize Runes
   const runes: RuneStaticData[] = [];
@@ -273,6 +364,16 @@ async function executeSyncPatchData(
       'utf-8'
     ),
     fs.writeFile(
+      path.join(versionDir, 'item-components.normalized.json'),
+      JSON.stringify(itemComponents, null, 2),
+      'utf-8'
+    ),
+    fs.writeFile(
+      path.join(versionDir, 'kayn-spells.normalized.json'),
+      JSON.stringify(kaynSpells, null, 2),
+      'utf-8'
+    ),
+    fs.writeFile(
       path.join(versionDir, 'runes.normalized.json'),
       JSON.stringify(runes, null, 2),
       'utf-8'
@@ -284,7 +385,7 @@ async function executeSyncPatchData(
     ),
   ]);
 
-  return { meta, champions, items, runes };
+  return { meta, champions, items, itemComponents, kaynSpells, runes };
 }
 
 async function resolveLatestPatchVersion(
@@ -321,10 +422,25 @@ async function tryReadValidVersionCache(
   versionDir: string
 ): Promise<SyncedPatchBundle | null> {
   try {
-    const [metaRaw, champsRaw, itemsRaw, runesRaw] = await Promise.all([
+    const [
+      metaRaw,
+      champsRaw,
+      itemsRaw,
+      componentsRaw,
+      kaynSpellsRaw,
+      runesRaw,
+    ] = await Promise.all([
       fs.readFile(path.join(versionDir, 'meta.json'), 'utf-8'),
       fs.readFile(path.join(versionDir, 'champions.normalized.json'), 'utf-8'),
       fs.readFile(path.join(versionDir, 'items.normalized.json'), 'utf-8'),
+      fs.readFile(
+        path.join(versionDir, 'item-components.normalized.json'),
+        'utf-8'
+      ),
+      fs.readFile(
+        path.join(versionDir, 'kayn-spells.normalized.json'),
+        'utf-8'
+      ),
       fs.readFile(path.join(versionDir, 'runes.normalized.json'), 'utf-8'),
     ]);
 
@@ -337,12 +453,22 @@ async function tryReadValidVersionCache(
       .array(ItemStaticDataSchema)
       .min(1)
       .parse(JSON.parse(itemsRaw));
+    const itemComponents = z
+      .array(ItemComponentStaticDataSchema)
+      .parse(JSON.parse(componentsRaw));
+    const kaynSpells = z
+      .array(ChampionSpellSummarySchema)
+      .parse(JSON.parse(kaynSpellsRaw));
+    // Invalidate pre-v1.3.0 caches that lack Kayn's spell summaries from championFull.json
+    if (kaynSpells.length < 4) {
+      return null;
+    }
     const runes = z
       .array(RuneStaticDataSchema)
       .min(1)
       .parse(JSON.parse(runesRaw));
 
-    return { meta, champions, items, runes };
+    return { meta, champions, items, itemComponents, kaynSpells, runes };
   } catch {
     return null;
   }

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import type {
   BuildSlotRecommendation,
+  FirstBackPlan,
   OrderedBuildPlan,
 } from '@/engine/types';
 import { ArrowRightIcon, ChevronDownIcon } from '@/components/icons';
@@ -10,6 +11,7 @@ import { ArrowRightIcon, ChevronDownIcon } from '@/components/icons';
 interface OrderedBuildTrackProps {
   orderedBuild: OrderedBuildPlan;
   otpTopCoreItemIds?: ReadonlySet<number>;
+  firstBackPlan?: FirstBackPlan;
 }
 
 const SLOT_DESCRIPTORS: ReadonlyArray<{
@@ -31,6 +33,7 @@ const goldFormatter = new Intl.NumberFormat('es-AR');
 export function OrderedBuildTrack({
   orderedBuild,
   otpTopCoreItemIds,
+  firstBackPlan,
 }: OrderedBuildTrackProps) {
   const [openAltSlot, setOpenAltSlot] = useState<keyof OrderedBuildPlan | null>(
     null
@@ -176,6 +179,65 @@ export function OrderedBuildTrack({
           );
         })}
       </ol>
+
+      {/* First Back Gold Breakpoints Strip */}
+      {firstBackPlan ? (
+        <div
+          data-testid="first-back-strip"
+          className="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 px-4 py-3"
+        >
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-xs font-semibold text-[var(--text-primary)]">
+              Breakpoints de Primer Back (rumbo a{' '}
+              <span translate="no">{firstBackPlan.firstCoreItemName}</span>)
+            </h3>
+            <span className="text-[11px] text-[var(--text-muted)]">
+              Precios reales del parche actual
+            </span>
+          </div>
+          <div className="grid grid-cols-1 gap-2 md:grid-cols-3">
+            {firstBackPlan.tiers.map((tier) => (
+              <div
+                key={tier.tierKey}
+                data-testid={`first-back-tier-${tier.tierKey}`}
+                className="flex flex-col justify-between rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-3 py-2"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-xs font-semibold text-[var(--text-primary)]">
+                    {tier.label}
+                  </span>
+                  <span className="rounded bg-[var(--bg-canvas)] px-1.5 py-0.5 text-[11px] font-semibold tabular-nums text-amber-300">
+                    {goldFormatter.format(tier.totalGold)} oro
+                  </span>
+                </div>
+                <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                  {tier.components.map((comp) => (
+                    <span
+                      key={comp.id}
+                      className="inline-flex items-center gap-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-1.5 py-1 text-[11px] text-[var(--text-secondary)]"
+                    >
+                      <img
+                        src={comp.iconUrl}
+                        alt=""
+                        width={20}
+                        height={20}
+                        className="h-5 w-5 rounded-sm object-cover"
+                      />
+                      <span translate="no" className="font-medium text-[var(--text-primary)]">
+                        {comp.quantity > 1 ? `${comp.quantity}× ` : ''}
+                        {comp.name}
+                      </span>
+                    </span>
+                  ))}
+                </div>
+                <p className="mt-1.5 text-[11px] leading-snug text-[var(--text-muted)]">
+                  {tier.note}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { analyzeDraft } from '@/engine/analyzeDraft';
 import { loadChampionTagsCatalog } from '@/lib/championTags';
+import { loadKaynClearGuides } from '@/lib/clearGuides';
 import { loadEngineWeights } from '@/lib/engineWeights';
 import { loadJungleMapNodes } from '@/lib/mapNodes';
 import { syncPatchData } from '@/lib/patchSync';
@@ -31,21 +32,26 @@ export async function POST(request: Request) {
   }
 
   try {
-    const [patchBundle, championTags, weights, mapNodes] = await Promise.all([
-      syncPatchData(),
-      loadChampionTagsCatalog(),
-      loadEngineWeights(),
-      loadJungleMapNodes(),
-    ]);
+    const [patchBundle, championTags, weights, mapNodes, clearGuides] =
+      await Promise.all([
+        syncPatchData(),
+        loadChampionTagsCatalog(),
+        loadEngineWeights(),
+        loadJungleMapNodes(),
+        loadKaynClearGuides(),
+      ]);
 
     const result = analyzeDraft(parsedInput.data, {
       patchVersion: patchBundle.meta.patchVersion,
       champions: patchBundle.champions,
       items: patchBundle.items,
+      itemComponents: patchBundle.itemComponents,
+      kaynSpells: patchBundle.kaynSpells,
       runes: patchBundle.runes,
       championTags,
       weights,
       mapNodes,
+      clearGuides,
     });
 
     return NextResponse.json(result);

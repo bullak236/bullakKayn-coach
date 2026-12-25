@@ -2,11 +2,13 @@
 
 import { useState } from 'react';
 import type {
+  ClearGuidePlan,
   JungleMapNodesFile,
   KaynForm,
   MapNodeId,
   PathingAction,
   PathingPlan,
+  SmiteUsage,
 } from '@/engine/types';
 import { AlertTriangleIcon, CompassIcon } from '@/components/icons';
 
@@ -15,7 +17,27 @@ interface JunglePathingMapProps {
   mapNodes: JungleMapNodesFile;
   pathingPlan: PathingPlan;
   recommendedForm: KaynForm;
+  clearGuide?: ClearGuidePlan;
 }
+
+const SMITE_BADGE_META: Readonly<
+  Exclude<SmiteUsage, 'NONE'> extends infer K
+    ? Record<K & string, { label: string; cls: string }>
+    : never
+> = {
+  USE_SMITE_1: {
+    label: 'Smite 1',
+    cls: 'border-amber-400/50 bg-amber-500/15 text-amber-200',
+  },
+  USE_SMITE_2: {
+    label: 'Smite 2',
+    cls: 'border-orange-400/50 bg-orange-500/15 text-orange-200',
+  },
+  HOLD_FOR_SCUTTLE: {
+    label: 'Guardar Smite',
+    cls: 'border-teal-400/50 bg-teal-500/15 text-teal-200',
+  },
+};
 
 const FORM_ROUTE_COLOR: Readonly<Record<KaynForm, string>> = {
   BLUE: '#38bdf8',
@@ -96,6 +118,7 @@ export function JunglePathingMap({
   mapNodes,
   pathingPlan,
   recommendedForm,
+  clearGuide,
 }: JunglePathingMapProps) {
   const [activeStep, setActiveStep] = useState<number>(1);
   const [selectedDangerNode, setSelectedDangerNode] = useState<MapNodeId | null>(
@@ -124,6 +147,13 @@ export function JunglePathingMap({
   const activeStepObj =
     pathingPlan.steps.find((s) => s.stepNumber === safeActiveStep) ??
     pathingPlan.steps[0];
+
+  const clearStepByNumber = new Map(
+    (clearGuide?.steps ?? []).map((cs) => [cs.stepNumber, cs])
+  );
+  const activeClearStep = activeStepObj
+    ? clearStepByNumber.get(activeStepObj.stepNumber)
+    : undefined;
 
   const activeDanger =
     selectedDangerNode
@@ -155,6 +185,35 @@ export function JunglePathingMap({
           {pathingPlan.routeName}
         </span>
       </div>
+
+      {/* Season 26 Static Benchmark Timers Strip */}
+      {clearGuide ? (
+        <div
+          data-testid="s26-timers-bar"
+          className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-[11px] tabular-nums"
+        >
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[var(--text-secondary)]">
+            <span className="font-semibold text-[var(--text-primary)]">
+              {clearGuide.summary.seasonLabel} (benchmarks):
+            </span>
+            <span>
+              Spawn <strong className="text-[var(--text-primary)]">{clearGuide.summary.campSpawnTime}</strong>
+            </span>
+            <span>
+              Gromp/Krugs <strong className="text-[var(--text-primary)]">{clearGuide.summary.grompKrugsSpawnTime}</strong>
+            </span>
+            <span>
+              Clear est. <strong className="text-emerald-300">{clearGuide.summary.estimatedClearTime}</strong>
+            </span>
+            <span>
+              Cangrejo <strong className="text-teal-300">{clearGuide.summary.scuttleSpawnTime}</strong>
+            </span>
+          </div>
+          <span className="text-[var(--text-muted)]">
+            Respawn 1.º camp: {clearGuide.summary.firstCampRespawnWindow}
+          </span>
+        </div>
+      ) : null}
 
       <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-[minmax(280px,380px)_1fr]">
         {/* Square Official Minimap + SVG Tactical Overlay */}
@@ -414,11 +473,33 @@ export function JunglePathingMap({
               <span>{activeDanger.reason}</span>
             </div>
           ) : activeStepObj ? (
-            <div className="mt-2.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 text-xs text-[var(--text-secondary)]">
-              <strong className="font-semibold text-[var(--text-primary)]">
-                Paso {activeStepObj.stepNumber} ({mapNodes.nodes[activeStepObj.nodeId].label}):
-              </strong>{' '}
-              {activeStepObj.note}
+            <div className="mt-2.5 space-y-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5 text-xs text-[var(--text-secondary)]">
+              <p>
+                <strong className="font-semibold text-[var(--text-primary)]">
+                  Paso {activeStepObj.stepNumber} ({mapNodes.nodes[activeStepObj.nodeId].label}
+                  {activeClearStep
+                    ? ` · ${activeClearStep.targetStartTime} → ${activeClearStep.targetFinishTime}`
+                    : ''}
+                  ):
+                </strong>{' '}
+                {activeStepObj.note}
+              </p>
+              {activeClearStep ? (
+                <>
+                  <p className="text-[11px] leading-snug text-sky-200/90">
+                    <strong className="font-semibold text-sky-200">
+                      Ejecución:
+                    </strong>{' '}
+                    {activeClearStep.abilitiesToUse}
+                  </p>
+                  <p className="text-[11px] leading-snug text-[var(--text-muted)]">
+                    <strong className="font-semibold text-[var(--text-secondary)]">
+                      Kiteo / E:
+                    </strong>{' '}
+                    {activeClearStep.kitingTip}
+                  </p>
+                </>
+              ) : null}
             </div>
           ) : null}
         </div>
@@ -432,6 +513,7 @@ export function JunglePathingMap({
             {pathingPlan.steps.map((step) => {
               const node = mapNodes.nodes[step.nodeId];
               const actionMeta = ACTION_BADGE_META[step.action];
+              const clearStep = clearStepByNumber.get(step.stepNumber);
               const isSelected = safeActiveStep === step.stepNumber;
               const hasDanger = dangerByNode.has(step.nodeId);
 
@@ -458,7 +540,7 @@ export function JunglePathingMap({
                       {step.stepNumber}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
                         <span className="text-xs font-semibold text-[var(--text-primary)]">
                           {node.label}
                         </span>
@@ -467,6 +549,26 @@ export function JunglePathingMap({
                         >
                           {actionMeta.label}
                         </span>
+                        {clearStep ? (
+                          <span
+                            style={{ fontFamily: 'var(--font-mono), monospace' }}
+                            className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-[var(--text-secondary)]"
+                          >
+                            {clearStep.targetStartTime}→{clearStep.targetFinishTime}
+                          </span>
+                        ) : null}
+                        {clearStep?.skillUpHere ? (
+                          <span className="rounded border border-emerald-400/40 bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-200">
+                            +{clearStep.skillUpHere} (Nv.{clearStep.levelAfterCamp})
+                          </span>
+                        ) : null}
+                        {clearStep && clearStep.smiteUsage !== 'NONE' ? (
+                          <span
+                            className={`rounded border px-1.5 py-0.5 text-[10px] font-semibold ${SMITE_BADGE_META[clearStep.smiteUsage].cls}`}
+                          >
+                            {SMITE_BADGE_META[clearStep.smiteUsage].label}
+                          </span>
+                        ) : null}
                         {hasDanger ? (
                           <span className="inline-flex items-center gap-1 rounded border border-rose-500/50 bg-rose-950/60 px-1.5 py-0.5 text-[10px] font-semibold text-rose-200">
                             <AlertTriangleIcon className="h-3 w-3" />

@@ -20,6 +20,8 @@ export async function GET() {
       runeCount: patchBundle.meta.runeCount,
       champions: patchBundle.champions,
       items: patchBundle.items,
+      itemComponents: patchBundle.itemComponents,
+      kaynSpells: patchBundle.kaynSpells,
       runes: patchBundle.runes,
       mapNodes,
     });

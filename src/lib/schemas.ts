@@ -45,6 +45,28 @@ export const ScoreZeroToThreeSchema = z.union([
   z.literal(3),
 ]);
 
+export const SpellSlotSchema = z.enum(['Q', 'W', 'E', 'R']);
+
+export const ChampionSpellSummarySchema = z.object({
+  slot: SpellSlotSchema,
+  name: z.string().min(1),
+  iconUrl: z.string().url(),
+  cooldowns: z.array(z.number().nonnegative()),
+});
+
+export const KeyThreatSpellOverrideSchema = z.object({
+  slot: SpellSlotSchema,
+  note: z.string().min(1),
+});
+
+export const ItemComponentStaticDataSchema = z.object({
+  id: z.number().int().positive(),
+  name: z.string().min(1),
+  iconUrl: z.string().url(),
+  totalGold: z.number().int().nonnegative(),
+  tags: z.array(z.string()),
+});
+
 export const RoleWeightsSchema = z
   .object({
     TOP: z.number().min(0).max(1).optional(),
@@ -73,6 +95,7 @@ export const ChampionStaticDataSchema = z.object({
   roles: z.array(RoleSchema),
   baseStats: ChampionBaseStatsSchema,
   resource: z.string(),
+  spells: z.array(ChampionSpellSummarySchema).default([]),
 });
 
 export const ChampionTacticalTagsSchema = z.object({
@@ -89,6 +112,7 @@ export const ChampionTacticalTagsSchema = z.object({
   earlyJgThreat: ScoreZeroToThreeSchema.nullable(),
   damageProfile: DamageProfileSchema,
   roleWeights: RoleWeightsSchema,
+  keyThreatSpell: KeyThreatSpellOverrideSchema.optional(),
 });
 
 export const ChampionTacticalOverrideSchema = ChampionTacticalTagsSchema.partial();
@@ -123,6 +147,7 @@ export const ItemStaticDataSchema = z.object({
   stats: ItemNormalizedStatsSchema,
   tags: z.array(z.string()),
   passiveDescription: z.string(),
+  from: z.array(z.number().int().positive()).default([]),
 });
 
 export const RuneStaticDataSchema = z.object({
@@ -335,6 +360,57 @@ export const PatchMetaSchema = z.object({
 // External Upstream API Schemas
 export const DDragonVersionsSchema = z.array(z.string().min(1)).min(1);
 
+const ClearCampGuideEntrySchema = z.object({
+  baseDurationSec: z.number().nonnegative(),
+  travelSec: z.number().nonnegative(),
+  abilitiesToUse: z.string().min(1),
+  kitingTip: z.string().min(1),
+  actionNotes: z
+    .object({
+      START: z.string().min(1).optional(),
+      CLEAR: z.string().min(1).optional(),
+      INVADE: z.string().min(1).optional(),
+      SCUTTLE: z.string().min(1).optional(),
+      GANK: z.string().min(1).optional(),
+      RESET: z.string().min(1).optional(),
+    })
+    .optional(),
+});
+
+export const KaynClearGuidesFileSchema = z.object({
+  schemaVersion: z.literal(1),
+  seasonLabel: z.string().min(1),
+  timers: z.object({
+    buffAndMinorSpawnSec: z.number().int().positive(),
+    grompAndKrugsSpawnSec: z.number().int().positive(),
+    scuttleSpawnSec: z.number().int().positive(),
+    minorRespawnSec: z.number().int().positive(),
+    buffRespawnSec: z.number().int().positive(),
+    q2ClearBonusSec: z.number().int().nonnegative(),
+  }),
+  camps: z
+    .object({
+      RAPTORS: ClearCampGuideEntrySchema,
+      RED: ClearCampGuideEntrySchema,
+      KRUGS: ClearCampGuideEntrySchema,
+      WOLVES: ClearCampGuideEntrySchema,
+      BLUE: ClearCampGuideEntrySchema,
+      GROMP: ClearCampGuideEntrySchema,
+      SCUTTLE: ClearCampGuideEntrySchema,
+      LANE_GANK: ClearCampGuideEntrySchema,
+    })
+    .strict(),
+});
+
+export const DDragonChampionSpellSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  cooldown: z.array(z.number()).default([]),
+  image: z.object({
+    full: z.string().min(1),
+  }),
+});
+
 export const DDragonChampionEntrySchema = z.object({
   id: z.string().min(1),
   key: z.string().regex(/^\d+$/),
@@ -352,6 +428,7 @@ export const DDragonChampionEntrySchema = z.object({
     spellblock: z.number(),
     attackrange: z.number(),
   }),
+  spells: z.array(DDragonChampionSpellSchema).optional(),
 });
 
 export const DDragonChampionsResponseSchema = z.object({

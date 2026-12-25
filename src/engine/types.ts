@@ -20,6 +20,28 @@ export type EarlyGameTempo = 'PERMA_GANK' | 'BALANCED_TEMPO' | 'POWER_FARM';
 
 export type ScoreZeroToThree = 0 | 1 | 2 | 3;
 
+export type SpellSlot = 'Q' | 'W' | 'E' | 'R';
+
+export interface ChampionSpellSummary {
+  slot: SpellSlot;
+  name: string;
+  iconUrl: string;
+  cooldowns: number[];
+}
+
+export interface KeyThreatSpellOverride {
+  slot: SpellSlot;
+  note: string;
+}
+
+export interface ItemComponentStaticData {
+  id: number;
+  name: string;
+  iconUrl: string;
+  totalGold: number;
+  tags: string[];
+}
+
 export interface ChampionBaseStats {
   hp: number;
   hpPerLevel: number;
@@ -38,6 +60,7 @@ export interface ChampionStaticData {
   roles: Role[];
   baseStats: ChampionBaseStats;
   resource: string;
+  spells: ChampionSpellSummary[];
 }
 
 export interface ChampionTacticalTags {
@@ -54,6 +77,7 @@ export interface ChampionTacticalTags {
   earlyJgThreat: ScoreZeroToThree | null;
   damageProfile: DamageProfile;
   roleWeights: Partial<Record<Role, number>>;
+  keyThreatSpell?: KeyThreatSpellOverride;
 }
 
 export type ChampionTacticalOverride = Partial<ChampionTacticalTags>;
@@ -81,6 +105,7 @@ export interface ItemStaticData {
   stats: ItemNormalizedStats;
   tags: string[];
   passiveDescription: string;
+  from: number[];
 }
 
 export interface RuneStaticData {
@@ -255,6 +280,114 @@ export interface LaneGankScore {
   summary: string;
 }
 
+export type SkillLevel3Choice = 'Q2_FAST_CLEAR' | 'W_EARLY_PLAY';
+
+export interface SkillOrderPlan {
+  levels: SpellSlot[];
+  maxOrderLabel: string;
+  level3Choice: SkillLevel3Choice;
+  level3Reason: string;
+  maxOrderReason: string;
+  kaynSpells: ChampionSpellSummary[];
+}
+
+export type SmiteUsage = 'USE_SMITE_1' | 'USE_SMITE_2' | 'HOLD_FOR_SCUTTLE' | 'NONE';
+
+export interface ClearStepExecution {
+  stepNumber: number;
+  nodeId: MapNodeId;
+  targetStartTime: string;
+  targetFinishTime: string;
+  levelAfterCamp: number;
+  skillUpHere: SpellSlot | null;
+  smiteUsage: SmiteUsage;
+  abilitiesToUse: string;
+  kitingTip: string;
+}
+
+export interface ClearExecutionSummary {
+  seasonLabel: string;
+  campSpawnTime: string;
+  grompKrugsSpawnTime: string;
+  scuttleSpawnTime: string;
+  firstCampRespawnWindow: string;
+  estimatedClearTime: string;
+  summaryLines: [string, string];
+}
+
+export interface ClearGuidePlan {
+  summary: ClearExecutionSummary;
+  steps: ClearStepExecution[];
+}
+
+export type ClearCampArchetype =
+  | 'RAPTORS'
+  | 'RED'
+  | 'KRUGS'
+  | 'WOLVES'
+  | 'BLUE'
+  | 'GROMP'
+  | 'SCUTTLE'
+  | 'LANE_GANK';
+
+export interface ClearCampGuideEntry {
+  baseDurationSec: number;
+  travelSec: number;
+  abilitiesToUse: string;
+  kitingTip: string;
+  actionNotes?: Partial<Record<PathingAction, string>>;
+}
+
+export interface KaynClearGuidesFile {
+  schemaVersion: 1;
+  seasonLabel: string;
+  timers: {
+    buffAndMinorSpawnSec: number;
+    grompAndKrugsSpawnSec: number;
+    scuttleSpawnSec: number;
+    minorRespawnSec: number;
+    buffRespawnSec: number;
+    q2ClearBonusSec: number;
+  };
+  camps: Record<ClearCampArchetype, ClearCampGuideEntry>;
+}
+
+export interface FirstBackComponentEntry {
+  id: number;
+  name: string;
+  iconUrl: string;
+  totalGold: number;
+  quantity: number;
+}
+
+export interface FirstBackTier {
+  tierKey: 'EARLY' | 'STANDARD' | 'KILL';
+  label: string;
+  goldRangeLabel: string;
+  totalGold: number;
+  components: FirstBackComponentEntry[];
+  note: string;
+}
+
+export interface FirstBackPlan {
+  firstCoreItemId: number;
+  firstCoreItemName: string;
+  tiers: [FirstBackTier, FirstBackTier, FirstBackTier];
+}
+
+export interface EnemyKeyCooldown {
+  championId: number;
+  championName: string;
+  championIconUrl: string;
+  role: Role;
+  slot: SpellSlot;
+  spellName: string;
+  spellIconUrl: string;
+  cooldownRank1: number;
+  cooldownMaxRank: number;
+  windowNote: string;
+}
+
 export interface MacroPlan {
   jungleMatchup: JungleMatchupAnalysis;
   laneScores: Record<LaneId, LaneGankScore>;
@@ -262,6 +395,7 @@ export interface MacroPlan {
   earlyGameTempo: EarlyGameTempo;
   orbAlignmentNote: string;
   teamfightPlan: [string, string, string];
+  enemyKeyCooldowns: EnemyKeyCooldown[];
 }
 
 export interface EngineWeights {
@@ -315,10 +449,13 @@ export interface EngineContext {
   patchVersion: string;
   champions: ChampionStaticData[];
   items: ItemStaticData[];
+  itemComponents: ItemComponentStaticData[];
+  kaynSpells: ChampionSpellSummary[];
   runes: RuneStaticData[];
   championTags: ChampionTagsCatalog;
   weights: EngineWeights;
   mapNodes: JungleMapNodesFile;
+  clearGuides: KaynClearGuidesFile;
 }
 
 export interface DraftAnalysisResult {
@@ -328,9 +465,12 @@ export interface DraftAnalysisResult {
   resolvedAllies: ResolvedDraftParticipant[];
   formRecommendation: FormRecommendation;
   runes: RunePageRecommendation;
+  skillOrder: SkillOrderPlan;
   orderedBuild: OrderedBuildPlan;
+  firstBackPlan: FirstBackPlan;
   macroPlan: MacroPlan;
   pathingPlan: PathingPlan;
+  clearGuide: ClearGuidePlan;
   computeTimeMs: number;
 }
 

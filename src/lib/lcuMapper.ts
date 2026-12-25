@@ -11,6 +11,8 @@ export interface RawLcuTeamMember {
   championId?: number;
   championPickIntent?: number;
   assignedPosition?: string;
+  spell1Id?: number;
+  spell2Id?: number;
   team?: number;
   teamId?: number;
 }
@@ -33,9 +35,15 @@ export interface RawLcuChampSelectSession {
   actions?: RawLcuAction[][];
 }
 
+export const SMITE_SPELL_ID = 11;
+const KAYN_CHAMPION_ID = 141;
+
 export interface NormalizedLcuDraftPayload {
   mapSide: MapSide | null;
   localPlayerRole: Role | null;
+  localPlayerSpells: number[];
+  localPlayerHasSmite: boolean | null;
+  missingSmiteWarning: boolean;
   enemyChampionIds: number[];
   allies: DraftSlot[];
 }
@@ -96,6 +104,9 @@ export function mapChampSelectSession(
     return {
       mapSide: null,
       localPlayerRole: null,
+      localPlayerSpells: [],
+      localPlayerHasSmite: null,
+      missingSmiteWarning: false,
       enemyChampionIds: [],
       allies: [],
     };
@@ -173,17 +184,36 @@ export function mapChampSelectSession(
     return 0;
   };
 
-  // Detect localPlayerRole from localPlayerCellId's assignedPosition
+  // Detect localPlayerRole, summoner spells & forgotten Smite check
   let localPlayerRole: Role | null = null;
+  let localPlayerSpells: number[] = [];
+  let localPlayerHasSmite: boolean | null = null;
+  let missingSmiteWarning = false;
+
   if (session.localPlayerCellId !== undefined) {
     const localMember = myTeam.find(
       (m) => m.cellId === session.localPlayerCellId
     );
-    if (localMember?.assignedPosition) {
-      localPlayerRole =
-        LCU_POSITION_TO_ROLE[
-          localMember.assignedPosition.trim().toLowerCase()
-        ] ?? null;
+    if (localMember) {
+      if (localMember.assignedPosition) {
+        localPlayerRole =
+          LCU_POSITION_TO_ROLE[
+            localMember.assignedPosition.trim().toLowerCase()
+          ] ?? null;
+      }
+
+      const rawSpells = [localMember.spell1Id, localMember.spell2Id].filter(
+        (id): id is number =>
+          typeof id === 'number' && Number.isInteger(id) && id > 0
+      );
+      if (rawSpells.length > 0) {
+        localPlayerSpells = rawSpells;
+        localPlayerHasSmite = rawSpells.includes(SMITE_SPELL_ID);
+        const localChampId = resolveMemberChampId(localMember);
+        const isJunglerOrKayn =
+          localPlayerRole === 'JUNGLE' || localChampId === KAYN_CHAMPION_ID;
+        missingSmiteWarning = isJunglerOrKayn && !localPlayerHasSmite;
+      }
     }
   }
 
@@ -286,6 +316,9 @@ export function mapChampSelectSession(
   return {
     mapSide,
     localPlayerRole,
+    localPlayerSpells,
+    localPlayerHasSmite,
+    missingSmiteWarning,
     enemyChampionIds,
     allies,
   };
