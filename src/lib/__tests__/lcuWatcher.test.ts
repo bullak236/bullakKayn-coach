@@ -174,4 +174,37 @@ describe('LcuStateMachine, WAMP WebSocket & HTTP Polling Fallback', () => {
 
     unsubscribe();
   });
+
+  it('fires post-game callback via setServerKeepAlive when transitioning from IN_PROGRESS_SILENT to WaitingForStats/EndOfGame', async () => {
+    vi.useFakeTimers();
+
+    let currentPhase = 'InProgress';
+    const endedPhases: string[] = [];
+
+    const service = new LcuWatcherService({
+      discoverCredentials: async () => FAKE_CREDS,
+      httpGetJson: async <T = unknown>() => currentPhase as T,
+      createWebSocket: () => {
+        const emitter = new EventEmitter() as EventEmitter & {
+          send: (data: string) => void;
+          close: () => void;
+        };
+        emitter.send = () => undefined;
+        emitter.close = () => undefined;
+        queueMicrotask(() => emitter.emit('close'));
+        return emitter;
+      },
+      silentReconnectDelayMs: 5_000,
+    });
+
+    service.setServerKeepAlive(true, (phase) => endedPhases.push(phase));
+    await vi.advanceTimersByTimeAsync(20);
+    expect(endedPhases).toEqual([]);
+
+    currentPhase = 'WaitingForStats';
+    await vi.advanceTimersByTimeAsync(5_100);
+    expect(endedPhases).toEqual(['WaitingForStats']);
+
+    service.setServerKeepAlive(false);
+  });
 });

@@ -152,6 +152,7 @@ export function normalizeTimeline(
       minute,
       timestampSec,
       gold: asNumOrNull(localPf?.totalGold),
+      currentGold: asNumOrNull(localPf?.currentGold),
       xp: asNumOrNull(localPf?.xp),
       level: asIntOrNull(localPf?.level),
       minionsKilled: asIntOrNull(localPf?.minionsKilled),

@@ -69,6 +69,7 @@ export const TimelineMinuteFrameSchema = z.object({
   minute: z.number().int().nonnegative(),
   timestampSec: z.number().nonnegative(),
   gold: z.number().nullable(),
+  currentGold: z.number().nullable().default(null),
   xp: z.number().nullable(),
   level: z.number().int().nullable(),
   minionsKilled: z.number().int().nullable(),
