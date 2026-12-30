@@ -1,4 +1,4 @@
-import type { DataFreshness } from '@/engine/types';
+import type { AnalysisMode, DataFreshness } from '@/engine/types';
 import type { LcuConnectionStatus } from '@/lib/lcuWatcher';
 
 export type PresetDraftKey = 'RANGED_SHIELDS' | 'TANKS_HEALING' | 'GRAY_ZONE';
@@ -6,9 +6,11 @@ export type PresetDraftKey = 'RANGED_SHIELDS' | 'TANKS_HEALING' | 'GRAY_ZONE';
 interface TacticalHeaderProps {
   patchVersion: string;
   dataFreshness: DataFreshness;
+  analysisMode: AnalysisMode;
   lcuStatus: LcuConnectionStatus;
   lcuAutoSync: boolean;
   hasAnySelection: boolean;
+  onChangeAnalysisMode: (mode: AnalysisMode) => void;
   onToggleLcuAutoSync: () => void;
   onLoadPreset: (preset: PresetDraftKey) => void;
   onClearDraft: () => void;
@@ -45,9 +47,11 @@ const LCU_STATUS_DISPLAY: Readonly<
 export function TacticalHeader({
   patchVersion,
   dataFreshness,
+  analysisMode,
   lcuStatus,
   lcuAutoSync,
   hasAnySelection,
+  onChangeAnalysisMode,
   onToggleLcuAutoSync,
   onLoadPreset,
   onClearDraft,
@@ -109,6 +113,39 @@ export function TacticalHeader({
           >
             {lcuAutoSync ? 'Sync Auto: ON' : 'Sync Auto: Pausado'}
           </button>
+
+          <div
+            role="group"
+            aria-label="Modo de análisis"
+            className="inline-flex rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-0.5"
+          >
+            <button
+              type="button"
+              data-testid="mode-auto-button"
+              aria-pressed={analysisMode === 'AUTO'}
+              onClick={() => onChangeAnalysisMode('AUTO')}
+              className={`rounded px-2 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] ${
+                analysisMode === 'AUTO'
+                  ? 'bg-sky-500/20 text-sky-100'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              Modo Automático
+            </button>
+            <button
+              type="button"
+              data-testid="mode-purple-otp-button"
+              aria-pressed={analysisMode === 'PURPLE_OTP'}
+              onClick={() => onChangeAnalysisMode('PURPLE_OTP')}
+              className={`rounded px-2 py-1 text-xs font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] ${
+                analysisMode === 'PURPLE_OTP'
+                  ? 'bg-purple-500/25 text-purple-100'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              Build Kayn Morado (OTP)
+            </button>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">

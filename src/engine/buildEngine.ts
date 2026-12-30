@@ -350,7 +350,7 @@ export function buildOrderedPlanAndRunes(
   return { orderedBuild, runes, firstBackPlan };
 }
 
-function buildFirstBackPlan(
+export function buildFirstBackPlan(
   firstCore: ItemStaticData,
   itemComponents: readonly ItemComponentStaticData[]
 ): FirstBackPlan {

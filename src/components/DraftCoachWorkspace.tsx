@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
+  AnalysisMode,
   DataFreshness,
   DraftAnalysisResult,
   DraftSlot,
@@ -29,6 +30,7 @@ import { JunglePathingMap } from '@/components/JunglePathingMap';
 import { MacroBriefingPanel } from '@/components/MacroBriefingPanel';
 import { OrderedBuildTrack } from '@/components/OrderedBuildTrack';
 import { OtpMetaPanel } from '@/components/OtpMetaPanel';
+import { PurpleOtpAuditCard } from '@/components/PurpleOtpAuditCard';
 import { RunePagePanel } from '@/components/RunePagePanel';
 import { SkillOrderPanel } from '@/components/SkillOrderPanel';
 import { AlertTriangleIcon } from '@/components/icons';
@@ -107,6 +109,7 @@ export function DraftCoachWorkspace({
   initialOtpStatus,
 }: DraftCoachWorkspaceProps) {
   const [mapSide, setMapSide] = useState<MapSide>('BLUE_SIDE');
+  const [analysisMode, setAnalysisMode] = useState<AnalysisMode>('AUTO');
   const [enemySlots, setEnemySlots] =
     useState<FiveEnemySlots>(createEmptyEnemies);
   const [lockedRolesByChampId, setLockedRolesByChampId] = useState<
@@ -193,13 +196,17 @@ export function DraftCoachWorkspace({
   const hasAnySelection =
     filledEnemiesCount > 0 || allySlots.some((a) => a.championId !== null);
 
-  const completeEnemyPayload = useMemo(() => {
-    if (filledEnemiesCount < 5) return null;
-    return enemySlots.map((s) => ({
-      championId: s.championId!,
-      ...(s.role ? { role: s.role } : {}),
-    })) as [DraftSlot, DraftSlot, DraftSlot, DraftSlot, DraftSlot];
-  }, [enemySlots, filledEnemiesCount]);
+  const filledEnemyPayload = useMemo(() => {
+    return enemySlots
+      .filter((s) => s.championId !== null)
+      .map((s) => ({
+        championId: s.championId!,
+        ...(s.role ? { role: s.role } : {}),
+      })) as DraftSlot[];
+  }, [enemySlots]);
+
+  const canRunAnalysis =
+    analysisMode === 'PURPLE_OTP' || filledEnemyPayload.length === 5;
 
   const activeAlliesPayload = useMemo(() => {
     const picked = allySlots
@@ -212,7 +219,7 @@ export function DraftCoachWorkspace({
   }, [allySlots]);
 
   useEffect(() => {
-    if (!completeEnemyPayload) {
+    if (!canRunAnalysis) {
       setAnalysis(null);
       setErrorMsg(null);
       setIsAnalyzing(false);
@@ -228,7 +235,8 @@ export function DraftCoachWorkspace({
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         mapSide,
-        enemies: completeEnemyPayload,
+        analysisMode,
+        enemies: filledEnemyPayload,
         ...(activeAlliesPayload ? { allies: activeAlliesPayload } : {}),
       }),
       signal: controller.signal,
@@ -261,7 +269,7 @@ export function DraftCoachWorkspace({
       });
 
     return () => controller.abort();
-  }, [mapSide, completeEnemyPayload, activeAlliesPayload]);
+  }, [mapSide, analysisMode, canRunAnalysis, filledEnemyPayload, activeAlliesPayload]);
 
   // Live SSE subscription to local League Client (LCU) when Auto-Sync is active
   useEffect(() => {
@@ -541,9 +549,11 @@ export function DraftCoachWorkspace({
       <TacticalHeader
         patchVersion={patchVersion}
         dataFreshness={dataFreshness}
+        analysisMode={analysisMode}
         lcuStatus={lcuStatus}
         lcuAutoSync={lcuAutoSync}
         hasAnySelection={hasAnySelection}
+        onChangeAnalysisMode={setAnalysisMode}
         onToggleLcuAutoSync={() => setLcuAutoSync((prev) => !prev)}
         onLoadPreset={handleLoadPreset}
         onClearDraft={handleClearDraft}
@@ -653,6 +663,13 @@ export function DraftCoachWorkspace({
                 isAnalyzing ? 'opacity-80' : 'opacity-100'
               }`}
             >
+              {analysis.otpBuildVerdict ? (
+                <PurpleOtpAuditCard
+                  verdict={analysis.otpBuildVerdict}
+                  enemyCount={analysis.resolvedEnemies.length}
+                />
+              ) : null}
+
               {/* Row 1: Hero Form Recommendation + Runes */}
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
                 <div className="lg:col-span-7">

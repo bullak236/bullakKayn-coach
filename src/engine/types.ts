@@ -123,6 +123,18 @@ export interface RuneStaticData {
   iconUrl: string;
 }
 
+export type AnalysisMode = 'AUTO' | 'PURPLE_OTP';
+
+export type OtpBuildFitRating = 'IDEAL' | 'VIABLE' | 'RIESGOSA';
+
+export interface OtpBuildVerdict {
+  fitRating: OtpBuildFitRating;
+  headline: string;
+  whyItWorks: string[];
+  watchOuts: string[];
+  variationNotes: string[];
+}
+
 export interface DraftSlot {
   championId: number;
   role?: Role;
@@ -130,7 +142,8 @@ export interface DraftSlot {
 
 export interface DraftInput {
   mapSide: MapSide;
-  enemies: [DraftSlot, DraftSlot, DraftSlot, DraftSlot, DraftSlot];
+  analysisMode?: AnalysisMode;
+  enemies: DraftSlot[];
   allies?: DraftSlot[];
 }
 
@@ -468,6 +481,7 @@ export interface EngineContext {
 export interface DraftAnalysisResult {
   patchVersion: string;
   mapSide: MapSide;
+  analysisMode: AnalysisMode;
   resolvedEnemies: ResolvedDraftParticipant[];
   resolvedAllies: ResolvedDraftParticipant[];
   formRecommendation: FormRecommendation;
@@ -478,6 +492,7 @@ export interface DraftAnalysisResult {
   macroPlan: MacroPlan;
   pathingPlan: PathingPlan;
   clearGuide: ClearGuidePlan;
+  otpBuildVerdict: OtpBuildVerdict | null;
   computeTimeMs: number;
 }
 

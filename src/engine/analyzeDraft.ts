@@ -2,6 +2,7 @@ import { buildOrderedPlanAndRunes } from '@/engine/buildEngine';
 import { buildClearGuidePlan } from '@/engine/clearGuideEngine';
 import { scoreDraftForm } from '@/engine/formScorer';
 import { buildMacroAndPathingPlan } from '@/engine/macroCoach';
+import { analyzePurpleOtpMode } from '@/engine/purpleOtpEngine';
 import {
   resolveAllyParticipants,
   resolveEnemyRoles,
@@ -17,9 +18,26 @@ export function analyzeDraft(
   input: DraftInput,
   context: EngineContext
 ): DraftAnalysisResult {
+  if (input.analysisMode === 'PURPLE_OTP') {
+    return analyzePurpleOtpMode(input, context);
+  }
+
   const startMs = performance.now();
 
-  const resolvedEnemies = resolveEnemyRoles(input.enemies, context);
+  if (input.enemies.length !== 5) {
+    throw new Error('AUTO mode requires exactly 5 enemy champions');
+  }
+
+  const resolvedEnemies = resolveEnemyRoles(
+    input.enemies as [
+      typeof input.enemies[number],
+      typeof input.enemies[number],
+      typeof input.enemies[number],
+      typeof input.enemies[number],
+      typeof input.enemies[number],
+    ],
+    context
+  );
   const resolvedAllies = resolveAllyParticipants(input.allies, context);
 
   const formRecommendation = scoreDraftForm(
@@ -62,6 +80,7 @@ export function analyzeDraft(
   return {
     patchVersion: context.patchVersion,
     mapSide: input.mapSide,
+    analysisMode: 'AUTO',
     resolvedEnemies,
     resolvedAllies,
     formRecommendation,
@@ -72,6 +91,7 @@ export function analyzeDraft(
     macroPlan,
     pathingPlan,
     clearGuide,
+    otpBuildVerdict: null,
     computeTimeMs,
   };
 }

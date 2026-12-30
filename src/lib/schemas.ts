@@ -165,22 +165,39 @@ export const RuneStaticDataSchema = z.object({
   iconUrl: z.string().url(),
 });
 
+export const AnalysisModeSchema = z.enum(['AUTO', 'PURPLE_OTP']);
+
+export const OtpBuildFitRatingSchema = z.enum(['IDEAL', 'VIABLE', 'RIESGOSA']);
+
+export const OtpBuildVerdictSchema = z.object({
+  fitRating: OtpBuildFitRatingSchema,
+  headline: z.string().min(1),
+  whyItWorks: z.array(z.string().min(1)),
+  watchOuts: z.array(z.string().min(1)),
+  variationNotes: z.array(z.string().min(1)),
+});
+
 export const DraftSlotSchema = z.object({
   championId: z.number().int().positive(),
   role: RoleSchema.optional(),
 });
 
-export const DraftInputSchema = z.object({
-  mapSide: MapSideSchema,
-  enemies: z.tuple([
-    DraftSlotSchema,
-    DraftSlotSchema,
-    DraftSlotSchema,
-    DraftSlotSchema,
-    DraftSlotSchema,
-  ]),
-  allies: z.array(DraftSlotSchema).max(4).optional(),
-});
+export const DraftInputSchema = z
+  .object({
+    mapSide: MapSideSchema,
+    analysisMode: AnalysisModeSchema.optional().default('AUTO'),
+    enemies: z.array(DraftSlotSchema).max(5),
+    allies: z.array(DraftSlotSchema).max(4).optional(),
+  })
+  .superRefine((data, ctx) => {
+    if (data.analysisMode !== 'PURPLE_OTP' && data.enemies.length !== 5) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['enemies'],
+        message: 'El modo automático requiere exactamente 5 campeones enemigos.',
+      });
+    }
+  });
 
 export const BuildAlternativeSchema = z.object({
   itemId: z.number().int().positive(),
