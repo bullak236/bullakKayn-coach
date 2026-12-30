@@ -7,7 +7,7 @@ interface BrandFooterProps {
   currentVersion?: string;
 }
 
-export function BrandFooter({ currentVersion = '1.3.0' }: BrandFooterProps) {
+export function BrandFooter({ currentVersion = '1.5.0' }: BrandFooterProps) {
   const [updateInfo, setUpdateInfo] = useState<UpdateCheckResult | null>(null);
 
   useEffect(() => {

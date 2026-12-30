@@ -1,0 +1,43 @@
+# Changelog
+
+Todos los cambios relevantes de **BullakKayn Coach** se documentan en este archivo siguiendo [Semantic Versioning](https://semver.org/).
+
+## [1.5.0] — 2026-12-30
+
+### Agregado
+- **Suite 100 % offline + Captura LCU anonimizada (Fase 0):**
+  - Snapshot versionado del parche en `src/test-fixtures/patch/` con loader `patchFixtureLoader.ts` y extensión de `ItemNormalizedStats` (`critChance`, `tenacity`, `baseHealthRegen`, `attackSpeed`, `lifeSteal`, `moveSpeedPercent`, `healShieldPower`) para *Aprendiz de Todo*.
+  - `scripts/captureLcuFixtures.ts` (`npm run capture:lcu`) y `src/lib/lcuFixtureSanitizer.ts` de solo lectura, anonimizando Riot IDs, `puuid`, `summonerId`, `accountId` y nombres de terceros, con reporte de cantidad de partidas y presencia real de campos.
+- **Modo dedicado `Build Kayn Morado (OTP)` (`src/engine/purpleOtpEngine.ts`):**
+  - Pool cerrado del OTP (`Cesaroxx#TNBHD` / `Void#steeI`, sumados a `data/kayn-otps.json`): Huevo Verde (`1103`), Voltaica (`6699`) / Guja Sombría (`3179`), botas (`3047`/`3111`/`3158`/`3009`), Eclipse (`6692`) / Colmillo (`6695`), LDR (`3036`) / Mortal (`3033`) y defensivos (`6333`/`3065`/`3814`).
+  - Runas *Sobre la Marcha* (`8021`) + *Reembolso* (`8321`) + *Aprendiz de Todo* (`8316`) o *Perspicacia Cósmica* (`8347`) + `+65 HP base`, disponible incluso con `0–5` enemigos cargados.
+  - Selector en header + tarjeta `PurpleOtpAuditCard.tsx` con veredicto (`IDEAL | VIABLE | RIESGOSA`).
+- **Coach Personal, Ingesta & Almacenamiento Atómico (Fase 1):**
+  - Adaptador aislado de solo lectura `src/lib/lcuAdapter.ts` (preparado para el nuevo cliente de Riot de 2027).
+  - Ingesta dual LCU (`summonerId`) + Riot API opcional (`account-v1`/`match-v5` con timeline, `la2`/`americas`, hasta 50 partidas de Kayn con rate-limiter) deduplicada por `platformId + gameId` y con `fieldProvenance`.
+  - Almacenamiento atómico local en `data/personal-coach/` (ignorado por Git), captura automática post-partida opcional en servidor (`IN_PROGRESS_SILENT` intacto en partida), post-partida rápida de 10 s y respaldo exportar/importar JSON.
+  - Endpoints: `/api/personal-coach/matches`, `/api/personal-coach/matches/[matchKey]`, `/api/personal-coach/settings`, `/api/personal-coach/backup`.
+- **Playbook de Runas y Ejecución + Guardián de Parche (Fase 2):**
+  - `data/rune-playbooks.json` (27 entradas cubriendo todas las keystones, menores y shards de `AUTO` y `PURPLE_OTP`) sin números escritos a mano en templates (interpolación `{{key}}` desde `numbers` estructurados).
+  - `src/engine/runePlaybookEngine.ts` con tabla dinámica compra por compra de *Aprendiz de Todo* (respetando *Calzado Mágico* y sin prometer 10 stacks si la build no llega).
+  - `src/engine/patchGuardian.ts` + componente `RunePlaybookPanel.tsx` marcando «sin verificar para este parche» cuando `verifiedPatch` queda atrás.
+- **Métricas, Fugas de LP, Rutina 1+2 y Extras (Fase 3):**
+  - `src/engine/personalCoachEngine.ts` + `data/coach-benchmarks.json` (editable en local): métricas core (respetando `ITEM_UNDO` y `currentGold` previo a muerte), Fugas de LP (mínimo 10 partidas comparables), Rutina `1+2` con rotación automática al dominar `7/10`, etiquetado de muertes, libreta de matchups, auditoría del recomendador (solo informativo) y alerta de corte tras 3 derrotas seguidas en SoloQ.
+  - Endpoints: `/api/personal-coach/summary`, `/api/personal-coach/routine`, `/api/personal-coach/matchups`, `/api/personal-coach/benchmarks`.
+- **Telemetría de Mapa y Revisión IA opcional (Fases 4 y 5):**
+  - `src/engine/mapTelemetryEngine.ts` + `MatchMapTelemetry.tsx` sobre `map11.png` (`viewBox="0 0 1000 1000"`), ruta early min 1–6 con aviso, campamentos inferidos con confianza (`ALTA | MEDIA | BAJA`), kills/muertes/objetivos y heatmap solo con `≥ 10` partidas.
+  - `src/lib/personalAiReview.ts` + `POST /api/personal-coach/ai-review` (sin PII, validación estricta contra números inventados y fallback determinístico).
+  - `PersonalCoachDashboard.tsx` y pestañas **`Champ Select` / `Coach Personal`** en `DraftCoachWorkspace.tsx`, con tira discreta de rutina, aviso de corte de sesión y tarjeta rápida del matchup rival.
+
+### Corregido
+- Notas de `selectRunePage` en `src/engine/buildEngine.ts`: eliminado el texto incorrecto que afirmaba que *Calzado Mágico* o *Perspicacia Cósmica* adelantan la evolución de la mascota/Smite.
+- Aviso legal de Riot actualizado: no se afirma cumplimiento garantizado y se recuerda registrar el proyecto en el Developer Portal de Riot en caso de distribución.
+
+## [1.3.0] — 2026-12-25
+- Orden dinámico de habilidades (`1–18`), guía de ejecución de clear con timers de Temporada 26, breakpoints de primer back, cooldowns clave enemigos, alerta de Smite olvidado vía LCU e ícono dual-scythe / PWA manifest / `crear-acceso-directo.bat`.
+
+## [1.2.0] — 2026-12-25
+- Auto-ordenamiento progresivo `1..5` enemigos (`resolvePartialRoles`), bloqueos manuales por `championId`, roster aliado en vivo con swaps, `/api/update-check`, `BrandFooter`, `start-coach.bat` plug & play y `actualizar-coach.bat`.
+
+## [1.0.0] — 2026-12-25
+- Motor determinístico inicial (`formScorer`, `buildEngine`, `macroCoach`), interfaz táctica + minimapa SVG, integración LCU solo lectura con Modo Silencio y sincronizador offline OTP (`match-v5`).

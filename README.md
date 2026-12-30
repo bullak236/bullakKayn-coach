@@ -1,14 +1,14 @@
 <p align="center">
-  <img src="docs/banner.svg" alt="BullakKayn Coach — Asistente táctico local de Draft, Build Ordenada y Pathing para Kayn" width="100%" />
+  <img src="docs/banner.svg" alt="BullakKayn Coach — Asistente táctico local de Draft, Build Ordenada y Coach Personal para Kayn" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v1.3.0-38BDF8?style=flat-square" alt="v1.3.0" />
+  <img src="https://img.shields.io/badge/Version-v1.5.0-38BDF8?style=flat-square" alt="v1.5.0" />
   <img src="https://img.shields.io/badge/Next.js-15-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 15" />
   <img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript Strict" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
   <img src="https://img.shields.io/badge/Zod-Validated-3E67B1?style=flat-square" alt="Zod" />
-  <img src="https://img.shields.io/badge/Vitest-90_Tests-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest 90 Tests" />
+  <img src="https://img.shields.io/badge/Vitest-113_Tests_Offline-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest 113 Offline Tests" />
   <img src="https://img.shields.io/badge/Riot_LCU_API-Read--Only-D32936?style=flat-square" alt="Riot LCU API Read-Only" />
   <img src="https://img.shields.io/badge/Platform-Windows_Local-0078D6?style=flat-square" alt="Windows Local" />
   <img src="https://img.shields.io/badge/License-MIT-22C55E?style=flat-square" alt="MIT License" />
@@ -16,31 +16,19 @@
 
 ## Qué resuelve
 
-Kayn es el único campeón que cambia su identidad completa, sus ítems y su ruta de jungla según los orbes (*Melee* vs *Ranged*) del equipo rival. **BullakKayn Coach** analiza los 5 campeones enemigos (y detecta automáticamente a tus 4 aliados + lado del mapa) desde **Champ Select** en menos de 1 ms, entregando una decisión cerrada de **Forma (`Azul` / `Morado` / `Rojo`)**, **secuencia exacta de compra del slot 1 al 7** y **pathing inicial por orbes** sin depender de servidores externos ni overlays en partida.
+Kayn es el único campeón que cambia su identidad completa, sus ítems y su ruta de jungla según los orbes (*Melee* vs *Ranged*) del equipo rival. **BullakKayn Coach v1.5.0** analiza el draft desde **Champ Select** en menos de 1 ms —en modo **Automático** o modo dedicado **Build Kayn Morado (OTP)**— y suma un **Coach Personal 100 % local** con historial deduplicado, fugas de LP, rutina `1+2`, playbook de runas y telemetría de mapa sobre `map11.png`.
 
 ---
 
 ## Instalación paso a paso (para cualquier persona, sin saber programar)
 
-No necesitás usar la consola ni escribir comandos. Seguí estos **3 pasos** por única vez:
-
-### Paso 1: Instalar Node.js LTS
-1. Entrá a **[https://nodejs.org](https://nodejs.org)**.
-2. Hacé clic en el **botón verde que dice "LTS"** (versión recomendada).
-3. Abrí el instalador descargado y apretá **Siguiente → Siguiente → Instalar** a todo sin cambiar nada.
-
-### Paso 2: Descargar BullakKayn Coach
-1. Arriba a la derecha en esta misma página de GitHub, hacé clic en el botón verde **`<> Code`**.
-2. Elegí la opción **`Download ZIP`**.
-3. Buscá el archivo `.zip` en tu carpeta de `Descargas`, hacele **clic derecho → Extraer todo...** y guardalo en una carpeta cómoda (por ejemplo `Documentos\BullakKayn-Coach`).
-
-### Paso 3: Abrir la app con doble clic
-1. Entrá a la carpeta que extrajiste y hacé **doble clic en `start-coach.bat`**.
-2. **Importante:** la primera vez va a tardar entre **1 y 2 minutos** mientras descarga e instala todo sola automáticamente. Cuando termine, se abrirá la ventana de **BullakKayn Coach** lista para usar junto a tu cliente de LoL. *(Las próximas veces abrirá en menos de 1 segundo).*
-3. *(Opcional)* Ejecutá **`crear-acceso-directo.bat`** para crear el acceso directo **BullakKayn Coach** en tu Escritorio con el ícono oficial de las dos guadañas.
+1. **Instalá Node.js LTS** desde [nodejs.org](https://nodejs.org) (*botón verde LTS* → Siguiente → Instalar).
+2. **Descargá el proyecto:** botón verde **`<> Code` → `Download ZIP`** y extraelo en una carpeta cómoda (ej. `Documentos\BullakKayn-Coach`).
+3. **Abrí la app:** doble clic en **`start-coach.bat`** (la primera vez instala librerías y compila en ~1–2 min; las siguientes abre en `< 1 s`).
+4. *(Opcional)* Ejecutá **`crear-acceso-directo.bat`** para crear el acceso directo **BullakKayn Coach** en tu Escritorio con el ícono oficial de las dos guadañas.
 
 <details>
-<summary><strong>Instalación con Git (usuarios avanzados)</strong></summary>
+<summary><strong>Instalación con Git y scripts útiles (usuarios avanzados)</strong></summary>
 
 ```bash
 git clone https://github.com/bullak236/bullakKayn-coach.git
@@ -49,7 +37,12 @@ npm install
 npm run build
 ```
 
-Luego ejecutá `start-coach.bat` (o `npm start`).
+| Script | Qué hace |
+| :--- | :--- |
+| `npm test` | Corre los **113 tests en 31 archivos** (100 % offline, sin `data/cache/`). |
+| `npm run typecheck` | Valida TypeScript estricto (`tsc --noEmit`). |
+| `npm run capture:lcu` | Captura solo lectura desde tu cliente abierto y anonimiza fixtures para tests. |
+| `npm run sync:otp` | Sincroniza offline el meta de OTPs (`match-v5`) si tenés `RIOT_API_KEY`. |
 
 </details>
 
@@ -57,64 +50,55 @@ Luego ejecutá `start-coach.bat` (o `npm start`).
 
 ## Cómo mantener la app actualizada
 
-- **Aviso automático:** cuando salga una versión nueva en GitHub Releases, verás una pastilla discreta en el pie de la aplicación (`Actualización vX.Y.Z disponible`).
-- **Actualizar en 1 clic:** cerrá la ventana de la app y hacé **doble clic en `actualizar-coach.bat`**. El script descarga los archivos nuevos automáticamente (tanto si usaste `Download ZIP` como `git clone`) **conservando intactos** tu `.env.local`, tu ruta de LoL detectada y el caché local.
+- **Aviso automático:** cuando salga una versión nueva en GitHub Releases, aparece una pastilla discreta en el pie de la app (`Actualización vX.Y.Z disponible`).
+- **Actualizar en 1 clic:** cerrá la app y hacé doble clic en **`actualizar-coach.bat`** (conserva intactos `.env.local`, `data/lcu-config.json`, `data/personal-coach/` y el caché).
 
 ---
 
 ## Galería visual
 
 ### 1. Decisión de Forma, Runas y Build Estrictamente Ordenada (Kayn Azul)
-Análisis completo de un draft de rango y escudos (`Darius, Lee Sin, Orianna, Jinx, Lulu`): cierra **Asesino Sombrío (Azul)**, recomienda **Cosecha Oscura** y adelanta **Colmillo de Serpiente (`Serpent's Fang`)** al 2.º slot core por densidad de escudos.
-
 ![Decisión de Kayn Azul, Runas y Secuencia Ordenada de Compra](docs/screenshots/01-blue-draft-build.png)
 
 ### 2. Minimapa Interactivo SVG y Plan de Macro / 1v1 en Río
-Ruta inicial **Top-to-Bot** sobre el minimapa oficial (`map11.png`, espacio `0..1000`), marcando alerta de **Riesgo 1v1** en el cangrejo inferior frente a **Lee Sin** y priorizando **BOT** para alinear ganks con orbes azules.
-
 ![Minimapa Interactivo SVG de Pathing y Plan de Macro](docs/screenshots/02-minimap-pathing.png)
 
 ### 3. Rhaast (Rojo), Alerta de Conflicto de Orbes y Conexión LCU en Vivo
-Detección de **Rhaast Bruiser (Rojo)** frente a tanques/frontline (`Ornn, Graves, Swain, Jinx, Thresh`) con alerta explícita cuando el equipo rival concentra 4 campeones de orbe opuesto, manteniendo el estado **LoL Conectado** vía LCU API.
-
 ![Rhaast Rojo con Alerta de Conflicto de Orbes y LCU Conectado](docs/screenshots/03-red-purple-draft.png)
 
 ---
 
-## Características principales
+## Novedades de v1.5.0
 
-- **Orden dinámico de habilidades (1–18):** grilla completa con íconos reales de Q, W, E y R de Kayn (`championFull.json`). Bifurca automáticamente el **nivel 3** entre `Q2 Fast Clear` (recorta ~4–5 s antes del Cangrejo de `2:55`) y `W Early Play` (slow de 90% para gank/invade), aplicando **`3Q → W → Q → E`** en Azul y **`Q → W → E`** en Rojo/Morado.
-- **Guía de ejecución del Clear + Benchmarks de Temporada 26:** acoplada 1:1 al minimapa SVG con spawn de `0:55` (Gromp/Krugs `1:07`, Cangrejo `2:55`), subida exacta de habilidad por campamento, uso recomendado de **Smite**, técnica mecánica de cancelación/kiteo y ventana de primer respawn *(solo referencia estática pre-partida; mantiene Modo Silencio en juego)*.
-- **Breakpoints de Primer Back:** calcula 3 escalones reales de oro (`temprano`, `estándar`, `con kill`) leyendo el árbol `from` del `firstCore` desde `item-components.normalized.json`.
-- **Ventanas de Cooldowns Clave rivales:** extrae desde `championFull.json` los cooldowns reales (rango 1 → máximo) de las 3–4 habilidades más peligrosas contra Kayn (ej. Lulu W, Lee Sin R, Orianna R).
-- **Alerta de Smite olvidado (LCU solo lectura):** detecta en Champ Select si sos `JUNGLE` o elegiste a Kayn sin **Aplastar (`spellId 11`)** equipado y muestra una alerta inmediata.
-- **Auto-ordenamiento progresivo en vivo (1 a 5 picks):** desde el primer campeón que muestra el enemigo (ej. Aphelios + Seraphine), el solver parcial ubica cada pick directamente en su casillero lógico (`TOP`, `JG`, `MID`, `ADC`, `SUPP`). Si ves un pick fuera de meta (ej. Vayne Top), podés moverlo en 1 clic a un casillero ocupado o vacío y quedará fijado por `championId` mientras entra el resto del draft.
-- **Roster aliado inteligente + Swaps en tiempo real:** detecta tu rol y ordena a tus 4 compañeros por su `assignedPosition` real en LCU, reflejando al instante tanto **swaps de línea/posición** como **swaps de campeón** (y usando inferencia automática en personalizadas/bots).
-- **Motor de Forma (`Azul` / `Morado` / `Rojo`):** puntaje ponderado con porcentaje de confianza, desglose trazable por campeón y **alerta de conflicto de orbes**.
-- **Build estrictamente ordenada paso a paso (`1 → 7`):** secuencia lineal `starter → firstCore → boots → secondCore → thirdSlot → fourthSlot → fifthSlot` adaptada automáticamente al parche vigente (incluyendo ítems activos de Temporada 16 como *Bastionbreaker*, *Endless Hunger* y *Protoplasm Harness*), respetando exclusiones mutuas de *Lifeline* y penetración de armadura.
-- **Minimapa interactivo SVG por lado (`Blue Side` / `Red Side`):** pathing inicial numerado, pasos interactivos, alerta de duelos 1v1 tempranos en río/invades y matriz de prioridad de gank por línea (`TOP`, `MID`, `BOT`).
-- **Modo Silencio automático en partida:** lectura 100 % local y pasiva en Champ Select; apenas comienza la partida (`InProgress`), el polling se apaga por completo.
-- **Validación offline de Meta OTPs (`match-v5`) y Redactor Opcional:** sincronización bajo demanda (`npm run sync:otp`) y redactor opcional de briefing táctico en 4 bullets (con fallback determinístico instantáneo si no configurás API keys).
+| Módulo | Qué incluye |
+| :--- | :--- |
+| **Modo `Build Kayn Morado (OTP)`** | Pool cerrado de `Cesaroxx#TNBHD` / `Void#steeI` (`1103`, `6699`/`3179`, `3047`/`3111`/`3158`/`3009`, `6692`/`6695`, `3036`/`3033`, `6333`/`3065`/`3814`) + runas *Sobre la Marcha / Reembolso / Aprendiz de Todo o Perspicacia / +65 HP base*. Funciona desde `0` rivales cargados con `PurpleOtpAuditCard`. |
+| **Playbook de Runas + Guardián de Parche** | Fichas expandibles por runa/shard en `data/rune-playbooks.json` sin números hardcodeados en templates (`{{key}}`), badge **«sin verificar para este parche»** cuando `verifiedPatch` queda atrás y **tabla dinámica compra por compra de Aprendiz de Todo** (respetando *Calzado Mágico* y sin prometer 10 stacks si no llega). |
+| **Coach Personal (Fase 1 & 3)** | Ingesta dual **LCU sin key** (`summonerId`) + **Riot API opcional** (`la2`/`americas`, hasta 50 partidas de Kayn), deduplicado por `platformId + gameId`, escritura atómica en `data/personal-coach/` (ignorado por Git), captura automática opcional post-partida, respaldo exportar/importar JSON, **Fugas de LP** (mín. 10 partidas), **Rutina `1+2`** con rotación `7/10`, etiquetado de muertes, libreta de matchups, auditoría del recomendador y alerta de corte tras 3 derrotas seguidas en SoloQ. |
+| **Telemetría de Mapa (Fase 4)** | `MatchMapTelemetry.tsx` sobre `map11.png` (`viewBox="0 0 1000 1000"`), ruta early min 1–6 con aviso «no es el camino real», campamentos inferidos con confianza (`ALTA/MEDIA/BAJA`), kills/muertes/objetivos y heatmap acumulado solo con `≥ 10` partidas. Sin capa de wards. |
+| **Revisión IA opcional (Fase 5)** | `POST /api/personal-coach/ai-review`: recibe únicamente métricas agregadas sin Riot ID, `puuid` ni nombres de terceros; bloquea números inventados y usa fallback determinístico limpio. |
+| **Tests 100 % offline + Adaptador LCU 2027** | Snapshot versionado en `src/test-fixtures/patch/` (`113/113` tests sin internet ni `data/cache/`) + `src/lib/lcuAdapter.ts` aislando el acceso al cliente de Riot. |
+
+*(Además se mantienen todas las funciones de v1.0–v1.3: orden de habilidades `1–18`, guía de clear de Temporada 26, primer back por árbol `from`, cooldowns clave enemigos, alerta de Smite olvidado y auto-ordenamiento parcial de roles).*
 
 ---
 
 ## Arquitectura e Ingeniería destacada
 
-- **Motor determinístico puro (`< 1 ms` en caliente):** todo `src/engine/` corre en TypeScript estricto sin dependencias de React ni red, incluyendo `resolvePartialRoles` ($P(5, k) \le 120$ permutaciones en `< 0.1 ms`) sobre pesos de rol curados para los **173 campeones**.
-- **Calidad verificada por TDD (`90 tests` en `22 archivos` Vitest):** cobertura unitaria y de integración sobre escenarios *Golden Draft*, `skillOrderEngine`, `clearGuideEngine` (Temporada 26), `firstBackPlan`, `enemyKeyCooldowns`, chequeo de Smite en LCU, solver parcial con bloqueos manuales por `championId`, swaps de posición/campeón, Modo Silencio, comparador `semver` y clasificador `match-v5`.
-- **Sincronización multi-fuente tolerante a desfase (`DDragon + CommunityDragon + Meraki`):** validación estricta con **Zod** y respaldo automático ante campos faltantes entre parches.
-- **Empaquetado `standalone` liviano en Windows:** `start-coach.bat` y `actualizar-coach.bat` operan sin `wmic` ni procesos residentes ocultos; al cerrar la consola se libera toda la RAM.
+- **Motor determinístico puro (`src/engine/`):** `< 1 ms` sin red ni UI, cubriendo `formScorer`, `buildEngine`, `purpleOtpEngine`, `runePlaybookEngine`, `patchGuardian`, `skillOrderEngine`, `clearGuideEngine`, `macroCoach`, `roleResolver`, `personalCoachEngine` y `mapTelemetryEngine`.
+- **Calidad verificada (`113 tests` en `31 archivos` Vitest):** 100 % offline con fixtures versionados en `src/test-fixtures/patch/`.
+- **Privacidad total:** todos tus datos personales (`data/personal-coach/`, `data/lcu-config.json`, `data/cache/`, `.env.local`) viven exclusivamente en tu PC y están excluidos en `.gitignore`.
 
-Para ver el diagrama de módulos, contratos y flujo de datos completo, consultá [ARCHITECTURE.md](ARCHITECTURE.md).
+Consultá [ARCHITECTURE.md](ARCHITECTURE.md) y [CHANGELOG.md](CHANGELOG.md) para el detalle técnico completo.
 
-### Configuración opcional (`.env.local`) y ajuste de pesos
-La aplicación funciona al **100 % offline sin ninguna clave**. Si querés habilitar la sincronización manual de partidas reales de OTPs o el redactor opcional de briefing, copiá `.env.example` como `.env.local` y completá `RIOT_API_KEY=` y/o `GEMINI_API_KEY=`. También podés personalizar pesos en `data/engine-weights.json` y `data/champion-tags-overrides.json`.
+### Configuración opcional (`.env.local`)
+La app funciona **sin ninguna API key**. Para habilitar sincronización `match-v5` o redacción opcional con IA, copiá `.env.example` a `.env.local` y completá `RIOT_API_KEY=` y/o `GEMINI_API_KEY=`.
 
 ---
 
-## Aviso legal de Riot Games y Vanguard
+## Aviso legal de Riot Games
 
-**BullakKayn Coach** es una herramienta de análisis **pre-partida de solo lectura**: únicamente consulta el estado local de Champ Select (`GET` sobre `127.0.0.1`) y se silencia por completo durante la partida. No automatiza runas, picks ni compras, no inyecta overlays en DirectX/juego y es 100 % compatible con las políticas de Riot Games y Vanguard.
+**BullakKayn Coach** opera únicamente como herramienta de análisis **pre y post partida de solo lectura** (sin lectura de memoria, sin inyección, sin overlays, sin automatización ni escritura en el LCU, y en `IN_PROGRESS_SILENT` durante la partida). Aun así, **no se garantiza el cumplimiento permanente** frente a cambios futuros de políticas o del nuevo cliente anunciado por Riot para 2027. Si distribuís este repositorio públicamente o como servicio, recordá registrar el proyecto en el **Riot Developer Portal**.
 
 > *BullakKayn Coach isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.*
 
@@ -123,14 +107,11 @@ La aplicación funciona al **100 % offline sin ninguna clave**. Si querés habil
 <details>
 <summary><strong>English Summary (International Overview)</strong></summary>
 
-**BullakKayn Coach v1.3.0** is a local-first Windows tactical assistant for **League of Legends** built with **Next.js 15 (standalone)**, **TypeScript**, **Tailwind CSS**, **Zod**, and **Vitest (90 tests)**.
+**BullakKayn Coach v1.5.0** is a local-first Windows tactical assistant for **League of Legends** built with **Next.js 15 (standalone)**, **TypeScript**, **Tailwind CSS**, **Zod**, and **Vitest (113 offline tests)**.
 
-- **Dynamic Skill Order (1–18) & Season 26 Clear Guide:** Adapts level 3 between `Q2 Fast Clear` and `W Early Play` (`3Q → W → Q → E` for Blue, `Q → W → E` for Red/Purple) and maps camp-by-camp static S26 timers (`0:55` spawn, `1:07` Gromp/Krugs, `2:55` Scuttle), Smite usage, and kiting tips directly onto the SVG pathing route.
-- **First Back, Enemy Key Cooldowns & Forgotten Smite Alert:** Extracts real spell cooldowns from `championFull.json`, recipe component breakpoints from `item.json`, and checks local summoner spells via read-only LCU API to warn if Smite (`11`) is missing.
-
-- **Progressive Partial Role Solver (`< 0.1 ms`):** Auto-sorts 1 to 5 enemy picks into logical `TOP / JG / MID / ADC / SUPP` slots as they appear in Champ Select while honoring persistent `championId`-keyed manual locks (e.g. pinning Vayne to Top) and live allied position/champion swaps.
-- **Instant Deterministic Decision Engine (`< 1 ms`):** Computes Kayn's optimal form (**Shadow Assassin / Blue**, **Purple Lethality Rhaast**, or **Bruiser Red Rhaast**), confidence score, orb conflict warnings, and a strictly ordered **7-slot item build** adapted to the active patch.
-- **Interactive SVG Jungle Pathing & Read-Only LCU Sync:** Renders numbered clear routes on Summoner's Rift (`map11.png`) and streams Champ Select via SSE with automatic **Silent Mode** during `InProgress`.
-- **Zero-CLI Setup on Windows:** Install Node.js LTS, extract the repository ZIP, and double-click `start-coach.bat` (auto-installs and builds on first launch; double-click `actualizar-coach.bat` anytime to update).
+- **AUTO & Dedicated `PURPLE_OTP` Mode:** Supports both the full deterministic draft analyzer (`Blue / Purple / Red`) and the closed Cesaroxx/Void Purple Kayn OTP pool (`Fleet Footwork / Voltaic / Umbral / Cash Back / Jack of All Trades`), usable even with `0–5` enemies entered.
+- **Rune Playbook, Jack of All Trades Table & Patch Guardian:** Template-interpolated rune execution guides (`{{key}}` with zero hardcoded digits), dynamic purchase-by-purchase stack tracker respecting Magical Footwear, and automatic «unverified for this patch» alerts.
+- **Local Personal Coach & Map Telemetry:** Read-only LCU + optional Riot API ingestion deduplicated by `platformId + gameId`, atomic local storage (`data/personal-coach/`), JSON backup/restore, LP leaks (`≥ 10` matches), `1+2` rotating routine (`7/10` mastery), death tagging, matchup notes, recommender audit, 3-loss SoloQ tilt alert, and SVG map telemetry (`map11.png`).
+- **Offline Test Suite & LCU Adapter:** Zero network or cache dependency in Vitest, with all LCU calls isolated behind `src/lib/lcuAdapter.ts` for Riot's 2027 client transition.
 
 </details>
