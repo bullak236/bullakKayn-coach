@@ -1,10 +1,5 @@
-import WebSocket from 'ws';
-import {
-  discoverLcuCredentials,
-  lcuGetJson,
-  lcuLoopbackAgent,
-  type LcuCredentials,
-} from '@/lib/lcuClient';
+import { defaultLcuAdapter, type LcuClientAdapter } from '@/lib/lcuAdapter';
+import type { LcuCredentials } from '@/lib/lcuClient';
 import {
   mapChampSelectSession,
   type NormalizedLcuDraftPayload,
@@ -33,6 +28,7 @@ export interface LcuWebSocketLike {
 }
 
 export interface LcuWatcherDependencies {
+  adapter?: LcuClientAdapter;
   discoverCredentials?: () => Promise<LcuCredentials | null>;
   httpGetJson?: <T = unknown>(
     creds: LcuCredentials,
@@ -159,20 +155,7 @@ export class LcuStateMachine {
 
 type SnapshotListener = (snapshot: LcuWatcherSnapshot) => void;
 
-function defaultCreateWampSocket(
-  url: string,
-  subprotocol: string,
-  creds: LcuCredentials
-): LcuWebSocketLike {
-  return new WebSocket(url, subprotocol, {
-    agent: lcuLoopbackAgent,
-    rejectUnauthorized: false,
-    headers: {
-      Authorization: creds.authHeader,
-    },
-    handshakeTimeout: 3_000,
-  }) as unknown as LcuWebSocketLike;
-}
+const POST_GAME_PHASES = new Set(['WaitingForStats', 'PreEndOfGame', 'EndOfGame']);
 
 export class LcuWatcherService {
   private readonly listeners = new Set<SnapshotListener>();
@@ -199,21 +182,66 @@ export class LcuWatcherService {
   private pollTimer: ReturnType<typeof setInterval> | null = null;
   private pollInFlight = false;
   private connecting = false;
+  private prevStatus: LcuConnectionStatus = 'DISCONNECTED';
+  private serverKeepAliveUnsub: (() => void) | null = null;
 
   constructor(deps: LcuWatcherDependencies = {}) {
-    this.discoverFn = deps.discoverCredentials ?? discoverLcuCredentials;
-    this.httpGetFn = deps.httpGetJson ?? lcuGetJson;
-    this.createWsFn = deps.createWebSocket ?? defaultCreateWampSocket;
+    const adapter = deps.adapter ?? defaultLcuAdapter;
+    this.discoverFn = deps.discoverCredentials ?? (() => adapter.discoverCredentials());
+    this.httpGetFn =
+      deps.httpGetJson ??
+      ((creds, endpointPath, timeoutMs) =>
+        adapter.getJson(creds, endpointPath, timeoutMs));
+    this.createWsFn =
+      deps.createWebSocket ??
+      ((url, subprotocol, creds) =>
+        adapter.createWebSocket(url, subprotocol, creds));
     this.pollIntervalMs = deps.pollIntervalMs ?? 1_500;
     this.reconnectDelayMs = deps.reconnectDelayMs ?? 4_000;
     this.silentReconnectDelayMs = deps.silentReconnectDelayMs ?? 30_000;
 
     this.machine = new LcuStateMachine((snap) => {
+      this.prevStatus = snap.status;
       this.syncPollingWithStatus(snap.status);
       for (const listener of this.listeners) {
         listener(snap);
       }
     });
+  }
+
+  /**
+   * Keeps a server-side watcher subscription active when Auto-Capture is enabled
+   * so post-game transitions are captured even if no browser tab is open.
+   */
+  setServerKeepAlive(
+    enabled: boolean,
+    onPostGameTransition?: (phase: string) => void
+  ): void {
+    if (!enabled) {
+      if (this.serverKeepAliveUnsub) {
+        this.serverKeepAliveUnsub();
+        this.serverKeepAliveUnsub = null;
+      }
+      return;
+    }
+
+    if (this.serverKeepAliveUnsub) {
+      return;
+    }
+
+    let lastStatus: LcuConnectionStatus = this.machine.getSnapshot().status;
+    this.serverKeepAliveUnsub = this.subscribe((snap) => {
+      const exitedInGame =
+        lastStatus === 'IN_PROGRESS_SILENT' &&
+        snap.status === 'CONNECTED_IDLE' &&
+        snap.gameflowPhase !== null &&
+        POST_GAME_PHASES.has(snap.gameflowPhase);
+      lastStatus = snap.status;
+      if (exitedInGame && onPostGameTransition && snap.gameflowPhase) {
+        onPostGameTransition(snap.gameflowPhase);
+      }
+    });
+    void this.prevStatus;
   }
 
   subscribe(listener: SnapshotListener): () => void {
