@@ -28,10 +28,13 @@ import {
 import { FormRecommendationCard } from '@/components/FormRecommendationCard';
 import { JunglePathingMap } from '@/components/JunglePathingMap';
 import { MacroBriefingPanel } from '@/components/MacroBriefingPanel';
+import type { PersonalCoachDiagnosis } from '@/engine/personalCoachEngine';
 import { OrderedBuildTrack } from '@/components/OrderedBuildTrack';
 import { OtpMetaPanel } from '@/components/OtpMetaPanel';
+import { PersonalCoachDashboard } from '@/components/PersonalCoachDashboard';
 import { PurpleOtpAuditCard } from '@/components/PurpleOtpAuditCard';
 import { RunePagePanel } from '@/components/RunePagePanel';
+import { RunePlaybookPanel } from '@/components/RunePlaybookPanel';
 import { SkillOrderPanel } from '@/components/SkillOrderPanel';
 import { AlertTriangleIcon } from '@/components/icons';
 import {
@@ -125,9 +128,23 @@ export function DraftCoachWorkspace({
     useState<LcuConnectionStatus>('DISCONNECTED');
   const [lcuAutoSync, setLcuAutoSync] = useState(true);
   const [missingSmiteWarning, setMissingSmiteWarning] = useState(false);
+  const [activeView, setActiveView] = useState<'CHAMP_SELECT' | 'PERSONAL_COACH'>('CHAMP_SELECT');
+  const [personalDiagnosis, setPersonalDiagnosis] = useState<PersonalCoachDiagnosis | null>(null);
   const [otpStats, setOtpStats] = useState<OtpMetaStats | null>(
     initialOtpStatus.stats
   );
+
+  // Load lightweight routine / tilt / matchup summary once for Champ Select strip
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch('/api/personal-coach/summary?queue=SOLOQ', { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { diagnosis?: PersonalCoachDiagnosis } | null) => {
+        if (data?.diagnosis) setPersonalDiagnosis(data.diagnosis);
+      })
+      .catch(() => undefined);
+    return () => controller.abort();
+  }, []);
 
   // Synchronized ref so SSE EventSource reads latest manual locks without re-subscribing
   const lockedRolesRef = useRef<Record<number, Role>>(lockedRolesByChampId);
@@ -563,6 +580,85 @@ export function DraftCoachWorkspace({
         id="main-cockpit"
         className="mx-auto max-w-[1440px] space-y-4 px-4 pt-4 sm:px-6"
       >
+        {/* View Switcher + Discrete Routine Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div
+            role="tablist"
+            aria-label="Secciones de BullakKayn Coach"
+            className="inline-flex rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-0.5"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeView === 'CHAMP_SELECT'}
+              data-testid="tab-champ-select"
+              onClick={() => setActiveView('CHAMP_SELECT')}
+              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                activeView === 'CHAMP_SELECT'
+                  ? 'bg-sky-500/20 text-sky-100'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              Champ Select
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeView === 'PERSONAL_COACH'}
+              data-testid="tab-personal-coach"
+              onClick={() => setActiveView('PERSONAL_COACH')}
+              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                activeView === 'PERSONAL_COACH'
+                  ? 'bg-purple-500/25 text-purple-100'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              Coach Personal
+            </button>
+          </div>
+
+          {personalDiagnosis?.routine && activeView === 'CHAMP_SELECT' ? (
+            <div
+              data-testid="champ-select-routine-strip"
+              className="flex flex-wrap items-center gap-1.5 text-[11px]"
+            >
+              <span className="text-[var(--text-muted)]">Rutina:</span>
+              <span className="rounded border border-sky-400/45 bg-sky-500/15 px-2 py-0.5 font-semibold text-sky-200">
+                ★ {personalDiagnosis.routine.primary.label}
+              </span>
+              {personalDiagnosis.routine.secondaries.map((sec) => (
+                <span
+                  key={sec.metric}
+                  className="rounded border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-2 py-0.5 text-[var(--text-secondary)]"
+                >
+                  {sec.label}
+                </span>
+              ))}
+            </div>
+          ) : null}
+        </div>
+
+        {personalDiagnosis?.sessionTiltAlert.active ? (
+          <div
+            role="alert"
+            data-testid="session-tilt-banner"
+            className="flex items-center gap-2 rounded-xl border border-amber-500/60 bg-amber-950/60 px-4 py-2.5 text-xs font-semibold text-amber-100"
+          >
+            <AlertTriangleIcon className="h-4 w-4 shrink-0 text-amber-300" />
+            <span>{personalDiagnosis.sessionTiltAlert.message}</span>
+          </div>
+        ) : null}
+
+        {activeView === 'PERSONAL_COACH' ? (
+          <PersonalCoachDashboard
+            minimapUrl={minimapUrl}
+            mapNodes={mapNodes}
+            hasRiotApiKey={initialOtpStatus.hasRiotApiKey}
+            hasGeminiApiKey={initialOtpStatus.hasGeminiApiKey}
+            onDiagnosisLoaded={setPersonalDiagnosis}
+          />
+        ) : (
+        <>
         {missingSmiteWarning && lcuStatus === 'CHAMP_SELECT' ? (
           <div
             role="alert"
@@ -684,6 +780,38 @@ export function DraftCoachWorkspace({
                 </div>
               </div>
 
+              {analysis.runePlaybook ? (
+                <RunePlaybookPanel
+                  playbook={analysis.runePlaybook}
+                  patchGuardian={analysis.patchGuardian}
+                />
+              ) : null}
+
+              {/* Quick Enemy Jungler Matchup Note from Personal Coach */}
+              {(() => {
+                const enemyJg = analysis.resolvedEnemies.find(
+                  (e) => e.role === 'JUNGLE'
+                );
+                if (!enemyJg || !personalDiagnosis) return null;
+                const row = personalDiagnosis.matchupNotebook.find(
+                  (r) => r.enemyJunglerId === enemyJg.championId
+                );
+                if (!row) return null;
+                return (
+                  <div
+                    data-testid="champ-select-matchup-note"
+                    className="rounded-lg border border-purple-500/35 bg-purple-950/15 px-3.5 py-2 text-xs text-[var(--text-secondary)]"
+                  >
+                    <span className="font-semibold text-purple-200">
+                      Tu historial vs {row.enemyJunglerName}:
+                    </span>{' '}
+                    {row.games}p · {row.winrate}% WR · GD@10:{' '}
+                    {row.avgGoldDiffAt10 ?? '—'}
+                    {row.note ? ` · Nota: "${row.note}"` : ''}
+                  </div>
+                );
+              })()}
+
               {/* Row 2: Skill Order (1-18) */}
               <SkillOrderPanel
                 skillOrder={analysis.skillOrder}
@@ -729,9 +857,11 @@ export function DraftCoachWorkspace({
           recommendedForm={analysis?.formRecommendation.recommendedForm ?? null}
           onOtpStatsSynced={setOtpStats}
         />
+        </>
+        )}
       </main>
 
-      <BrandFooter currentVersion="1.3.0" />
+      <BrandFooter currentVersion="1.5.0" />
     </div>
   );
 }
