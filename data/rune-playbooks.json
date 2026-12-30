@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "8021",
+      "kind": "KEYSTONE",
+      "nameEs": "Sobre la Marcha",
+      "verifiedPatch": "26.16",
+      "appliesTo": ["PURPLE_OTP"],
+      "whyThisRune": "Te da sostén en el clear y movilidad extra al salir del muro en el modo Morado OTP, compartiendo la carga de Energizado con Voltaica.",
+      "howItActivates": "Cargás Energizado al moverte y atacar; tu próximo básico cura {{healRange}} de vida y te da velocidad de movimiento breve. En monstruos la curación se reduce según el tipo de unidad.",
+      "howToExploit": "Usá la secuencia E por muro, básico energizado para aplicar el slow compartido con Voltaica, W y después Q. La W se puede esquivar, así que no dependas de tirarla antes del básico.",
+      "commonMistakes": "Tirar Q o W antes del básico energizado al salir de la pared o desperdiciar la carga lejos de un trade real.",
+      "numbers": {
+        "healRange": { "value": "15-160", "unit": "HP base + escalado", "source": "Riot patch reference", "verifiedPatch": "26.16" }
+      },
+      "trackedVars": []
+    },
+    {
+      "id": "8128",
+      "kind": "KEYSTONE",
+      "nameEs": "Cosecha Oscura",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["AUTO_BLUE"],
+      "whyThisRune": "Escala el remate de Kayn Azul en escaramuzas y teamfights contra equipos blandos donde buscás resets.",
+      "howItActivates": "Dañar a un campeón por debajo del umbral de vida {{hpThreshold}} extrae un alma y suma daño adaptativo permanente.",
+      "howToExploit": "Buscá pokear con W desde pared a objetivos tocados para acumular cargas temprano sin arriesgar tu vida.",
+      "commonMistakes": "Forzar dives innecesarios por una carga cuando todavía no tenés forma ni primer core.",
+      "numbers": {
+        "hpThreshold": { "value": "50%", "unit": "HP enemigo", "source": "Regla base de Cosecha Oscura", "verifiedPatch": "16.24.1" }
+      },
+      "trackedVars": []
+    },
+    {
+      "id": "8010",
+      "kind": "KEYSTONE",
+      "nameEs": "Conquistador",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["AUTO_RED", "AUTO_PURPLE"],
+      "whyThisRune": "Es la keystone estándar de Rhaast porque sus combos Q, W y R cargan rápido fuerza adaptable y sostienen peleas largas.",
+      "howItActivates": "Al sumar {{maxStacks}} cargas con básicos y habilidades ganás fuerza adaptable extra y curación sobre el daño infligido a campeones.",
+      "howToExploit": "Entrelazá un básico entre Q y W al entrar por muro para llegar al máximo de cargas antes de gastar la R.",
+      "commonMistakes": "Jugar Rhaast como asesino de un solo toque y retirarte sin aprovechar las cargas completas.",
+      "numbers": {
+        "maxStacks": { "value": "12", "unit": "cargas", "source": "Regla base de Conquistador", "verifiedPatch": "16.24.1" }
+      },
+      "trackedVars": []
+    },
+    {
+      "id": "8369",
+      "kind": "KEYSTONE",
+      "nameEs": "Primer Golpe",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["AUTO_BLUE"],
+      "whyThisRune": "Alternativa de snowball para Kayn Azul cuando atacás primero desde muro contra rivales sin poke de largo alcance.",
+      "howItActivates": "Si pegás primero dentro de la ventana inicial, infligís daño verdadero extra y generás oro adicional.",
+      "howToExploit": "Abrí siempre desde ángulo ciego con E y W para asegurar que el enemigo no te desactive la runa antes.",
+      "commonMistakes": "Caminar en visión contra magos de poke que te cancelan la runa antes de la pelea.",
+      "numbers": {},
+      "trackedVars": []
+    },
+    {
+      "id": "8112",
+      "kind": "KEYSTONE",
+      "nameEs": "Electrocutar",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["AUTO_BLUE"],
+      "whyThisRune": "Burst temprano confiable para castigar junglas débiles o líneas muy blandas si no vas a alargar la partida.",
+      "howItActivates": "Impactar {{hitsRequired}} ataques o habilidades distintos en un lapso corto dispara daño adaptativo extra.",
+      "howToExploit": "Asegurá el proc rápido con W, Q y básico al gankear antes de que el rival use Flash.",
+      "commonMistakes": "Fallar la W y quedarte sin activar la runa en ganks cortos.",
+      "numbers": {
+        "hitsRequired": { "value": "3", "unit": "impactos", "source": "Regla base de Electrocutar", "verifiedPatch": "16.24.1" }
+      },
+      "trackedVars": []
+    },
+    {
+      "id": "9111",
+      "kind": "MINOR",
+      "nameEs": "Triunfo",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["PURPLE_OTP", "AUTO_RED", "AUTO_PURPLE"],
+      "whyThisRune": "Te cura tras cada derribo para sobrevivir al foco en peleas cerradas y suma oro extra por participación.",
+      "howItActivates": "Al participar en una eliminación recuperás vida faltante y recibís {{bonusGold}} de oro adicional.",
+      "howToExploit": "Entrá con Rhaast/Morado buscando encadenar derribos y usá la curación de Triunfo para seguir kiteando.",
+      "commonMistakes": "Subestimar el oro extra que te acelera componentes clave en mid-game.",
+      "numbers": {
+        "bonusGold": { "value": "20", "unit": "oro", "source": "Regla base de Triunfo", "verifiedPatch": "16.24.1" }
+      },
+      "trackedVars": []
+    },
+    {
+      "id": "9105",
+      "kind": "MINOR",
+      "nameEs": "Leyenda: Aceleración",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["PURPLE_OTP", "AUTO_RED", "AUTO_PURPLE"],
+      "whyThisRune": "La aceleración de habilidades básica escala directo la Q y W de Kayn, tanto para farmear como para sostener peleas.",
+      "howItActivates": "Acumulás cargas matando campeones, monstruos grandes y súbditos hasta {{maxHaste}} de aceleración de habilidades básicas.",
+      "howToExploit": "Mantené un ritmo constante de campamentos grandes y objetivos para completarla rápido.",
+      "commonMistakes": "Cambiarla por velocidad de ataque cuando Kayn depende casi por completo de ciclos de Q y W.",
+      "numbers": {
+        "maxHaste": { "value": "15", "unit": "aceleración básica", "source": "Regla base de Leyenda: Aceleración", "verifiedPatch": "16.24.1" }
+      },
+      "trackedVars": []
+    },
+    {
+      "id": "8299",
+      "kind": "MINOR",
+      "nameEs": "Última Batalla",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["PURPLE_OTP", "AUTO_RED", "AUTO_PURPLE"],
+      "whyThisRune": "Otorga bonus de daño gradual a medida que bajás de vida, encajando con la pasiva curativa y la R de Rhaast.",
+      "howItActivates": "Empieza a escalar daño por debajo de {{startHp}} de vida y alcanza su máximo cerca de {{maxHp}} de vida restante.",
+      "howToExploit": "Aprovechá tu rango de vida media para intercambiar fuerte con Q y salir justo antes del burst ejecutor.",
+      "commonMistakes": "Aguantar la R demasiado esperando el daño máximo: contra ejecutores o CC encadenado morís antes de castearla. No es una regla fija.",
+      "numbers": {
+        "startHp": { "value": "60%", "unit": "HP", "source": "Regla base de Última Batalla", "verifiedPatch": "16.24.1" },
+        "maxHp": { "value": "30%", "unit": "HP", "source": "Regla base de Última Batalla", "verifiedPatch": "16.24.1" }
+      },
+      "trackedVars": []
+    },
+    {
+      "id": "8014",
+      "kind": "MINOR",
+      "nameEs": "Golpe de Gracia",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["AUTO_PURPLE"],
+      "whyThisRune": "Alternativa cuando jugás contra rivales blandos y preferís rematar rápido en lugar de pelear con poca vida.",
+      "howItActivates": "Aumenta el daño contra campeones por debajo de {{lowHp}} de vida.",
+      "howToExploit": "Guardá tu R o segunda Q para el tramo final de la barra de vida del carry.",
+      "commonMistakes": "Llevarla contra frontlines largas donde Última Batalla rinde mucho más daño total.",
+      "numbers": {
+        "lowHp": { "value": "40%", "unit": "HP enemigo", "source": "Regla base de Golpe de Gracia", "verifiedPatch": "16.24.1" }
+      },
+      "trackedVars": []
+    },
+    {
+      "id": "8321",
+      "kind": "MINOR",
+      "nameEs": "Reembolso",
+      "verifiedPatch": "26.3",
+      "appliesTo": ["PURPLE_OTP"],
+      "whyThisRune": "Devuelve oro al cerrar cada ítem legendario para acelerar tus siguientes picos en una build cara de letalidad y penetración.",
+      "howItActivates": "Solo se dispara al comprar ítems legendarios completos, reembolsando {{refundPercent}} de su costo.",
+      "howToExploit": "Planificá el recall posterior al primer legendario contando ese oro extra para cerrar antes botas o el segundo épico.",
+      "commonMistakes": "Esperar que Reembolso adelante el primer ítem o el back previo a él: recién paga después de completarlo.",
+      "numbers": {
+        "refundPercent": { "value": "7,5%", "unit": "oro reembolsado", "source": "Riot patch reference", "verifiedPatch": "26.3" }
+      },
+      "trackedVars": []
+    },
+    {
+      "id": "8316",
+      "kind": "MINOR",
+      "nameEs": "Aprendiz de Todo",
+      "verifiedPatch": "26.15",
+      "appliesTo": ["PURPLE_OTP"],
+      "whyThisRune": "Premia mezclar estadísticas distintas en ítems de la build Morado OTP (AD, Letalidad, Haste, Tenacidad, Crítico, RM, Armadura, Regeneración).",
+      "howItActivates": "Cada estadística única de ítems suma una carga de aceleración; al llegar a {{midStacks}} cargas ganás {{midAd}} de fuerza adaptable, y a {{fullStacks}} cargas subís a {{fullAd}}.",
+      "howToExploit": "Revisá la tabla dinámica de tu build abajo para saber exactamente qué compra activa los saltos de stats. No cuentes fragmentos ni stats repetidos.",
+      "commonMistakes": "Prometer el máximo de cargas cuando tu secuencia real de compras y botas no junta suficientes stats distintos.",
+      "numbers": {
+        "midStacks": { "value": "5", "unit": "stats únicos", "source": "Riot patch reference", "verifiedPatch": "26.15" },
+        "midAd": { "value": "8", "unit": "fuerza adaptable", "source": "Riot patch reference", "verifiedPatch": "26.15" },
+        "fullStacks": { "value": "10", "unit": "stats únicos", "source": "Riot patch reference", "verifiedPatch": "26.15" },
+        "fullAd": { "value": "20", "unit": "fuerza adaptable", "source": "Riot patch reference", "verifiedPatch": "26.15" }
+      },
+      "trackedVars": []
+    },
+    {
+      "id": "8347",
+      "kind": "MINOR",
+      "nameEs": "Perspicacia Cósmica",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["PURPLE_OTP", "AUTO_BLUE", "AUTO_RED"],
+      "whyThisRune": "Da más disponibilidad de Flash, Smite e ítems activos clave como Filo de la Noche, Eclipse o Voltaica.",
+      "howItActivates": "Reduce el enfriamiento de hechizos de invocador en {{summonerHaste}} y de ítems en {{itemHaste}}.",
+      "howToExploit": "Usá Flash y Smite de forma proactiva en peleas de objetivo sabiendo que vuelven antes que los del rival.",
+      "commonMistakes": "Creer que Perspicacia Cósmica acelera la evolución de la mascota de jungla: solo reduce enfriamientos de hechizos e ítems.",
+      "numbers": {
+        "summonerHaste": { "value": "18", "unit": "haste de invocador", "source": "Regla base de Perspicacia Cósmica", "verifiedPatch": "16.24.1" },
+        "itemHaste": { "value": "10", "unit": "haste de ítem", "source": "Regla base de Perspicacia Cósmica", "verifiedPatch": "16.24.1" }
+      },
+      "trackedVars": []
+    },
+    {
+      "id": "8304",
+      "kind": "MINOR",
+      "nameEs": "Calzado Mágico",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["AUTO_BLUE", "AUTO_RED"],
+      "whyThisRune": "Ahorra el costo de botas básicas y suma velocidad de movimiento extra sin frenar tu primer core de AD.",
+      "howItActivates": "Llegan gratis al minuto {{arrivalMin}} (cada derribo adelanta {{takedownSec}} segundos) y te bloquean comprar botas antes.",
+      "howToExploit": "Invierte tu primer back íntegro en componentes de AD/Letalidad y aprovechá la velocidad extra para rotar por muros.",
+      "commonMistakes": "Olvidar que bloquea comprar botas tempranas si necesitás Tabis o Mercurio urgentes antes del minuto de llegada.",
+      "numbers": {
+        "arrivalMin": { "value": "12", "unit": "minuto base", "source": "Regla base de Calzado Mágico", "verifiedPatch": "16.24.1" },
+        "takedownSec": { "value": "45", "unit": "segundos por derribo", "source": "Regla base de Calzado Mágico", "verifiedPatch": "16.24.1" }
+      },
+      "trackedVars": []
+    },
+    {
+      "id": "8143",
+      "kind": "MINOR",
+      "nameEs": "Impacto Repentino",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["AUTO_BLUE", "AUTO_PURPLE"],
+      "whyThisRune": "Se activa con el dash de tu Q y con la salida de tu R, sumando daño verdadero directo en cada combo.",
+      "howItActivates": "Tras un dash, salto o salir de sigilo, tu siguiente daño a campeón inflige daño verdadero adicional.",
+      "howToExploit": "Procurá abrir o continuar trades con Q para disparar el bonus apenas salís de la pared.",
+      "commonMistakes": "Desperdiciar el proc en una escaramuza sin seguimiento cuando el enemigo ya está a salvo.",
+      "numbers": {},
+      "trackedVars": []
+    },
+    {
+      "id": "8140",
+      "kind": "MINOR",
+      "nameEs": "Recuerdos Macabros",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["AUTO_BLUE"],
+      "whyThisRune": "Suma aceleración de amuletos para limpiar y negar visión enemiga con Lente del Oráculo más seguido.",
+      "howItActivates": "Cada derribo único otorga cargas permanentes que reducen el enfriamiento del centinela o lente.",
+      "howToExploit": "Baré visión en flancos antes de cada objetivo para entrar por muro sin ser detectado.",
+      "commonMistakes": "No cambiar al Lente del Oráculo tras tu primer back.",
+      "numbers": {},
+      "trackedVars": []
+    },
+    {
+      "id": "8137",
+      "kind": "MINOR",
+      "nameEs": "Sexto Sentido",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["AUTO_BLUE"],
+      "whyThisRune": "Alternativa de control de visión que marca wards enemigos cercanos sin gastar el lente.",
+      "howItActivates": "Detecta automáticamente un centinela no rastreado cercano con enfriamiento interno.",
+      "howToExploit": "Usala al cruzar por río o entradas de jungla antes de gankear una línea.",
+      "commonMistakes": "Asumir que no hay visión cuando la runa está en enfriamiento.",
+      "numbers": {},
+      "trackedVars": []
+    },
+    {
+      "id": "8135",
+      "kind": "MINOR",
+      "nameEs": "Cazador de Tesoros",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["AUTO_BLUE", "AUTO_PURPLE"],
+      "whyThisRune": "Acelera el snowball en SoloQ otorgando oro extra la primera vez que derribás a cada campeón rival.",
+      "howItActivates": "Ganá cargas únicas al conseguir un derribo sobre cada uno de los distintos enemigos.",
+      "howToExploit": "Rotá por las líneas que todavía no te dieron carga para maximizar el oro de tu primer y segundo core.",
+      "commonMistakes": "Acampar una sola línea ignorando las cargas fáciles de las otras dos.",
+      "numbers": {},
+      "trackedVars": []
+    },
+    {
+      "id": "8105",
+      "kind": "MINOR",
+      "nameEs": "Cazador Implacable",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["AUTO_BLUE"],
+      "whyThisRune": "Alternativa de velocidad fuera de combate para rotar rápido entre campamentos y ganks de mapa.",
+      "howItActivates": "Cada derribo único otorga velocidad de movimiento fuera de combate.",
+      "howToExploit": "Combinala con E para llegar antes que el jungla rival a cada contragank.",
+      "commonMistakes": "Elegirla en partidas de poco movimiento donde el oro de Cazador de Tesoros cierra antes el core.",
+      "numbers": {},
+      "trackedVars": []
+    },
+    {
+      "id": "8106",
+      "kind": "MINOR",
+      "nameEs": "Cazador Definitivo",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["AUTO_PURPLE"],
+      "whyThisRune": "Alternativa para tener Invasión Umbría disponible más seguido en peleas encadenadas.",
+      "howItActivates": "Cada derribo único suma aceleración exclusiva para tu definitiva.",
+      "howToExploit": "Jugá más agresivo alrededor del tiempo de R sabiendo que vuelve rápido en mid y late game.",
+      "commonMistakes": "Usar R en objetivos menores sin necesidad antes de un dragón o barón.",
+      "numbers": {},
+      "trackedVars": []
+    },
+    {
+      "id": "8429",
+      "kind": "MINOR",
+      "nameEs": "Acondicionamiento",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["AUTO_RED"],
+      "whyThisRune": "Te da resistencias gratuitas en mid-game para que la curación de Rhaast valga todavía más.",
+      "howItActivates": "Al minuto {{activationMin}} sumás armadura y resistencia mágica planas más un porcentaje adicional.",
+      "howToExploit": "Priorizá farmear seguro hasta activar el pico de resistencias y recién ahí forzar peleas largas.",
+      "commonMistakes": "Llevarla contra composiciones ultra tempranas donde Coraza Ósea frena mejor el invade.",
+      "numbers": {
+        "activationMin": { "value": "12", "unit": "minuto", "source": "Regla base de Acondicionamiento", "verifiedPatch": "16.24.1" }
+      },
+      "trackedVars": []
+    },
+    {
+      "id": "8473",
+      "kind": "MINOR",
+      "nameEs": "Coraza Ósea",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["AUTO_RED"],
+      "whyThisRune": "Alternativa defensiva frente a junglas invasores de combo corto en niveles tempranos.",
+      "howItActivates": "Tras recibir daño de un campeón, reduce el daño de los siguientes golpes rápidos.",
+      "howToExploit": "Aprovechá la ventana activa al recibir un invade para responder con Q y salir con E.",
+      "commonMistakes": "Dejar que te la disparen con un básico suelto antes de la pelea por el cangrejo.",
+      "numbers": {},
+      "trackedVars": []
+    },
+    {
+      "id": "8453",
+      "kind": "MINOR",
+      "nameEs": "Revitalizar",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["AUTO_RED"],
+      "whyThisRune": "Potencia directamente toda la curación de Rhaast (pasiva, R, E y Triunfo) y el escudo de Sterak o Eclipse.",
+      "howItActivates": "Aumenta tus curaciones y escudos de forma permanente y todavía más cuando estás por debajo de {{lowHp}} de vida.",
+      "howToExploit": "Combinala con Apariencia Espiritual para maximizar el sustain dentro de peleas extendidas.",
+      "commonMistakes": "Ignorar que las Heridas Graves enemigas recortan igual su valor real si no esquivás el CC.",
+      "numbers": {
+        "lowHp": { "value": "40%", "unit": "HP", "source": "Regla base de Revitalizar", "verifiedPatch": "16.24.1" }
+      },
+      "trackedVars": []
+    },
+    {
+      "id": "8451",
+      "kind": "MINOR",
+      "nameEs": "Sobrecrecimiento",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["AUTO_RED"],
+      "whyThisRune": "Alternativa de vida máxima escalable si vas a farmear fuerte y armar ítems de HP.",
+      "howItActivates": "Absorbés vida máxima permanente al morir monstruos o súbditos cerca tuyo.",
+      "howToExploit": "No desperdicies campamentos cercanos al moverte por el mapa.",
+      "commonMistakes": "Elegirla sobre Revitalizar cuando ya contás con enchanters o Apariencia Espiritual.",
+      "numbers": {},
+      "trackedVars": []
+    },
+    {
+      "id": "SHARD_AD",
+      "kind": "SHARD",
+      "nameEs": "Fuerza Adaptable",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["PURPLE_OTP", "AUTO_BLUE", "AUTO_RED", "AUTO_PURPLE"],
+      "whyThisRune": "Es la mejor estadística para acelerar los primeros campamentos de Kayn y escalar Q, W y R.",
+      "howItActivates": "Suma {{adaptiveAd}} de daño de ataque plano desde nivel inicial (si llevás dos, se apilan).",
+      "howToExploit": "Asegura los umbrales de limpieza de Picuchillos y Lobos sin perder segundos extra.",
+      "commonMistakes": "Cambiarla por velocidad de ataque creyendo que limpia más rápido que doble Q con AD.",
+      "numbers": {
+        "adaptiveAd": { "value": "9", "unit": "fuerza adaptable", "source": "Regla base de fragmentos", "verifiedPatch": "16.24.1" }
+      },
+      "trackedVars": []
+    },
+    {
+      "id": "SHARD_HP_FLAT",
+      "kind": "SHARD",
+      "nameEs": "Vida Base Plana",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["PURPLE_OTP"],
+      "whyThisRune": "Prioriza estabilidad en niveles tempranos (clear, río e invades antes de forma) en el modo Morado OTP.",
+      "howItActivates": "Otorga {{flatHp}} de vida desde nivel inicial sin depender del escalado.",
+      "howToExploit": "Comparada contra vida por nivel ({{scalingRange}}), conviene hasta aproximadamente nivel {{breakevenLevel}}; después pierde valor frente al escalado.",
+      "commonMistakes": "Creer que escala mejor que vida por nivel en late game; solo se elige para blindar el early.",
+      "numbers": {
+        "flatHp": { "value": "65", "unit": "HP", "source": "Regla base de fragmentos", "verifiedPatch": "16.24.1" },
+        "scalingRange": { "value": "10-180", "unit": "HP niveles 1-18", "source": "Regla base de fragmentos", "verifiedPatch": "16.24.1" },
+        "breakevenLevel": { "value": "7", "unit": "nivel aproximado", "source": "Cálculo 65 HP vs 10*lvl", "verifiedPatch": "16.24.1" }
+      },
+      "trackedVars": []
+    },
+    {
+      "id": "SHARD_HP_SCALING",
+      "kind": "SHARD",
+      "nameEs": "Vida por Nivel",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["AUTO_BLUE", "AUTO_RED", "AUTO_PURPLE"],
+      "whyThisRune": "Rinde mejor a partir de mid-game porque supera a la vida plana cuando ya estás disputando objetivos y peleas con forma.",
+      "howItActivates": "Aporta {{scalingHp}} de vida extra progresando con tu nivel de campeón.",
+      "howToExploit": "Combinada con ítems de armadura o RM en Rhaast multiplica tu vida efectiva.",
+      "commonMistakes": "No respetar el riesgo de invade temprano cuando el rival sí lleva vida plana.",
+      "numbers": {
+        "scalingHp": { "value": "10-180", "unit": "HP", "source": "Regla base de fragmentos", "verifiedPatch": "16.24.1" }
+      },
+      "trackedVars": []
+    },
+    {
+      "id": "SHARD_TENACITY",
+      "kind": "SHARD",
+      "nameEs": "Tenacidad y Resistencia a Ralentizaciones",
+      "verifiedPatch": "16.24.1",
+      "appliesTo": ["AUTO_RED", "AUTO_PURPLE"],
+      "whyThisRune": "Recorta la duración del CC y slows contra composiciones cargadas de control para que llegues a castear Q y R.",
+      "howItActivates": "Otorga {{tenacityPct}} de tenacidad y resistencia a ralentizaciones de manera pasiva.",
+      "howToExploit": "Junto con Botas de Mercurio o Huevo Verde evita que te frenen en cadena al flanquear.",
+      "commonMistakes": "Pensar que reduce derribos aéreos (knock-ups) o supresiones: no afecta esos tipos de CC.",
+      "numbers": {
+        "tenacityPct": { "value": "10%", "unit": "tenacidad y resistencia a slows", "source": "Regla base de fragmentos", "verifiedPatch": "16.24.1" }
+      },
+      "trackedVars": []
+    }
+  ]
+}

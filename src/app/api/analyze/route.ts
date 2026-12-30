@@ -2,9 +2,11 @@ import { NextResponse } from 'next/server';
 import { analyzeDraft } from '@/engine/analyzeDraft';
 import { loadChampionTagsCatalog } from '@/lib/championTags';
 import { loadKaynClearGuides } from '@/lib/clearGuides';
+import { loadCoachBenchmarks } from '@/lib/coachBenchmarks';
 import { loadEngineWeights } from '@/lib/engineWeights';
 import { loadJungleMapNodes } from '@/lib/mapNodes';
 import { syncPatchData } from '@/lib/patchSync';
+import { loadRunePlaybooks } from '@/lib/runePlaybooks';
 import { DraftInputSchema } from '@/lib/schemas';
 
 export const dynamic = 'force-dynamic';
@@ -32,13 +34,15 @@ export async function POST(request: Request) {
   }
 
   try {
-    const [patchBundle, championTags, weights, mapNodes, clearGuides] =
+    const [patchBundle, championTags, weights, mapNodes, clearGuides, runePlaybooks, benchmarks] =
       await Promise.all([
         syncPatchData(),
         loadChampionTagsCatalog(),
         loadEngineWeights(),
         loadJungleMapNodes(),
         loadKaynClearGuides(),
+        loadRunePlaybooks(),
+        loadCoachBenchmarks(),
       ]);
 
     const result = analyzeDraft(parsedInput.data, {
@@ -52,6 +56,8 @@ export async function POST(request: Request) {
       weights,
       mapNodes,
       clearGuides,
+      runePlaybooks,
+      benchmarksVerifiedPatch: benchmarks.verifiedPatch,
     });
 
     return NextResponse.json(result);

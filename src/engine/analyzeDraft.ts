@@ -2,6 +2,8 @@ import { buildOrderedPlanAndRunes } from '@/engine/buildEngine';
 import { buildClearGuidePlan } from '@/engine/clearGuideEngine';
 import { scoreDraftForm } from '@/engine/formScorer';
 import { buildMacroAndPathingPlan } from '@/engine/macroCoach';
+import { evaluatePatchGuardian } from '@/engine/patchGuardian';
+import { buildRunePlaybookSummary } from '@/engine/runePlaybookEngine';
 import { analyzePurpleOtpMode } from '@/engine/purpleOtpEngine';
 import {
   resolveAllyParticipants,
@@ -75,6 +77,23 @@ export function analyzeDraft(
     context.clearGuides
   );
 
+  const itemsById = new Map(context.items.map((it) => [it.id, it]));
+  const runePlaybook = context.runePlaybooks
+    ? buildRunePlaybookSummary(runes, context.runePlaybooks, context.patchVersion, {
+        orderedBuild,
+        itemsById,
+      })
+    : null;
+  const patchGuardian = context.runePlaybooks
+    ? evaluatePatchGuardian({
+        currentPatch: context.patchVersion,
+        playbooks: context.runePlaybooks,
+        clearGuideSeason: context.clearGuides.seasonLabel,
+        clearGuideVerifiedPatch: context.patchVersion,
+        benchmarksVerifiedPatch: context.benchmarksVerifiedPatch ?? context.patchVersion,
+      })
+    : null;
+
   const computeTimeMs = Number((performance.now() - startMs).toFixed(3));
 
   return {
@@ -85,6 +104,8 @@ export function analyzeDraft(
     resolvedAllies,
     formRecommendation,
     runes,
+    runePlaybook,
+    patchGuardian,
     skillOrder,
     orderedBuild,
     firstBackPlan,

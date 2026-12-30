@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "seasonLabel": "Temporada 26",
+  "verifiedPatch": "16.24.1",
+  "highEloCeiling": {
+    "deathsMax": 3.5,
+    "deathsPre10Max": 1,
+    "csPerMinMin": 7.2,
+    "jungleCsAt10Min": 64,
+    "firstItemMinMax": 11.5,
+    "firstBackMinRange": [3.25, 3.83],
+    "controlWardsMin": 2,
+    "wardsKilledMin": 4,
+    "killParticipationMin": 55,
+    "deathsPreObjectiveMax": 0.5,
+    "goldDiffAt10Min": 250,
+    "xpDiffAt10Min": 200
+  },
+  "stepUpDeltas": {
+    "deaths": -0.5,
+    "deathsPre10": -0.25,
+    "csPerMin": 0.4,
+    "jungleCsAt10": 4,
+    "firstItemMin": -0.5,
+    "firstBackMin": -0.1,
+    "controlWardsBought": 1,
+    "wardsKilled": 1,
+    "killParticipation": 5,
+    "deathsPreObjective": -0.25,
+    "goldDiffAt10": 150,
+    "xpDiffAt10": 120
+  }
+}

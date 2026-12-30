@@ -1034,7 +1034,7 @@ function selectRunePage(
         'Fuerza Adaptable (+9)',
         'Vida por Nivel (+10-180)',
       ],
-      note: `Cosecha Oscura + Cazador de Tesoros aceleran tu primer pico de Letalidad y ejecuciones sobre ${signals.squishyNames}, mientras Calzado Mágico + Perspicacia Cósmica adelantan el Smite evolucionado.`,
+      note: `Cosecha Oscura + Cazador de Tesoros aceleran tu primer pico de Letalidad y ejecuciones sobre ${signals.squishyNames}, mientras Calzado Mágico ahorra 300g y Perspicacia Cósmica reduce el enfriamiento de Flash, Smite e ítems activos (no acelera la evolución de la mascota).`,
     };
   }
 
@@ -1092,6 +1092,6 @@ function selectRunePage(
     ],
     note: useResolveSecondary
       ? `Conquistador + Último Esfuerzo con Valor secundario (Acondicionamiento + Revitalizar) maximizan resistencias y curaciones de Rhaast frente a ${signals.frontlineNames}, liberándote para comprar Botas de Mercurio temprano.`
-      : `Conquistador + Leyenda: Aceleración dominan peleas largas contra ${signals.frontlineNames}, con Inspiración secundaria para ahorrar 300g y tener Smite antes en objetivos.`,
+      : `Conquistador + Leyenda: Aceleración dominan peleas largas contra ${signals.frontlineNames}, con Inspiración secundaria para ahorrar 300g en botas y tener Flash/Smite e ítems activos más seguido (no acelera la evolución de la mascota).`,
   };
 }

@@ -465,6 +465,10 @@ export interface EngineWeights {
   };
 }
 
+import type { PatchGuardianReport } from '@/engine/patchGuardian';
+import type { RunePlaybookSummary } from '@/engine/runePlaybookEngine';
+import type { RunePlaybooksFile } from '@/lib/runePlaybooks';
+
 export interface EngineContext {
   patchVersion: string;
   champions: ChampionStaticData[];
@@ -476,6 +480,8 @@ export interface EngineContext {
   weights: EngineWeights;
   mapNodes: JungleMapNodesFile;
   clearGuides: KaynClearGuidesFile;
+  runePlaybooks?: RunePlaybooksFile;
+  benchmarksVerifiedPatch?: string;
 }
 
 export interface DraftAnalysisResult {
@@ -486,6 +492,8 @@ export interface DraftAnalysisResult {
   resolvedAllies: ResolvedDraftParticipant[];
   formRecommendation: FormRecommendation;
   runes: RunePageRecommendation;
+  runePlaybook: RunePlaybookSummary | null;
+  patchGuardian: PatchGuardianReport | null;
   skillOrder: SkillOrderPlan;
   orderedBuild: OrderedBuildPlan;
   firstBackPlan: FirstBackPlan;
