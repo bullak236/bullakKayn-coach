@@ -4,14 +4,14 @@ import { loadChampionTagsCatalog } from '@/lib/championTags';
 import { loadKaynClearGuides } from '@/lib/clearGuides';
 import { loadEngineWeights } from '@/lib/engineWeights';
 import { loadJungleMapNodes } from '@/lib/mapNodes';
-import { syncPatchData } from '@/lib/patchSync';
+import { loadPatchFixtureBundle } from '@/test-fixtures/patchFixtureLoader';
 import { generateCoachBriefing } from '@/lib/coachBriefing';
 import { CoachBriefingResponseSchema } from '@/lib/schemas';
 
 async function buildGoldenDraftAnalysis() {
   const [patch, championTags, weights, mapNodes, clearGuides] =
     await Promise.all([
-      syncPatchData(),
+      loadPatchFixtureBundle(),
       loadChampionTagsCatalog(),
       loadEngineWeights(),
       loadJungleMapNodes(),

@@ -5,7 +5,7 @@ import {
   loadChampionTagsCatalog,
   loadChampionTagsOverrides,
 } from '@/lib/championTags';
-import { syncPatchData } from '@/lib/patchSync';
+import { loadPatchFixtureBundle } from '@/test-fixtures/patchFixtureLoader';
 
 describe('champion-tags-overrides and tactical catalog builder', () => {
   it('loads data/champion-tags-overrides.json with all 10 orbProfile edge cases and 40+ curated champions', async () => {
@@ -127,7 +127,7 @@ describe('champion-tags-overrides and tactical catalog builder', () => {
   it('validates generated data/champion-tags.json and normalized patch snapshot against live contracts', async () => {
     const [catalog, patchBundle] = await Promise.all([
       loadChampionTagsCatalog(),
-      syncPatchData(),
+      loadPatchFixtureBundle(),
     ]);
 
     expect(Object.keys(catalog).length).toBe(patchBundle.champions.length);

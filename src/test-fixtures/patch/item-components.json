@@ -1,0 +1,695 @@
+[
+  {
+    "id": 1001,
+    "name": "Boots",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1001.png",
+    "totalGold": 300,
+    "tags": [
+      "Boots"
+    ]
+  },
+  {
+    "id": 1004,
+    "name": "Faerie Charm",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1004.png",
+    "totalGold": 200,
+    "tags": [
+      "ManaRegen"
+    ]
+  },
+  {
+    "id": 1006,
+    "name": "Rejuvenation Bead",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1006.png",
+    "totalGold": 300,
+    "tags": [
+      "HealthRegen"
+    ]
+  },
+  {
+    "id": 1011,
+    "name": "Giant's Belt",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1011.png",
+    "totalGold": 900,
+    "tags": [
+      "Health"
+    ]
+  },
+  {
+    "id": 1018,
+    "name": "Cloak of Agility",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1018.png",
+    "totalGold": 600,
+    "tags": [
+      "CriticalStrike"
+    ]
+  },
+  {
+    "id": 1026,
+    "name": "Blasting Wand",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1026.png",
+    "totalGold": 850,
+    "tags": [
+      "SpellDamage"
+    ]
+  },
+  {
+    "id": 1027,
+    "name": "Sapphire Crystal",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1027.png",
+    "totalGold": 300,
+    "tags": [
+      "Mana"
+    ]
+  },
+  {
+    "id": 1028,
+    "name": "Ruby Crystal",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1028.png",
+    "totalGold": 400,
+    "tags": [
+      "Health"
+    ]
+  },
+  {
+    "id": 1029,
+    "name": "Cloth Armor",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1029.png",
+    "totalGold": 300,
+    "tags": [
+      "Armor"
+    ]
+  },
+  {
+    "id": 1031,
+    "name": "Chain Vest",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1031.png",
+    "totalGold": 800,
+    "tags": [
+      "Armor"
+    ]
+  },
+  {
+    "id": 1033,
+    "name": "Null-Magic Mantle",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1033.png",
+    "totalGold": 400,
+    "tags": [
+      "SpellBlock"
+    ]
+  },
+  {
+    "id": 1036,
+    "name": "Long Sword",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1036.png",
+    "totalGold": 350,
+    "tags": [
+      "Damage",
+      "Lane"
+    ]
+  },
+  {
+    "id": 1037,
+    "name": "Pickaxe",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1037.png",
+    "totalGold": 875,
+    "tags": [
+      "Damage"
+    ]
+  },
+  {
+    "id": 1038,
+    "name": "B. F. Sword",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1038.png",
+    "totalGold": 1300,
+    "tags": [
+      "Damage"
+    ]
+  },
+  {
+    "id": 1042,
+    "name": "Dagger",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1042.png",
+    "totalGold": 250,
+    "tags": [
+      "AttackSpeed"
+    ]
+  },
+  {
+    "id": 1043,
+    "name": "Recurve Bow",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1043.png",
+    "totalGold": 700,
+    "tags": [
+      "AttackSpeed",
+      "OnHit"
+    ]
+  },
+  {
+    "id": 1052,
+    "name": "Amplifying Tome",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1052.png",
+    "totalGold": 400,
+    "tags": [
+      "SpellDamage"
+    ]
+  },
+  {
+    "id": 1053,
+    "name": "Vampiric Scepter",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1053.png",
+    "totalGold": 900,
+    "tags": [
+      "Damage",
+      "LifeSteal"
+    ]
+  },
+  {
+    "id": 1057,
+    "name": "Negatron Cloak",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1057.png",
+    "totalGold": 850,
+    "tags": [
+      "SpellBlock"
+    ]
+  },
+  {
+    "id": 1058,
+    "name": "Needlessly Large Rod",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1058.png",
+    "totalGold": 1200,
+    "tags": [
+      "SpellDamage"
+    ]
+  },
+  {
+    "id": 1082,
+    "name": "Dark Seal",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1082.png",
+    "totalGold": 350,
+    "tags": [
+      "Health",
+      "SpellDamage",
+      "Lane"
+    ]
+  },
+  {
+    "id": 2019,
+    "name": "Steel Sigil",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2019.png",
+    "totalGold": 1100,
+    "tags": [
+      "Armor",
+      "Damage"
+    ]
+  },
+  {
+    "id": 2020,
+    "name": "The Brutalizer",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2020.png",
+    "totalGold": 1337,
+    "tags": [
+      "Damage",
+      "CooldownReduction",
+      "ArmorPenetration"
+    ]
+  },
+  {
+    "id": 2021,
+    "name": "Tunneler",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2021.png",
+    "totalGold": 1150,
+    "tags": [
+      "Health",
+      "Damage"
+    ]
+  },
+  {
+    "id": 2022,
+    "name": "Glowing Mote",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2022.png",
+    "totalGold": 250,
+    "tags": [
+      "CooldownReduction"
+    ]
+  },
+  {
+    "id": 2031,
+    "name": "Refillable Potion",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2031.png",
+    "totalGold": 150,
+    "tags": [
+      "HealthRegen",
+      "Consumable",
+      "Active",
+      "Lane",
+      "Jungle"
+    ]
+  },
+  {
+    "id": 2420,
+    "name": "Seeker's Armguard",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2420.png",
+    "totalGold": 1600,
+    "tags": [
+      "Armor",
+      "SpellDamage",
+      "Active"
+    ]
+  },
+  {
+    "id": 2421,
+    "name": "Shattered Armguard",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2421.png",
+    "totalGold": 1600,
+    "tags": []
+  },
+  {
+    "id": 2508,
+    "name": "Fated Ashes",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2508.png",
+    "totalGold": 900,
+    "tags": [
+      "SpellDamage"
+    ]
+  },
+  {
+    "id": 3006,
+    "name": "Berserker's Greaves",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3006.png",
+    "totalGold": 1100,
+    "tags": [
+      "AttackSpeed",
+      "Boots"
+    ]
+  },
+  {
+    "id": 3008,
+    "name": "Gluttonous Greaves",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3008.png",
+    "totalGold": 1100,
+    "tags": [
+      "LifeSteal",
+      "SpellVamp",
+      "Boots"
+    ]
+  },
+  {
+    "id": 3009,
+    "name": "Boots of Swiftness",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3009.png",
+    "totalGold": 1000,
+    "tags": [
+      "Boots"
+    ]
+  },
+  {
+    "id": 3020,
+    "name": "Sorcerer's Shoes",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3020.png",
+    "totalGold": 1100,
+    "tags": [
+      "Boots",
+      "MagicPenetration"
+    ]
+  },
+  {
+    "id": 3024,
+    "name": "Glacial Buckler",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3024.png",
+    "totalGold": 900,
+    "tags": [
+      "Armor",
+      "Mana",
+      "CooldownReduction",
+      "AbilityHaste"
+    ]
+  },
+  {
+    "id": 3035,
+    "name": "Last Whisper",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3035.png",
+    "totalGold": 1450,
+    "tags": [
+      "ArmorPenetration",
+      "Damage"
+    ]
+  },
+  {
+    "id": 3044,
+    "name": "Phage",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3044.png",
+    "totalGold": 1100,
+    "tags": [
+      "Health",
+      "Damage",
+      "NonbootsMovement"
+    ]
+  },
+  {
+    "id": 3047,
+    "name": "Plated Steelcaps",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3047.png",
+    "totalGold": 1200,
+    "tags": [
+      "Armor",
+      "Boots"
+    ]
+  },
+  {
+    "id": 3051,
+    "name": "Hearthbound Axe",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3051.png",
+    "totalGold": 1200,
+    "tags": [
+      "Damage",
+      "AttackSpeed"
+    ]
+  },
+  {
+    "id": 3057,
+    "name": "Sheen",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3057.png",
+    "totalGold": 900,
+    "tags": [
+      "OnHit",
+      "AbilityHaste"
+    ]
+  },
+  {
+    "id": 3066,
+    "name": "Winged Moonplate",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3066.png",
+    "totalGold": 800,
+    "tags": [
+      "Health",
+      "NonbootsMovement"
+    ]
+  },
+  {
+    "id": 3067,
+    "name": "Kindlegem",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3067.png",
+    "totalGold": 800,
+    "tags": [
+      "Health",
+      "CooldownReduction",
+      "AbilityHaste"
+    ]
+  },
+  {
+    "id": 3070,
+    "name": "Tear of the Goddess",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3070.png",
+    "totalGold": 400,
+    "tags": [
+      "Mana",
+      "ManaRegen"
+    ]
+  },
+  {
+    "id": 3076,
+    "name": "Bramble Vest",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3076.png",
+    "totalGold": 800,
+    "tags": [
+      "Armor"
+    ]
+  },
+  {
+    "id": 3077,
+    "name": "Tiamat",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3077.png",
+    "totalGold": 1200,
+    "tags": [
+      "Damage",
+      "OnHit"
+    ]
+  },
+  {
+    "id": 3082,
+    "name": "Warden's Mail",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3082.png",
+    "totalGold": 1000,
+    "tags": [
+      "Armor"
+    ]
+  },
+  {
+    "id": 3086,
+    "name": "Zeal",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3086.png",
+    "totalGold": 1200,
+    "tags": [
+      "CriticalStrike",
+      "AttackSpeed",
+      "NonbootsMovement"
+    ]
+  },
+  {
+    "id": 3108,
+    "name": "Fiendish Codex",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3108.png",
+    "totalGold": 850,
+    "tags": [
+      "SpellDamage",
+      "CooldownReduction",
+      "AbilityHaste"
+    ]
+  },
+  {
+    "id": 3111,
+    "name": "Mercury's Treads",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3111.png",
+    "totalGold": 1250,
+    "tags": [
+      "Boots",
+      "SpellBlock",
+      "Tenacity"
+    ]
+  },
+  {
+    "id": 3113,
+    "name": "Aether Wisp",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3113.png",
+    "totalGold": 900,
+    "tags": [
+      "NonbootsMovement",
+      "SpellDamage"
+    ]
+  },
+  {
+    "id": 3114,
+    "name": "Forbidden Idol",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3114.png",
+    "totalGold": 600,
+    "tags": [
+      "ManaRegen"
+    ]
+  },
+  {
+    "id": 3123,
+    "name": "Executioner's Calling",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3123.png",
+    "totalGold": 800,
+    "tags": [
+      "Damage"
+    ]
+  },
+  {
+    "id": 3133,
+    "name": "Caulfield's Warhammer",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3133.png",
+    "totalGold": 1050,
+    "tags": [
+      "Damage",
+      "CooldownReduction",
+      "AbilityHaste"
+    ]
+  },
+  {
+    "id": 3134,
+    "name": "Serrated Dirk",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3134.png",
+    "totalGold": 1000,
+    "tags": [
+      "Damage",
+      "ArmorPenetration"
+    ]
+  },
+  {
+    "id": 3140,
+    "name": "Quicksilver Sash",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3140.png",
+    "totalGold": 1300,
+    "tags": [
+      "Active",
+      "SpellBlock"
+    ]
+  },
+  {
+    "id": 3144,
+    "name": "Scout's Slingshot",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3144.png",
+    "totalGold": 600,
+    "tags": [
+      "AttackSpeed"
+    ]
+  },
+  {
+    "id": 3145,
+    "name": "Hextech Alternator",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3145.png",
+    "totalGold": 1100,
+    "tags": [
+      "SpellDamage"
+    ]
+  },
+  {
+    "id": 3147,
+    "name": "Haunting Guise",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3147.png",
+    "totalGold": 1300,
+    "tags": [
+      "Health",
+      "SpellDamage"
+    ]
+  },
+  {
+    "id": 3155,
+    "name": "Hexdrinker",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3155.png",
+    "totalGold": 1300,
+    "tags": [
+      "Damage",
+      "SpellBlock"
+    ]
+  },
+  {
+    "id": 3158,
+    "name": "Ionian Boots of Lucidity",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3158.png",
+    "totalGold": 900,
+    "tags": [
+      "Boots",
+      "CooldownReduction"
+    ]
+  },
+  {
+    "id": 3211,
+    "name": "Spectre's Cowl",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3211.png",
+    "totalGold": 1250,
+    "tags": [
+      "Health",
+      "HealthRegen",
+      "SpellBlock"
+    ]
+  },
+  {
+    "id": 3801,
+    "name": "Crystalline Bracer",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3801.png",
+    "totalGold": 800,
+    "tags": [
+      "Health",
+      "HealthRegen"
+    ]
+  },
+  {
+    "id": 3802,
+    "name": "Lost Chapter",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3802.png",
+    "totalGold": 1200,
+    "tags": [
+      "SpellDamage",
+      "Mana",
+      "ManaRegen",
+      "CooldownReduction",
+      "AbilityHaste"
+    ]
+  },
+  {
+    "id": 3803,
+    "name": "Catalyst of Aeons",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3803.png",
+    "totalGold": 1300,
+    "tags": [
+      "Health",
+      "HealthRegen",
+      "Mana",
+      "ManaRegen"
+    ]
+  },
+  {
+    "id": 3916,
+    "name": "Oblivion Orb",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3916.png",
+    "totalGold": 800,
+    "tags": [
+      "SpellDamage"
+    ]
+  },
+  {
+    "id": 4630,
+    "name": "Blighting Jewel",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4630.png",
+    "totalGold": 1100,
+    "tags": [
+      "MagicPenetration",
+      "SpellDamage"
+    ]
+  },
+  {
+    "id": 4632,
+    "name": "Verdant Barrier",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4632.png",
+    "totalGold": 1600,
+    "tags": [
+      "SpellBlock",
+      "SpellDamage"
+    ]
+  },
+  {
+    "id": 4642,
+    "name": "Bandleglass Mirror",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4642.png",
+    "totalGold": 900,
+    "tags": [
+      "SpellDamage",
+      "ManaRegen",
+      "CooldownReduction",
+      "AbilityHaste"
+    ]
+  },
+  {
+    "id": 6660,
+    "name": "Bami's Cinder",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6660.png",
+    "totalGold": 900,
+    "tags": [
+      "Health",
+      "AbilityHaste"
+    ]
+  },
+  {
+    "id": 6670,
+    "name": "Noonquiver",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6670.png",
+    "totalGold": 1300,
+    "tags": [
+      "Damage",
+      "CriticalStrike"
+    ]
+  },
+  {
+    "id": 6690,
+    "name": "Rectrix",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6690.png",
+    "totalGold": 775,
+    "tags": [
+      "Damage",
+      "NonbootsMovement"
+    ]
+  }
+]

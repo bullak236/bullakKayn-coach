@@ -95,6 +95,13 @@ export interface ItemNormalizedStats {
   mr: number;
   omnivamp: number;
   moveSpeed: number;
+  critChance: number;
+  tenacity: number;
+  baseHealthRegen: number;
+  attackSpeed: number;
+  lifeSteal: number;
+  moveSpeedPercent: number;
+  healShieldPower: number;
 }
 
 export interface ItemStaticData {

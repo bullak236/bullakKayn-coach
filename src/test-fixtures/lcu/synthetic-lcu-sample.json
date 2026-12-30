@@ -1,0 +1,115 @@
+{
+  "syntheticForUnitTests": true,
+  "note": "Fixture sintetico anonimizado para tests offline. Cuando abras el cliente de LoL, corre `npm run capture:lcu` para reemplazar/complementar con respuestas reales.",
+  "currentSummoner": {
+    "accountId": 900001,
+    "summonerId": 800001,
+    "puuid": "anon-puuid-0001",
+    "gameName": "Player1",
+    "tagLine": "ANON",
+    "displayName": "Player1"
+  },
+  "matchList": {
+    "games": {
+      "games": [
+        {
+          "gameId": 1555000001,
+          "platformId": "LA2",
+          "queueId": 420,
+          "mapId": 11,
+          "gameVersion": "16.24.642.1234",
+          "gameCreation": 1735500000000,
+          "gameDuration": 1680
+        }
+      ]
+    }
+  },
+  "gameDetail": {
+    "gameId": 1555000001,
+    "platformId": "LA2",
+    "queueId": 420,
+    "mapId": 11,
+    "gameVersion": "16.24.642.1234",
+    "gameCreation": 1735500000000,
+    "gameDuration": 1680,
+    "participantIdentities": [
+      {
+        "participantId": 1,
+        "player": {
+          "accountId": 900001,
+          "summonerId": 800001,
+          "summonerName": "Player1",
+          "gameName": "Player1",
+          "tagLine": "ANON"
+        }
+      },
+      {
+        "participantId": 6,
+        "player": {
+          "accountId": 900006,
+          "summonerId": 800006,
+          "summonerName": "Player6",
+          "gameName": "Player6",
+          "tagLine": "ANON"
+        }
+      }
+    ],
+    "participants": [
+      {
+        "participantId": 1,
+        "teamId": 100,
+        "championId": 141,
+        "timeline": { "lane": "JUNGLE", "role": "NONE" },
+        "stats": {
+          "win": true,
+          "kills": 9,
+          "deaths": 3,
+          "assists": 7,
+          "totalMinionsKilled": 22,
+          "neutralMinionsKilled": 168,
+          "visionWardsBoughtInGame": 2,
+          "wardsKilled": 5,
+          "totalDamageDealtToChampions": 24100,
+          "visionScore": 28,
+          "item0": 6699,
+          "item1": 6692,
+          "item2": 3036,
+          "item3": 3047,
+          "item4": 0,
+          "item5": 0,
+          "item6": 3364,
+          "perk0": 8021
+        }
+      },
+      {
+        "participantId": 6,
+        "teamId": 200,
+        "championId": 64,
+        "timeline": { "lane": "JUNGLE", "role": "NONE" },
+        "stats": {
+          "win": false,
+          "kills": 4,
+          "deaths": 6,
+          "assists": 5,
+          "totalMinionsKilled": 18,
+          "neutralMinionsKilled": 142
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "frames": [
+      {
+        "timestamp": 60000,
+        "participantFrames": {
+          "1": { "participantId": 1, "minionsKilled": 0, "jungleMinionsKilled": 4, "totalGold": 500, "xp": 280, "level": 2, "position": { "x": 3800, "y": 7800 } },
+          "6": { "participantId": 6, "minionsKilled": 0, "jungleMinionsKilled": 4, "totalGold": 500, "xp": 280, "level": 2, "position": { "x": 11000, "y": 7000 } }
+        },
+        "events": [
+          { "type": "SKILL_LEVEL_UP", "timestamp": 56000, "participantId": 1, "skillSlot": 1 },
+          { "type": "ITEM_PURCHASED", "timestamp": 10000, "participantId": 1, "itemId": 1103 }
+        ]
+      }
+    ]
+  }
+}

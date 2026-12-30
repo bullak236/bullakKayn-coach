@@ -3,14 +3,14 @@ import { loadChampionTagsCatalog } from '@/lib/championTags';
 import { loadKaynClearGuides } from '@/lib/clearGuides';
 import { loadEngineWeights } from '@/lib/engineWeights';
 import { loadJungleMapNodes } from '@/lib/mapNodes';
-import { syncPatchData } from '@/lib/patchSync';
+import { loadPatchFixtureBundle } from '@/test-fixtures/patchFixtureLoader';
 
 let cachedContextPromise: Promise<EngineContext> | null = null;
 
 export function getRealEngineContext(): Promise<EngineContext> {
   if (!cachedContextPromise) {
     cachedContextPromise = Promise.all([
-      syncPatchData(),
+      loadPatchFixtureBundle(),
       loadChampionTagsCatalog(),
       loadEngineWeights(),
       loadJungleMapNodes(),

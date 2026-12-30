@@ -1,0 +1,100 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { resolveProjectDataDir } from '@/lib/dataDir';
+import { discoverLcuCredentials, lcuGetJson } from '@/lib/lcuClient';
+import {
+  createLcuSanitizerState,
+  extractGamesFromMatchList,
+  formatFieldPresenceMarkdown,
+  inspectLcuFieldPresence,
+  sanitizeLcuPayload,
+} from '@/lib/lcuFixtureSanitizer';
+
+async function main() {
+  const creds = await discoverLcuCredentials();
+  if (!creds) {
+    console.error(
+      'No se detecto el cliente de League of Legends abierto (lockfile inaccesible). Abri el cliente e intenta de nuevo.'
+    );
+    process.exit(1);
+  }
+
+  console.log(`Conectado al LCU en 127.0.0.1:${creds.port} (solo lectura).`);
+
+  const summoner = await lcuGetJson<Record<string, unknown>>(
+    creds,
+    '/lol-summoner/v1/current-summoner'
+  );
+  const puuid = typeof summoner.puuid === 'string' ? summoner.puuid : '';
+  if (!puuid) {
+    throw new Error('current-summoner no devolvio un puuid valido.');
+  }
+
+  const matchList = await lcuGetJson<unknown>(
+    creds,
+    `/lol-match-history/v1/products/lol/${encodeURIComponent(puuid)}/matches`
+  );
+  const games = extractGamesFromMatchList(matchList);
+  const firstGame = (games[0] ?? null) as Record<string, unknown> | null;
+  const gameId =
+    firstGame && typeof firstGame.gameId === 'number' ? firstGame.gameId : null;
+
+  let gameDetail: unknown = null;
+  let timeline: unknown = null;
+  if (gameId !== null) {
+    gameDetail = await lcuGetJson<unknown>(
+      creds,
+      `/lol-match-history/v1/games/${gameId}`
+    );
+    timeline = await lcuGetJson<unknown>(
+      creds,
+      `/lol-match-history/v1/game-timelines/${gameId}`
+    ).catch((err: unknown) => {
+      console.warn(
+        `No se pudo leer game-timeline para ${gameId}:`,
+        err instanceof Error ? err.message : String(err)
+      );
+      return null;
+    });
+  }
+
+  const rawDir = path.join(resolveProjectDataDir(), 'personal-coach', 'raw-capture');
+  const sanitizedDir = path.resolve(process.cwd(), 'src', 'test-fixtures', 'lcu');
+  await fs.mkdir(rawDir, { recursive: true });
+  await fs.mkdir(sanitizedDir, { recursive: true });
+
+  await Promise.all([
+    fs.writeFile(path.join(rawDir, 'current-summoner.json'), JSON.stringify(summoner, null, 2)),
+    fs.writeFile(path.join(rawDir, 'matches.json'), JSON.stringify(matchList, null, 2)),
+    gameDetail
+      ? fs.writeFile(path.join(rawDir, `game-${gameId}.json`), JSON.stringify(gameDetail, null, 2))
+      : Promise.resolve(),
+    timeline
+      ? fs.writeFile(path.join(rawDir, `timeline-${gameId}.json`), JSON.stringify(timeline, null, 2))
+      : Promise.resolve(),
+  ]);
+
+  const sanitizerState = createLcuSanitizerState();
+  const cleanPayload = {
+    syntheticForUnitTests: false,
+    capturedAt: new Date().toISOString(),
+    currentSummoner: sanitizeLcuPayload(summoner, sanitizerState),
+    matchList: sanitizeLcuPayload(matchList, sanitizerState),
+    gameDetail: sanitizeLcuPayload(gameDetail, sanitizerState),
+    timeline: sanitizeLcuPayload(timeline, sanitizerState),
+  };
+
+  const outFile = path.join(sanitizedDir, 'captured-lcu-sample.json');
+  await fs.writeFile(outFile, JSON.stringify(cleanPayload, null, 2), 'utf-8');
+
+  const report = inspectLcuFieldPresence({ matchList, gameDetail, timeline });
+  console.log('\n=== REPORTE DE CAPTURA LCU ===\n');
+  console.log(formatFieldPresenceMarkdown(report));
+  console.log(`\nCrudos (ignorados por Git): ${rawDir}`);
+  console.log(`Fixture anonimizado listo para commit: ${outFile}`);
+}
+
+main().catch((err) => {
+  console.error('Error en captura LCU:', err);
+  process.exit(1);
+});

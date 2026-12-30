@@ -37,6 +37,13 @@ function makeItem(
       mr: 0,
       omnivamp: 0,
       moveSpeed: 0,
+      critChance: 0,
+      tenacity: 0,
+      baseHealthRegen: 0,
+      attackSpeed: 0,
+      lifeSteal: 0,
+      moveSpeedPercent: 0,
+      healShieldPower: 0,
       ...overrides,
     },
   };

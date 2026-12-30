@@ -18,19 +18,20 @@ describe('riotOtpSync, rate-limiter & API resilience without keys', () => {
 
   beforeEach(async () => {
     tempDir = await fs.mkdtemp(path.join(os.tmpdir(), 'kayn-otp-sync-'));
-    // Copy static data files needed by syncPatchData / otpSync into isolated temp data dir
-    const realCacheDir = path.resolve('data/cache/16.23.1');
-    const targetCacheDir = path.join(tempDir, 'cache', '16.23.1');
+    // Copy versioned offline patch fixtures into isolated temp data dir (no data/cache dependency)
+    const fixtureDir = path.resolve('src/test-fixtures/patch');
+    const targetCacheDir = path.join(tempDir, 'cache', '16.24.1');
     await fs.mkdir(targetCacheDir, { recursive: true });
-    for (const file of [
-      'meta.json',
-      'champions.normalized.json',
-      'items.normalized.json',
-      'runes.normalized.json',
-    ]) {
+    const fileMap: ReadonlyArray<[string, string]> = [
+      ['meta.json', 'meta.json'],
+      ['champions.json', 'champions.normalized.json'],
+      ['items.json', 'items.normalized.json'],
+      ['runes.json', 'runes.normalized.json'],
+    ];
+    for (const [srcFile, dstFile] of fileMap) {
       await fs.copyFile(
-        path.join(realCacheDir, file),
-        path.join(targetCacheDir, file)
+        path.join(fixtureDir, srcFile),
+        path.join(targetCacheDir, dstFile)
       );
     }
     await fs.writeFile(
@@ -67,7 +68,7 @@ describe('riotOtpSync, rate-limiter & API resilience without keys', () => {
   });
 
   it('returns synced=false cleanly on GET /api/otp-stats and 400 with setup instructions on POST /api/otp-stats/sync when RIOT_API_KEY is missing', async () => {
-    const cached = await readCachedOtpStats(tempDir, '16.23.1');
+    const cached = await readCachedOtpStats(tempDir, '16.24.1');
     expect(cached).toBeNull();
 
     const getRes = await getOtpStatsRoute();
@@ -124,7 +125,7 @@ describe('riotOtpSync, rate-limiter & API resilience without keys', () => {
             metadata: { matchId: 'NA1_1001' },
             info: {
               gameDuration: 1740,
-              gameVersion: '16.23.610.999',
+              gameVersion: '16.24.642.999',
               queueId: 420,
               participants: [
                 {
@@ -152,7 +153,7 @@ describe('riotOtpSync, rate-limiter & API resilience without keys', () => {
             metadata: { matchId: 'NA1_1002' },
             info: {
               gameDuration: 1800,
-              gameVersion: '16.23.610.999',
+              gameVersion: '16.24.642.999',
               queueId: 420,
               participants: [
                 {

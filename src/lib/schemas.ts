@@ -137,6 +137,13 @@ export const ItemNormalizedStatsSchema = z.object({
   mr: z.number().nonnegative(),
   omnivamp: z.number().nonnegative(),
   moveSpeed: z.number().nonnegative(),
+  critChance: z.number().nonnegative().default(0),
+  tenacity: z.number().nonnegative().default(0),
+  baseHealthRegen: z.number().nonnegative().default(0),
+  attackSpeed: z.number().nonnegative().default(0),
+  lifeSteal: z.number().nonnegative().default(0),
+  moveSpeedPercent: z.number().nonnegative().default(0),
+  healShieldPower: z.number().nonnegative().default(0),
 });
 
 export const ItemStaticDataSchema = z.object({

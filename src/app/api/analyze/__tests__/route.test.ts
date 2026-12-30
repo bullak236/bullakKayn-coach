@@ -1,4 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { loadPatchFixtureBundle } from '@/test-fixtures/patchFixtureLoader';
+
+vi.mock('@/lib/patchSync', () => ({
+  syncPatchData: () => loadPatchFixtureBundle(),
+}));
+
 import { dynamic, POST } from '@/app/api/analyze/route';
 import { champIdByKey, getRealEngineContext } from '@/engine/__tests__/testFixtures';
 

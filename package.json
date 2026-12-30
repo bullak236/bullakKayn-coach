@@ -16,7 +16,8 @@
     "test:e2e": "playwright test",
     "generate:tags": "tsx scripts/generateChampionTags.ts",
     "sync": "tsx scripts/syncPatch.ts",
-    "sync:otp": "tsx scripts/syncOtpStats.ts"
+    "sync:otp": "tsx scripts/syncOtpStats.ts",
+    "capture:lcu": "tsx scripts/captureLcuFixtures.ts"
   },
   "dependencies": {
     "next": "^15.3.0",

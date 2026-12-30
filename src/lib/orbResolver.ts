@@ -55,7 +55,7 @@ export function resolveOrbProfile({
 }
 
 const STATS_BLOCK_REGEX = /<stats>([\s\S]*?)<\/stats>/i;
-const STAT_LINE_REGEX = /<attention>([\d.]+)%?<\/attention>\s*([^<]+)/gi;
+const STAT_LINE_REGEX = /<attention>([\d.]+)(%?)<\/attention>\s*([^<]+)/gi;
 const BR_TAG_REGEX = /<br\s*\/?>/gi;
 const PASSIVE_HEADER_REGEX = /<(?:passive|active)>(.*?)<\/(?:passive|active)>/gi;
 const ANY_TAG_REGEX = /<[^>]+>/g;
@@ -81,6 +81,13 @@ export function extractItemStatsFromDDragon(
     mr: rawNumericStats.FlatSpellBlockMod ?? 0,
     omnivamp: 0,
     moveSpeed: rawNumericStats.FlatMovementSpeedMod ?? 0,
+    critChance: Math.round((rawNumericStats.FlatCritChanceMod ?? 0) * 100),
+    tenacity: 0,
+    baseHealthRegen: Math.round((rawNumericStats.PercentBaseHPRegenMod ?? 0) * 100),
+    attackSpeed: Math.round((rawNumericStats.PercentAttackSpeedMod ?? 0) * 100),
+    lifeSteal: Math.round((rawNumericStats.PercentLifeStealMod ?? 0) * 100),
+    moveSpeedPercent: Math.round((rawNumericStats.PercentMovementSpeedMod ?? 0) * 100),
+    healShieldPower: 0,
   };
 
   const statsMatch = STATS_BLOCK_REGEX.exec(descriptionHtml);
@@ -94,7 +101,8 @@ export function extractItemStatsFromDDragon(
   let lineMatch: RegExpExecArray | null;
   while ((lineMatch = STAT_LINE_REGEX.exec(statsContent)) !== null) {
     const value = Number(lineMatch[1]);
-    const label = (lineMatch[2] ?? '').trim().toLowerCase();
+    const isPercent = lineMatch[2] === '%';
+    const label = (lineMatch[3] ?? '').trim().toLowerCase();
     if (!Number.isFinite(value)) continue;
 
     if (label === 'attack damage') {
@@ -111,10 +119,26 @@ export function extractItemStatsFromDDragon(
       normalized.armor = value;
     } else if (label === 'magic resist' || label === 'magic resistance') {
       normalized.mr = value;
-    } else if (label === 'omnivamp' || label === 'life steal') {
+    } else if (label === 'omnivamp') {
       normalized.omnivamp = Math.max(normalized.omnivamp, value);
+    } else if (label === 'life steal') {
+      normalized.lifeSteal = Math.max(normalized.lifeSteal, value);
     } else if (label === 'move speed' || label === 'movement speed') {
-      normalized.moveSpeed = value;
+      if (isPercent) {
+        normalized.moveSpeedPercent = Math.max(normalized.moveSpeedPercent, value);
+      } else {
+        normalized.moveSpeed = value;
+      }
+    } else if (label === 'critical strike chance') {
+      normalized.critChance = Math.max(normalized.critChance, value);
+    } else if (label === 'tenacity') {
+      normalized.tenacity = Math.max(normalized.tenacity, value);
+    } else if (label === 'base health regen') {
+      normalized.baseHealthRegen = Math.max(normalized.baseHealthRegen, value);
+    } else if (label === 'attack speed') {
+      normalized.attackSpeed = Math.max(normalized.attackSpeed, value);
+    } else if (label === 'heal and shield power') {
+      normalized.healShieldPower = Math.max(normalized.healShieldPower, value);
     }
   }
 

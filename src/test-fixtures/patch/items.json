@@ -1,0 +1,2739 @@
+[
+    {
+        "id":  1101,
+        "name":  "Scorchclaw Pup",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1101.png",
+        "totalGold":  450,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Jungle"
+                 ],
+        "passiveDescription":  "Jungle Companions: Summon a Scorchclaw Pup companion to assist you in combat against monsters. | Scorchclaw\u0027s Slash: Feed your companion enough treats to evolve it and upgrade your Smite. Upon the companion reaching its final evolution, this item is consumed, granting you the Scorchclaw\u0027s Slash buff.",
+        "from":  [
+
+                 ]
+    },
+    {
+        "id":  1102,
+        "name":  "Gustwalker Hatchling",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1102.png",
+        "totalGold":  450,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Jungle"
+                 ],
+        "passiveDescription":  "Jungle Companions: Summon a Gustwalker Hatchling companion to assist you in combat against monsters. | Gustwalker\u0027s Gait: Feed your companion enough treats to evolve it and upgrade your Smite. Upon the companion reaching its final evolution, this item is consumed, granting you the Gustwalker\u0027s Gait buff.",
+        "from":  [
+
+                 ]
+    },
+    {
+        "id":  1103,
+        "name":  "Mosstomper Seedling",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/1103.png",
+        "totalGold":  450,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Jungle"
+                 ],
+        "passiveDescription":  "Jungle Companions: Summon a Mosstomper Seedling companion to assist you in combat against monsters. | Mosstomper\u0027s Courage: Feed your companion enough treats to evolve it and upgrade your Smite. Upon the companion reaching its final evolution, this item is consumed, granting you the Mosstomper\u0027s Courage buff.",
+        "from":  [
+
+                 ]
+    },
+    {
+        "id":  2501,
+        "name":  "Overlord\u0027s Bloodmail",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2501.png",
+        "totalGold":  3300,
+        "stats":  {
+                      "ad":  40,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  550,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "Damage"
+                 ],
+        "passiveDescription":  "Tyranny: Gain bonus attack damage equal to 2.5% bonus health. | Retribution: Gain bonus attack damage equal to 0 to 12 by 1 of your total attack damage from other sources.",
+        "from":  [
+                     2021,
+                     2021
+                 ]
+    },
+    {
+        "id":  2502,
+        "name":  "Unending Despair",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2502.png",
+        "totalGold":  2800,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  400,
+                      "abilityHaste":  15,
+                      "armor":  50,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "Armor",
+                     "CooldownReduction",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Anguish: Every 4 seconds after entering combat with champions, sap all enemy champions around you within 650 units to deal magic damage equal to 3% of your bonus health to them and heal yourself equal to 250% of the post-mitigation damage dealt.",
+        "from":  [
+                     1031,
+                     3067,
+                     1028
+                 ]
+    },
+    {
+        "id":  2504,
+        "name":  "Kaenic Rookern",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2504.png",
+        "totalGold":  2900,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  400,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  80,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  100,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "SpellBlock",
+                     "HealthRegen"
+                 ],
+        "passiveDescription":  "Magebane: After not taking magic damage for 15 seconds, gain a shield that absorbs magic damage equal to 15% of maximum health until destroyed.",
+        "from":  [
+                     3211,
+                     1057
+                 ]
+    },
+    {
+        "id":  2517,
+        "name":  "Endless Hunger",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2517.png",
+        "totalGold":  3100,
+        "stats":  {
+                      "ad":  65,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  5,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  20,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "LifeSteal",
+                     "SpellVamp",
+                     "Tenacity",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Famine: Gain 5 (+ 10% bonus AD) ability haste. | Feast: Scoring a takedown against an enemy champion within 3 seconds of damaging them grants you 15% omnivamp for 8 seconds.",
+        "from":  [
+                     3133,
+                     1037,
+                     1036
+                 ]
+    },
+    {
+        "id":  2520,
+        "name":  "Bastionbreaker",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2520.png",
+        "totalGold":  3000,
+        "stats":  {
+                      "ad":  55,
+                      "lethality":  18,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  15,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "ArmorPenetration",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Shaped Charge: Your next instance of ability damage to a champion or epic monster with a champion ability deals 30/15 (+ 1.5 per 1 lethality) bonus true damage. | Sabotage: Scoring a takedown against an enemy champion within 3 seconds of damaging them grants you Sabotage for 90 seconds, empowering your next basic attack against a turret or epic monster to consume the effect to deal 300/240 (+ 25/20 per 1 lethality) bonus true damage over 3 seconds.",
+        "from":  [
+                     2020,
+                     3134
+                 ]
+    },
+    {
+        "id":  2523,
+        "name":  "Hexoptics C44",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2523.png",
+        "totalGold":  2800,
+        "stats":  {
+                      "ad":  55,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  25,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "CriticalStrike"
+                 ],
+        "passiveDescription":  "Magnification: Deal 0 to 10 for 11 increased basic damage. The distance is calculated from your cr current position to the target\u0027s position at the time they are damaged. | Arcane Aim: Scoring a takedown against an enemy champion within 3 seconds of damaging them grants you 100 bonus attack range for 6 seconds.",
+        "from":  [
+                     1037,
+                     6670,
+                     1036
+                 ]
+    },
+    {
+        "id":  2525,
+        "name":  "Protoplasm Harness",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/2525.png",
+        "totalGold":  2600,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  600,
+                      "abilityHaste":  20,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "NonbootsMovement",
+                     "Tenacity",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Lifeline: If you would take damage that would reduce you below 30% of your maximum health, gain 200 + (300-200)/17*(x-1) for 20 bonus health for 5 seconds and heal yourself for 200 + (400-200)/17*(x-1) for 20 (+ 175% bonus armor) (+ 175% bonus magic resistance) over the same duration, during which you also gain 15% increased size, 10% bonus movement speed, and 25% tenacity.",
+        "from":  [
+                     3067,
+                     1011
+                 ]
+    },
+    {
+        "id":  3004,
+        "name":  "Manamune",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3004.png",
+        "totalGold":  2900,
+        "stats":  {
+                      "ad":  35,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  15,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "Mana",
+                     "CooldownReduction",
+                     "OnHit",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Awe: Grants bonus attack damage equal to 2% maximum mana. | Manaflow: Grants a charge every 8 seconds, up to 4 charges. Consumes a charge on-hit and whenever affecting an enemy or ally with an ability to grant 3 bonus mana, increased to 6 for champion targets, up to a maximum of 360 bonus mana. Can only be triggered once per cast instance. | Transforms into Muramana at 360 bonus mana.",
+        "from":  [
+                     3070,
+                     3133,
+                     1036
+                 ]
+    },
+    {
+        "id":  3006,
+        "name":  "Berserker\u0027s Greaves",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3006.png",
+        "totalGold":  1100,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  45,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "AttackSpeed",
+                     "Boots"
+                 ],
+        "passiveDescription":  "Enhances Move Speed and Attack Speed",
+        "from":  [
+                     1001,
+                     1042,
+                     1042
+                 ]
+    },
+    {
+        "id":  3008,
+        "name":  "Gluttonous Greaves",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3008.png",
+        "totalGold":  1100,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  4,
+                      "moveSpeed":  45,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "LifeSteal",
+                     "SpellVamp",
+                     "Boots"
+                 ],
+        "passiveDescription":  "Slay: Gain 0.6% Omnivamp on Champion takedown, stacking up to 10 times.",
+        "from":  [
+                     1001
+                 ]
+    },
+    {
+        "id":  3009,
+        "name":  "Boots of Swiftness",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3009.png",
+        "totalGold":  1000,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  55,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Boots"
+                 ],
+        "passiveDescription":  "Fleetfooted: Gain 25% slow resist.",
+        "from":  [
+                     1001
+                 ]
+    },
+    {
+        "id":  3026,
+        "name":  "Guardian Angel",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3026.png",
+        "totalGold":  3200,
+        "stats":  {
+                      "ad":  55,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  45,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Armor",
+                     "Damage"
+                 ],
+        "passiveDescription":  "Rebirth: Upon taking lethal damage, enter resurrection for 4 seconds, during which you are invulnerable, untargetable, and unable to act, and afterwards heal for 50% of base health and restore 100% of maximum mana (300 second cooldown, starts after resurrection ends).",
+        "from":  [
+                     2019,
+                     1038
+                 ]
+    },
+    {
+        "id":  3031,
+        "name":  "Infinity Edge",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3031.png",
+        "totalGold":  3500,
+        "stats":  {
+                      "ad":  75,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  25,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "CriticalStrike",
+                     "Damage"
+                 ],
+        "passiveDescription":  "Massively enhances critical strikes",
+        "from":  [
+                     1038,
+                     1037,
+                     1018
+                 ]
+    },
+    {
+        "id":  3032,
+        "name":  "Yun Tal Wildarrows",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3032.png",
+        "totalGold":  3000,
+        "stats":  {
+                      "ad":  50,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "CriticalStrike",
+                     "AttackSpeed"
+                 ],
+        "passiveDescription":  "Practice Makes Lethal: Basic attacks on-attack grant 0.4% critical strike chance permanently, stacking up to 63/125 times (capped at 25% critical strike chance). | Flurry: Launching a basic attack against an enemy champion grants you 30% bonus attack speed for 6 seconds (30 second cooldown, reduced by 1 second on-hit and 2 seconds if the attack critical strike).",
+        "from":  [
+                     1038,
+                     3144,
+                     1036
+                 ]
+    },
+    {
+        "id":  3033,
+        "name":  "Mortal Reminder",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3033.png",
+        "totalGold":  3000,
+        "stats":  {
+                      "ad":  35,
+                      "lethality":  0,
+                      "armorPenPercent":  30,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  25,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "CriticalStrike",
+                     "ArmorPenetration"
+                 ],
+        "passiveDescription":  "Grievous Wounds: Dealing physical damage to enemy champions inflicts them with Grievous Wounds for 3 seconds.",
+        "from":  [
+                     3123,
+                     3035,
+                     1018
+                 ]
+    },
+    {
+        "id":  3036,
+        "name":  "Lord Dominik\u0027s Regards",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3036.png",
+        "totalGold":  3300,
+        "stats":  {
+                      "ad":  35,
+                      "lethality":  0,
+                      "armorPenPercent":  35,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  25,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "CriticalStrike",
+                     "ArmorPenetration"
+                 ],
+        "passiveDescription":  "Giant Slayer: Deal 0 to 15 for 16 increased damage against enemy champions.",
+        "from":  [
+                     3035,
+                     6670
+                 ]
+    },
+    {
+        "id":  3047,
+        "name":  "Plated Steelcaps",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3047.png",
+        "totalGold":  1200,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  25,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  45,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Armor",
+                     "Boots"
+                 ],
+        "passiveDescription":  "Plating: Reduces all incoming basic damage by 10% (excluding from turret attacks).",
+        "from":  [
+                     1001,
+                     1029
+                 ]
+    },
+    {
+        "id":  3053,
+        "name":  "Sterak\u0027s Gage",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3053.png",
+        "totalGold":  3200,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  400,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  20,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "Damage",
+                     "Tenacity"
+                 ],
+        "passiveDescription":  "The Claws that Catch: Gain bonus attack damage equal to 45% base AD. | Lifeline: If you would take damage that would reduce you below 30% of your maximum health, you first gain a shield that absorbs damage equal to 60% of bonus health which decays over 4.5 seconds.",
+        "from":  [
+                     1037,
+                     2021,
+                     1028
+                 ]
+    },
+    {
+        "id":  3065,
+        "name":  "Spirit Visage",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3065.png",
+        "totalGold":  2700,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  400,
+                      "abilityHaste":  10,
+                      "armor":  0,
+                      "mr":  50,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  100,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "SpellBlock",
+                     "HealthRegen",
+                     "CooldownReduction",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Boundless Vitality: Increases all heal and shield received as well as health regeneration by 25%.",
+        "from":  [
+                     3211,
+                     3067
+                 ]
+    },
+    {
+        "id":  3068,
+        "name":  "Sunfire Aegis",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3068.png",
+        "totalGold":  2800,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  350,
+                      "abilityHaste":  10,
+                      "armor":  50,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "Armor",
+                     "Aura",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Immolate: Taking or dealing damage activates this passive for 3 seconds. Deal 20 (+ 1% bonus health) magic damage every second to enemies within cr 325 (+ 100% bonus size) units, with the damage being increased to 160% against minions and to 200% against monsters. This executes minions that would be killed by one more tick of damage.",
+        "from":  [
+                     6660,
+                     1031,
+                     1028
+                 ]
+    },
+    {
+        "id":  3071,
+        "name":  "Black Cleaver",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3071.png",
+        "totalGold":  3000,
+        "stats":  {
+                      "ad":  45,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  400,
+                      "abilityHaste":  20,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "Damage",
+                     "CooldownReduction",
+                     "OnHit",
+                     "NonbootsMovement",
+                     "ArmorPenetration",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Carve: Dealing physical damage to an enemy champion applies a stack of Carve for 6 seconds, stacking up to 5 times. Each stack inflicts 6% armor reduction, up to 30% at 5 stacks. | Fervor: Dealing physical damage grants you 20 bonus movement speed for 2 seconds.",
+        "from":  [
+                     3044,
+                     3067,
+                     1037
+                 ]
+    },
+    {
+        "id":  3072,
+        "name":  "Bloodthirster",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3072.png",
+        "totalGold":  3400,
+        "stats":  {
+                      "ad":  80,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  15,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  15,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "LifeSteal"
+                 ],
+        "passiveDescription":  "Ichorshield: Convert the healing received from life steal in excess of maximum health into a shield for up to 165 + (315-165)/10*(x-1), which lasts until destroyed.",
+        "from":  [
+                     1038,
+                     1037,
+                     1053
+                 ]
+    },
+    {
+        "id":  3073,
+        "name":  "Experimental Hexplate",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3073.png",
+        "totalGold":  3000,
+        "stats":  {
+                      "ad":  40,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  450,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "Damage",
+                     "AttackSpeed",
+                     "CooldownReduction",
+                     "NonbootsMovement",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Hexcharged: Gain 30 ultimate haste. | Overdrive: Upon casting your ultimate ability, enter Overdrive to gain 50% bonus attack speed and 20% bonus movement speed for 8 seconds (30 second cooldown, starts on ultimate cast).",
+        "from":  [
+                     2021,
+                     1042,
+                     3044
+                 ]
+    },
+    {
+        "id":  3074,
+        "name":  "Ravenous Hydra",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3074.png",
+        "totalGold":  3300,
+        "stats":  {
+                      "ad":  65,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  15,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  12,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  12,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "LifeSteal",
+                     "CooldownReduction",
+                     "OnHit",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Cleave: Basic attacks on-hit deal 40% AD/20% AD physical damage to other enemies in a cr 350 radius centered around the target. This damage benefits from life steal at 100% effectiveness.",
+        "from":  [
+                     3077,
+                     1053,
+                     3133
+                 ]
+    },
+    {
+        "id":  3075,
+        "name":  "Thornmail",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3075.png",
+        "totalGold":  2450,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  150,
+                      "abilityHaste":  0,
+                      "armor":  75,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "Armor"
+                 ],
+        "passiveDescription":  "Thorns: When struck by a basic attack on-hit, deal 20 (+ 10% bonus armor) magic damage to the attacker and, if they are a champion, inflict them with Grievous Wounds for 3 seconds.",
+        "from":  [
+                     3076,
+                     1031,
+                     1028
+                 ]
+    },
+    {
+        "id":  3078,
+        "name":  "Trinity Force",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3078.png",
+        "totalGold":  3333,
+        "stats":  {
+                      "ad":  36,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  333,
+                      "abilityHaste":  15,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "Damage",
+                     "AttackSpeed",
+                     "CooldownReduction",
+                     "OnHit",
+                     "NonbootsMovement",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Spellblade: After using an ability, your next basic attack within 10 seconds deals 200% base AD bonus physical damage on-hit (1.5 second cooldown, starts after using the empowered attack). | Quicken: Basic attacks on-hit grant 20 bonus movement speed for 2 seconds",
+        "from":  [
+                     3057,
+                     3044,
+                     3051
+                 ]
+    },
+    {
+        "id":  3087,
+        "name":  "Statikk Shiv",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3087.png",
+        "totalGold":  3000,
+        "stats":  {
+                      "ad":  45,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  4,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  4,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "AttackSpeed",
+                     "SpellDamage",
+                     "OnHit",
+                     "NonbootsMovement"
+                 ],
+        "passiveDescription":  "Electrospark: Your next 3 basic attacks on-hit within 8 seconds are empowered to deal 60 bonus magic damage, increased to 85 against non-champions. This bounces to the closest target within 500 units, repeating from the new target to strike up to 5 targets (25 to 10 for 6 second cooldown, starts after using the first empowered attack). | Electroshock: Scoring a takedown against an enemy champion within 3 seconds of damaging them resets Electrospark\u0027s cooldown.",
+        "from":  [
+                     3144,
+                     3113,
+                     1037
+                 ]
+    },
+    {
+        "id":  3091,
+        "name":  "Wit\u0027s End",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3091.png",
+        "totalGold":  2800,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  45,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  20,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "SpellBlock",
+                     "AttackSpeed",
+                     "OnHit",
+                     "Tenacity"
+                 ],
+        "passiveDescription":  "Fray: Basic attacks deal 45 bonus magic damage on-hit.",
+        "from":  [
+                     1043,
+                     1057,
+                     1043
+                 ]
+    },
+    {
+        "id":  3095,
+        "name":  "Stormrazor",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3095.png",
+        "totalGold":  3200,
+        "stats":  {
+                      "ad":  50,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "CriticalStrike",
+                     "AttackSpeed",
+                     "NonbootsMovement"
+                 ],
+        "passiveDescription":  "Energized: Moving and Attacking generates an Energized Attack. Bolt: Your Energized Attack applies bonus magic damage and grants 45% Movement Speed for 1.5 seconds.",
+        "from":  [
+                     1038,
+                     1018,
+                     3144
+                 ]
+    },
+    {
+        "id":  3109,
+        "name":  "Knight\u0027s Vow",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3109.png",
+        "totalGold":  2300,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  200,
+                      "abilityHaste":  10,
+                      "armor":  40,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  100,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "HealthRegen",
+                     "Armor",
+                     "Aura",
+                     "Active",
+                     "CooldownReduction",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Sacrifice: While your Worthy ally is tethered to you and you are above 30% of your maximum health, redirect 12% of the pre-mitigation physical and magic damage they take to you as the respective damage type. Additionally, you heal for 10% of the post-mitigation damage dealt by your Worthy ally to champions.",
+        "from":  [
+                     3067,
+                     1031,
+                     1006
+                 ]
+    },
+    {
+        "id":  3110,
+        "name":  "Frozen Heart",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3110.png",
+        "totalGold":  2500,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  20,
+                      "armor":  75,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Armor",
+                     "Mana",
+                     "Aura",
+                     "CooldownReduction",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Winter\u0027s Caress: Cripple the attack speed of enemy champions within 700 units by 20%.",
+        "from":  [
+                     3082,
+                     3024
+                 ]
+    },
+    {
+        "id":  3111,
+        "name":  "Mercury\u0027s Treads",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3111.png",
+        "totalGold":  1250,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  20,
+                      "omnivamp":  0,
+                      "moveSpeed":  45,
+                      "critChance":  0,
+                      "tenacity":  30,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Boots",
+                     "SpellBlock",
+                     "Tenacity"
+                 ],
+        "passiveDescription":  "Increases Move Speed and reduces duration of disabling effects",
+        "from":  [
+                     1001,
+                     1033
+                 ]
+    },
+    {
+        "id":  3119,
+        "name":  "Winter\u0027s Approach",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3119.png",
+        "totalGold":  2400,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  550,
+                      "abilityHaste":  15,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "Mana",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Awe: Grants bonus health equal to 15% bonus mana. | Manaflow: Grants a charge every 8 seconds, up to 4 charges. Consumes a charge on-hit and whenever affecting an enemy or ally with an ability to grant 3 bonus mana, increased to 6 for champion targets, up to a maximum of 360 bonus mana. | Transforms into Fimbulwinter at 360 bonus mana.",
+        "from":  [
+                     3070,
+                     1011,
+                     3067
+                 ]
+    },
+    {
+        "id":  3124,
+        "name":  "Guinsoo\u0027s Rageblade",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3124.png",
+        "totalGold":  3000,
+        "stats":  {
+                      "ad":  30,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "AttackSpeed",
+                     "SpellDamage",
+                     "OnHit"
+                 ],
+        "passiveDescription":  "Wrath: Basic attacks deal 30 bonus magic damage on-hit. | Seething Strike: Basic attacks grant 8% bonus attack speed for 3 seconds, stacking up to 4 times for a total of 32% bonus attack speed. At maximum stacks, basic attacks on-attack also grant a Phantom stack for 6 seconds, up to 2 stacks. At 2 Phantom stacks, the next basic attack consumes all of those stacks on-attack to trigger a Phantom Hit that applies on-hit effects to the target after a 0.15-second delay.",
+        "from":  [
+                     1052,
+                     1043,
+                     1037
+                 ]
+    },
+    {
+        "id":  3139,
+        "name":  "Mercurial Scimitar",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3139.png",
+        "totalGold":  3200,
+        "stats":  {
+                      "ad":  50,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  35,
+                      "omnivamp":  10,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  10,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "SpellBlock",
+                     "Damage",
+                     "LifeSteal",
+                     "Active",
+                     "NonbootsMovement",
+                     "Tenacity"
+                 ],
+        "passiveDescription":  "ACTIVE: Quicksilver: Removes all crowd control debuffs (excluding Airborne) and grants Move Speed.",
+        "from":  [
+                     3140,
+                     1037,
+                     1053
+                 ]
+    },
+    {
+        "id":  3142,
+        "name":  "Youmuu\u0027s Ghostblade",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3142.png",
+        "totalGold":  2800,
+        "stats":  {
+                      "ad":  55,
+                      "lethality":  18,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  4,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  4,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "Active",
+                     "NonbootsMovement",
+                     "ArmorPenetration"
+                 ],
+        "passiveDescription":  "Haunt: Gain 20/10 bonus movement speed while out-of-combat with enemy champions for 3 seconds.",
+        "from":  [
+                     3134,
+                     6690,
+                     1036
+                 ]
+    },
+    {
+        "id":  3143,
+        "name":  "Randuin\u0027s Omen",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3143.png",
+        "totalGold":  2700,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  350,
+                      "abilityHaste":  0,
+                      "armor":  75,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "Armor",
+                     "Active",
+                     "Slow"
+                 ],
+        "passiveDescription":  "Resilience: Reduces incoming damage from critical strike by 30%.",
+        "from":  [
+                     3082,
+                     1011
+                 ]
+    },
+    {
+        "id":  3146,
+        "name":  "Hextech Gunblade",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3146.png",
+        "totalGold":  3000,
+        "stats":  {
+                      "ad":  40,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  10,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "LifeSteal",
+                     "SpellDamage",
+                     "Active",
+                     "SpellVamp"
+                 ],
+        "passiveDescription":  "ACTIVE: (0s) Lightning Bolt: Shocks the target enemy champion, dealing magic damage and slowing them by 25% for 1.5 seconds.",
+        "from":  [
+                     1053,
+                     3145,
+                     1052
+                 ]
+    },
+    {
+        "id":  3153,
+        "name":  "Blade of The Ruined King",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3153.png",
+        "totalGold":  3200,
+        "stats":  {
+                      "ad":  40,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  10,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  10,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "AttackSpeed",
+                     "LifeSteal",
+                     "Slow",
+                     "OnHit"
+                 ],
+        "passiveDescription":  "Mist\u0027s Edge: Basic attacks deal bonus physical damage on-hit equal to 9%/6% of the target\u0027s current health, with a maximum of 100 against minions and monsters. | Clawing Shadows: Basic attacks on-hit against enemy champions apply a stack for 6 seconds, stacking up to 3 times. The third stack consumes them all to slow the target by 30% for 1 second.",
+        "from":  [
+                     1053,
+                     1043,
+                     1037
+                 ]
+    },
+    {
+        "id":  3156,
+        "name":  "Maw of Malmortius",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3156.png",
+        "totalGold":  3100,
+        "stats":  {
+                      "ad":  60,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  15,
+                      "armor":  0,
+                      "mr":  40,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "SpellBlock",
+                     "Damage",
+                     "LifeSteal",
+                     "SpellVamp",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Lifeline: If you would take magic damage that would reduce you below 30% of your maximum health, you first gain a shield that absorbs 200/150 (+ 150% bonus AD) magic damage for 3 seconds. Additionally, triggering this effect grants you 10% omnivamp until the end of combat.",
+        "from":  [
+                     3155,
+                     3133
+                 ]
+    },
+    {
+        "id":  3158,
+        "name":  "Ionian Boots of Lucidity",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3158.png",
+        "totalGold":  900,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  10,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  45,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Boots",
+                     "CooldownReduction"
+                 ],
+        "passiveDescription":  "Ionian Insight: Gain 10 summoner spell haste.",
+        "from":  [
+                     1001,
+                     2022
+                 ]
+    },
+    {
+        "id":  3161,
+        "name":  "Spear of Shojin",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3161.png",
+        "totalGold":  3100,
+        "stats":  {
+                      "ad":  45,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  450,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "Damage",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Dragonforce: Gain 25 basic ability haste. | Focused Will: Dealing ability damage or pet damage, sourced from a non-innate ability, generates a stack for 6 seconds, stacking up to 4 times. For each stack, your ability damage, pet damage and proc damage, sourced from a non-item, gain 3% increased damage, for a total increase of 12% at maximum stacks.",
+        "from":  [
+                     1037,
+                     2021,
+                     1028
+                 ]
+    },
+    {
+        "id":  3168,
+        "name":  "Immortal Path",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3168.png",
+        "totalGold":  1100,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  4,
+                      "moveSpeed":  45,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "LifeSteal",
+                     "SpellVamp",
+                     "Boots"
+                 ],
+        "passiveDescription":  "Slay: Gain 0.6% Omnivamp on Champion takedown, stacking up to 10 times. Now and Forever: While above half Health, deal 4% increased damage. While below half Health, gain 12% increased healing, shielding, and regeneration.",
+        "from":  [
+                     3008
+                 ]
+    },
+    {
+        "id":  3170,
+        "name":  "Swiftmarch",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3170.png",
+        "totalGold":  1000,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  65,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Boots"
+                 ],
+        "passiveDescription":  "Fleetfooted: Gain 40% slow resist. | Noxian Fervor: Gain adaptive force equal to 5% of your total movement speed.",
+        "from":  [
+                     3009
+                 ]
+    },
+    {
+        "id":  3171,
+        "name":  "Crimson Lucidity",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3171.png",
+        "totalGold":  900,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  20,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  45,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "CooldownReduction",
+                     "Boots"
+                 ],
+        "passiveDescription":  "Ionian Lucidity: Gain 20 summoner spell haste. | Noxian Haste: heal, shield or buffing an ally, damaging abilities against champions, and using summoner spells grants you 10%/8% bonus movement speed for 4 seconds. This can be triggered from the same cast instance only once every 4 seconds.",
+        "from":  [
+                     3158
+                 ]
+    },
+    {
+        "id":  3173,
+        "name":  "Chainlaced Crushers",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3173.png",
+        "totalGold":  1250,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  25,
+                      "omnivamp":  0,
+                      "moveSpeed":  45,
+                      "critChance":  0,
+                      "tenacity":  30,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "SpellBlock",
+                     "Boots",
+                     "Tenacity",
+                     "MagicResist"
+                 ],
+        "passiveDescription":  "Noxian Persistence: Taking magic damage from champions grants you a shield that absorbs 100 to 200 (+ 8% bonus health) magic damage for 5 seconds.",
+        "from":  [
+                     3111
+                 ]
+    },
+    {
+        "id":  3174,
+        "name":  "Armored Advance",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3174.png",
+        "totalGold":  1200,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  35,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  45,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Armor",
+                     "Boots"
+                 ],
+        "passiveDescription":  "Plating: Reduces all incoming basic damage by 10% (excluding from turret attacks). | Noxian Endurance: Taking physical damage from champions grants you a shield that absorbs 100 to 200 (+ 8% bonus health) physical damage for 5 seconds.",
+        "from":  [
+                     3047
+                 ]
+    },
+    {
+        "id":  3175,
+        "name":  "Spellslinger\u0027s Shoes",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3175.png",
+        "totalGold":  1100,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  45,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Boots",
+                     "MagicPenetration"
+                 ],
+        "passiveDescription":  "",
+        "from":  [
+                     3020
+                 ]
+    },
+    {
+        "id":  3179,
+        "name":  "Umbral Glaive",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3179.png",
+        "totalGold":  2800,
+        "stats":  {
+                      "ad":  60,
+                      "lethality":  18,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  15,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "Vision",
+                     "CooldownReduction",
+                     "ArmorPenetration",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Blackout: When spotted by enemy stealthed wards or stealthed trap, gain Blackout for 8 seconds. | Blackout: You disabled ward surrounding stealthed wards, as well as expose and true sight nearby stealthed wards and traps while Blackout is active. Your basic attacks deal 2/1 bonus true damage to wards. | Nightstalker: After being not sight to enemies for at least 1 second, your next basic attack against a champion is empowered to deal 50 (+ 1.5 per 1 Lethality) bonus true damage on-hit. The empowered attack lasts for 4 seconds after being seen by an enemy.",
+        "from":  [
+                     3134,
+                     3133
+                 ]
+    },
+    {
+        "id":  3181,
+        "name":  "Hullbreaker",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3181.png",
+        "totalGold":  3000,
+        "stats":  {
+                      "ad":  40,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  500,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  4,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  4,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "Damage",
+                     "NonbootsMovement"
+                 ],
+        "passiveDescription":  "Skipper: Basic attacks on-hit against any enemy grant a stack for 10 seconds, stacking up to 5 times. At maximum stacks, or 4 stacks, your next basic attack against a champion, epic monster, or structure consumes all stacks to deal 120% base AD (+ 5% maximum health) bonus physical damage, increased to 300% base AD (+ 10% maximum health) against structures. | Boarding Party: Allied Blue Siege Minion and Blue Super Minion within er 1050 units gain 70 to 130 for 11/70*0.5 to 130*0.5 for 11 bonus armor and bonus magic resistance, as well as 10% increased size.",
+        "from":  [
+                     2021,
+                     3066,
+                     1037
+                 ]
+    },
+    {
+        "id":  3190,
+        "name":  "Locket of the Iron Solari",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3190.png",
+        "totalGold":  2200,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  200,
+                      "abilityHaste":  10,
+                      "armor":  30,
+                      "mr":  30,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "SpellBlock",
+                     "Armor",
+                     "Aura",
+                     "Active",
+                     "MagicResist",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Devotion: Grant nearby allies a 290 - 360 Shield that decays over 2.5 seconds.",
+        "from":  [
+                     3067,
+                     1029,
+                     1033
+                 ]
+    },
+    {
+        "id":  3302,
+        "name":  "Terminus",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3302.png",
+        "totalGold":  3000,
+        "stats":  {
+                      "ad":  30,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "AttackSpeed",
+                     "OnHit",
+                     "MagicPenetration",
+                     "ArmorPenetration"
+                 ],
+        "passiveDescription":  "Shadow: Basic attacks deal 30 bonus magic damage on-hit. | Juxtaposition: Basic attacks on-hit against champions alternate between Light and Dark hits, each one granting a bonus for 5 seconds that stacks up to 3 times. Light hits grant 6 to 8 for 3 bonus armor and bonus magic resistance while Dark hits grant 10% armor penetration and magic penetration, for a total of 6*3 to 8*3 for 3 bonus resistances and 30% resistances penetration at maximum stacks of each.",
+        "from":  [
+                     3051,
+                     1043
+                 ]
+    },
+    {
+        "id":  3508,
+        "name":  "Essence Reaver",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3508.png",
+        "totalGold":  3050,
+        "stats":  {
+                      "ad":  50,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  20,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  25,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "CriticalStrike",
+                     "ManaRegen",
+                     "CooldownReduction",
+                     "OnHit",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Spellblade: After using an ability, your next basic attack within 10 seconds deals 125% base AD (+ 0 to 50 based on critical strike chance) bonus physical damage on-hit and restores mana equal to50% of that amount(1.5 second cooldown, starts after using the empowered attack).",
+        "from":  [
+                     3057,
+                     3133,
+                     1018
+                 ]
+    },
+    {
+        "id":  3742,
+        "name":  "Dead Man\u0027s Plate",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3742.png",
+        "totalGold":  2900,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  350,
+                      "abilityHaste":  0,
+                      "armor":  55,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  4,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  4,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "Armor",
+                     "Slow",
+                     "NonbootsMovement"
+                 ],
+        "passiveDescription":  "Shipwrecker: While moving, generates 7 stacks of Momentum every 0.25 seconds, granting up to 20 bonus movement speed at 100 stacks after 3.75 seconds of moving. Basic attacks consume all stacks to deal 0 to 40 for 11 (+ 0 to 100 for 11 base AD) bonus physical damage on-hit. | Unsinkable: Gain 15% slow resist.",
+        "from":  [
+                     3066,
+                     1028,
+                     1031
+                 ]
+    },
+    {
+        "id":  3748,
+        "name":  "Titanic Hydra",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3748.png",
+        "totalGold":  3300,
+        "stats":  {
+                      "ad":  40,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  600,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "HealthRegen",
+                     "Damage",
+                     "OnHit"
+                 ],
+        "passiveDescription":  "Cleave: Basic attacks on-hit deal 1% maximum health bonus physical damage to the target and 3% maximum health physical damage to other enemies in a cone in the direction of the primary target.",
+        "from":  [
+                     3077,
+                     2021,
+                     1011
+                 ]
+    },
+    {
+        "id":  3814,
+        "name":  "Edge of Night",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/3814.png",
+        "totalGold":  3000,
+        "stats":  {
+                      "ad":  50,
+                      "lethality":  15,
+                      "armorPenPercent":  0,
+                      "hp":  250,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "Damage",
+                     "ArmorPenetration"
+                 ],
+        "passiveDescription":  "Annul: Grants a spell shield that blocks the next hostile ability (40 second cooldown, timer restarts upon taking damage from champions).",
+        "from":  [
+                     3134,
+                     2021
+                 ]
+    },
+    {
+        "id":  4401,
+        "name":  "Force of Nature",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/4401.png",
+        "totalGold":  2800,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  400,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  55,
+                      "omnivamp":  0,
+                      "moveSpeed":  4,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  4,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "SpellBlock",
+                     "NonbootsMovement"
+                 ],
+        "passiveDescription":  "Steadfast: Taking magic damage from champions generates a stack of Steadfast for 7 seconds, stacking up to 8 times with the duration refreshing on subsequent magic damage from them and whenever dealing damage to them. Becoming immobilize by an enemy champion generates 2 stacks and also refreshes the duration. Once per cast instance, each incoming basic attack, ability, or item effect can only generate 1 stack of Steadfast from their damage every 1 second. At maximum stacks, gain 70 bonus magic resistance and 6% bonus movement speed.",
+        "from":  [
+                     1057,
+                     1028,
+                     3066
+                 ]
+    },
+    {
+        "id":  6333,
+        "name":  "Death\u0027s Dance",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6333.png",
+        "totalGold":  3300,
+        "stats":  {
+                      "ad":  60,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  15,
+                      "armor":  50,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Armor",
+                     "Damage",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Ignore Pain: Reduces 30%/10% of all post-mitigation physical and magic damage received and instead stores the damage to successively take it as true damage over 3 seconds, dealing a third of the stored damage each second. | Defy: If an enemy champion dies within 3 seconds of you damaging them, removes Ignore Pain\u0027s remaining stored damage and heals you for 75% bonus AD over 2 seconds.",
+        "from":  [
+                     2019,
+                     1037,
+                     3133
+                 ]
+    },
+    {
+        "id":  6609,
+        "name":  "Chempunk Chainsword",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6609.png",
+        "totalGold":  3000,
+        "stats":  {
+                      "ad":  45,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  450,
+                      "abilityHaste":  15,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "Damage",
+                     "CooldownReduction",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Hackshorn: Dealing physical damage to enemy champions inflicts them with Grievous Wounds for 3 seconds.",
+        "from":  [
+                     3123,
+                     1011,
+                     3133
+                 ]
+    },
+    {
+        "id":  6610,
+        "name":  "Sundered Sky",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6610.png",
+        "totalGold":  3100,
+        "stats":  {
+                      "ad":  40,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  400,
+                      "abilityHaste":  10,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "Damage",
+                     "CooldownReduction",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Lightshield Strike: Your next basic attack against a champion is empowered to critical strike for60 bonus damageand heal you for 100%/50% base AD (+ 6% of your missing health) (10 second cooldown per target). Excess healing beyond maximum health is converted to bonus health for 8 seconds.",
+        "from":  [
+                     2021,
+                     3133
+                 ]
+    },
+    {
+        "id":  6631,
+        "name":  "Stridebreaker",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6631.png",
+        "totalGold":  3300,
+        "stats":  {
+                      "ad":  40,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  450,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "Damage",
+                     "AttackSpeed",
+                     "Slow"
+                 ],
+        "passiveDescription":  "Cleave: Basic attacks on-hit deal 40% AD/20% AD physical damage to other enemies in a cr 350 radius centered around the target.",
+        "from":  [
+                     3077,
+                     3044,
+                     1042
+                 ]
+    },
+    {
+        "id":  6662,
+        "name":  "Iceborn Gauntlet",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6662.png",
+        "totalGold":  2900,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  300,
+                      "abilityHaste":  20,
+                      "armor":  50,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "Armor",
+                     "CooldownReduction",
+                     "Slow",
+                     "OnHit",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Spellblade: After using an ability, your next basic attack within 10 seconds deals 150% base AD bonus physical damage on-hit and creates a 300 radius frost field for 2 seconds. Enemies within the field are slowed by 25% (1.5 second cooldown, starts after using the empowered attack).",
+        "from":  [
+                     3057,
+                     1028,
+                     1031
+                 ]
+    },
+    {
+        "id":  6664,
+        "name":  "Hollow Radiance",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6664.png",
+        "totalGold":  2800,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  400,
+                      "abilityHaste":  10,
+                      "armor":  0,
+                      "mr":  40,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  100,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "SpellBlock",
+                     "HealthRegen",
+                     "Aura",
+                     "MagicResist",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Immolate: Taking or dealing damage activates this passive for 3 seconds. Deal 15 (+ 1% bonus health) magic damage every second to enemies within cr 325 (+ 100% bonus size) units, with the damage being increased to 125% against minions and monsters. This executes minions that would be killed by one more tick of damage. | Desolate: Killing a non-champion unit causes an eruption around their death location that deals#var:hollow_ibase*2 (+ #var:hollow_ihp*2% bonus health) magic damageto enemies within 350 units. Scoring a takedown against an enemy champion within 3 seconds of damaging them causes a larger eruption that deals#var:hollow_ibase*4 (+ #var:hollow_ihp*4% bonus health) magic damageto enemies within 500 units.",
+        "from":  [
+                     6660,
+                     3211
+                 ]
+    },
+    {
+        "id":  6665,
+        "name":  "Jak\u0027Sho, The Protean",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6665.png",
+        "totalGold":  3200,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  350,
+                      "abilityHaste":  0,
+                      "armor":  45,
+                      "mr":  45,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "SpellBlock",
+                     "Armor",
+                     "MagicResist"
+                 ],
+        "passiveDescription":  "Voidborn Resilience: Gain a stack for each second in combat with enemy champions, stacking up to 5 times. At maximum stacks, increase your bonus armor and bonus magic resistance by 30% until the end of combat.",
+        "from":  [
+                     1011,
+                     1031,
+                     1057
+                 ]
+    },
+    {
+        "id":  6672,
+        "name":  "Kraken Slayer",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6672.png",
+        "totalGold":  3000,
+        "stats":  {
+                      "ad":  45,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  4,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  4,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "AttackSpeed",
+                     "OnHit",
+                     "NonbootsMovement"
+                 ],
+        "passiveDescription":  "Bring It Down: Basic attacks on-hit grant a stack for 3 seconds, up to 2 stacks. At 2 stacks, the next basic attack consumes all stacks to deal 150 + (200-150)/10*(x-1) for 13/150*0.8 + (200*0.8-150*0.8)/10*(x-1) for 13 bonus physical damage on-hit, increased by 0 to 75 by 5, for up to 150*1.75 + (200*1.75-150*1.75)/10*(x-1) for 13/150*0.8*1.75 + (200*0.8*1.75-150*0.8*1.75)/10*(x-1) for 13 bonus physical damage.",
+        "from":  [
+                     6690,
+                     3051,
+                     1043
+                 ]
+    },
+    {
+        "id":  6673,
+        "name":  "Immortal Shieldbow",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6673.png",
+        "totalGold":  3000,
+        "stats":  {
+                      "ad":  55,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  25,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "CriticalStrike"
+                 ],
+        "passiveDescription":  "Lifeline: If you would take damage that would reduce you below 30% of your maximum health, you first gain a shield that absorbs 400 to 700 for 11/400*0.8 to 700*0.8 for 11 damage for 3 seconds.",
+        "from":  [
+                     1037,
+                     6670
+                 ]
+    },
+    {
+        "id":  6676,
+        "name":  "The Collector",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6676.png",
+        "totalGold":  3000,
+        "stats":  {
+                      "ad":  50,
+                      "lethality":  10,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  25,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "CriticalStrike",
+                     "ArmorPenetration"
+                 ],
+        "passiveDescription":  "Death: If you deal post-mitigation damage that would leave a champion below 5% of their maximum health, execute them. | Taxes: Killing a champion grants you an additional 25.",
+        "from":  [
+                     1037,
+                     3134,
+                     1018
+                 ]
+    },
+    {
+        "id":  6692,
+        "name":  "Eclipse",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6692.png",
+        "totalGold":  2900,
+        "stats":  {
+                      "ad":  60,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  15,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "CooldownReduction",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Ever Rising Moon: Damaging basic attacks, abilities, item effects, and summoner spells, as well as the application of crowd control and damage over time effects, generate stacks against enemy champions, up to one per attack or cast per champion. Applying 2 stacks to a champion within a 2 second period deals bonus physical damage to them equal to 6%/4% of target\u0027s maximum health and grants you a shield for 160/80 (+ 40%/20% bonus AD) for 2 seconds.",
+        "from":  [
+                     3133,
+                     1037,
+                     1036
+                 ]
+    },
+    {
+        "id":  6694,
+        "name":  "Serylda\u0027s Grudge",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6694.png",
+        "totalGold":  3000,
+        "stats":  {
+                      "ad":  45,
+                      "lethality":  0,
+                      "armorPenPercent":  35,
+                      "hp":  0,
+                      "abilityHaste":  15,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "CooldownReduction",
+                     "ArmorPenetration",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Bitter Cold: Dealing ability damage to an enemy that is at or below 50% of their maximum health slow them by 30% for 1 second.",
+        "from":  [
+                     3133,
+                     3035
+                 ]
+    },
+    {
+        "id":  6695,
+        "name":  "Serpent\u0027s Fang",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6695.png",
+        "totalGold":  2500,
+        "stats":  {
+                      "ad":  55,
+                      "lethality":  15,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  0,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "ArmorPenetration"
+                 ],
+        "passiveDescription":  "Shield Reaver: Dealing damage to an enemy champion inflicts them with venom for 3 seconds, reducing any shield they gain within the duration by 50%/35%, and if the target was not already afflicted by the venom, reducing all of their active shields by the same amount.",
+        "from":  [
+                     3134,
+                     1037
+                 ]
+    },
+    {
+        "id":  6696,
+        "name":  "Axiom Arc",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6696.png",
+        "totalGold":  2750,
+        "stats":  {
+                      "ad":  55,
+                      "lethality":  18,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  20,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "ArmorPenetration",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Flux: Scoring a takedown against an enemy champion within 3 seconds of damaging them refunds 15% (+ 0.15% per 1 Lethality) of your ultimate ability\u0027s total cooldown.",
+        "from":  [
+                     2020,
+                     3133
+                 ]
+    },
+    {
+        "id":  6697,
+        "name":  "Hubris",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6697.png",
+        "totalGold":  2800,
+        "stats":  {
+                      "ad":  55,
+                      "lethality":  18,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  10,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "Active",
+                     "CooldownReduction",
+                     "ArmorPenetration",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Eminence: Scoring a takedown against an enemy champion within 3 seconds of damaging them generates a permanent stack and grants you 15 (+ 2 per stack) bonus attack damage for 90 seconds.",
+        "from":  [
+                     3134,
+                     3133
+                 ]
+    },
+    {
+        "id":  6698,
+        "name":  "Profane Hydra",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6698.png",
+        "totalGold":  2850,
+        "stats":  {
+                      "ad":  55,
+                      "lethality":  18,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  10,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "Active",
+                     "CooldownReduction",
+                     "ArmorPenetration",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Cleave: Damaging basic attacks deal 40% AD/20% AD physical damage to other enemies in a cr 350 radius centered around the target.",
+        "from":  [
+                     3077,
+                     2020
+                 ]
+    },
+    {
+        "id":  6699,
+        "name":  "Voltaic Cyclosword",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/6699.png",
+        "totalGold":  3000,
+        "stats":  {
+                      "ad":  55,
+                      "lethality":  10,
+                      "armorPenPercent":  0,
+                      "hp":  0,
+                      "abilityHaste":  10,
+                      "armor":  0,
+                      "mr":  0,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Damage",
+                     "Active",
+                     "CooldownReduction",
+                     "ArmorPenetration",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Energized: Moving and basic attacking generates Energize stacks, up to 100. | Galvanize: Energized stack generation is increased by 75% for distance travelled from dash, lunge and blink, as well as while moving in stealth. | Firmament: When fully Energized, your next basic attack deals 100 bonus physical damage on-hit and slow the target by 99%/20% for 0.75 seconds.",
+        "from":  [
+                     2020,
+                     1036,
+                     1036
+                 ]
+    },
+    {
+        "id":  8020,
+        "name":  "Abyssal Mask",
+        "iconUrl":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/item/8020.png",
+        "totalGold":  2650,
+        "stats":  {
+                      "ad":  0,
+                      "lethality":  0,
+                      "armorPenPercent":  0,
+                      "hp":  350,
+                      "abilityHaste":  15,
+                      "armor":  0,
+                      "mr":  45,
+                      "omnivamp":  0,
+                      "moveSpeed":  0,
+                      "critChance":  0,
+                      "tenacity":  0,
+                      "baseHealthRegen":  0,
+                      "attackSpeed":  0,
+                      "lifeSteal":  0,
+                      "moveSpeedPercent":  0,
+                      "healShieldPower":  0
+                  },
+        "tags":  [
+                     "Health",
+                     "SpellBlock",
+                     "CooldownReduction",
+                     "MagicResist",
+                     "AbilityHaste"
+                 ],
+        "passiveDescription":  "Unmake: Enemy champions within 700 units of you become cursed, causing them to receive 12% increased magic damage from all sources.",
+        "from":  [
+                     3067,
+                     1057
+                 ]
+    }
+]

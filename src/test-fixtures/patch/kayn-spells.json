@@ -1,0 +1,48 @@
+[
+  {
+    "slot": "Q",
+    "name": "Reaping Slash",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/KaynQ.png",
+    "cooldowns": [
+      7,
+      6.5,
+      6,
+      5.5,
+      5
+    ]
+  },
+  {
+    "slot": "W",
+    "name": "Blade's Reach",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/KaynW.png",
+    "cooldowns": [
+      13,
+      12,
+      11,
+      10,
+      9
+    ]
+  },
+  {
+    "slot": "E",
+    "name": "Shadow Step",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/KaynE.png",
+    "cooldowns": [
+      21,
+      19,
+      17,
+      15,
+      13
+    ]
+  },
+  {
+    "slot": "R",
+    "name": "Umbral Trespass",
+    "iconUrl": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/spell/KaynR.png",
+    "cooldowns": [
+      120,
+      100,
+      80
+    ]
+  }
+]

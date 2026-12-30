@@ -227,7 +227,7 @@ async function executeSyncPatchData(
     if (!ddItem.gold.purchasable || ddItem.inStore === false) continue;
     if (ddItem.requiredChampion || ddItem.requiredAlly) continue;
 
-    const stats = extractItemStatsFromDDragon(ddItem.description, ddItem.stats);
+    const rawStats = extractItemStatsFromDDragon(ddItem.description, ddItem.stats);
 
     if (
       !isKaynRelevantItem({
@@ -236,13 +236,14 @@ async function executeSyncPatchData(
         totalGold: ddItem.gold.total,
         tags: ddItem.tags,
         into: ddItem.into,
-        stats,
+        stats: rawStats,
       })
     ) {
       continue;
     }
 
     const merakiItem = merakiResult.items?.[rawId];
+    const stats = mergeMerakiItemStats(rawStats, merakiItem);
     const passiveDescription = buildItemPassiveDescription(ddItem, merakiItem);
 
     const fromIds = (ddItem.from ?? [])
@@ -661,6 +662,42 @@ function isKaynRelevantItem(params: {
   }
 
   return false;
+}
+
+function mergeMerakiItemStats(
+  base: ItemStaticData['stats'],
+  merakiItem?: z.infer<typeof MerakiItemsMapSchema>[string]
+): ItemStaticData['stats'] {
+  if (!merakiItem?.stats) return base;
+  const ms = merakiItem.stats;
+  const flatOrZero = (key: string): number => {
+    const val = ms[key]?.flat;
+    return typeof val === 'number' && Number.isFinite(val) && val > 0 ? val : 0;
+  };
+  const pctOrZero = (key: string): number => {
+    const val = ms[key]?.percent;
+    return typeof val === 'number' && Number.isFinite(val) && val > 0 ? val : 0;
+  };
+
+  return {
+    ...base,
+    ad: base.ad || flatOrZero('attackDamage'),
+    lethality: base.lethality || flatOrZero('lethality'),
+    armorPenPercent: base.armorPenPercent || pctOrZero('armorPenetration'),
+    hp: base.hp || flatOrZero('health'),
+    abilityHaste: base.abilityHaste || flatOrZero('abilityHaste'),
+    armor: base.armor || flatOrZero('armor'),
+    mr: base.mr || flatOrZero('magicResistance'),
+    omnivamp: base.omnivamp || pctOrZero('omnivamp'),
+    moveSpeed: base.moveSpeed || flatOrZero('movespeed'),
+    critChance: base.critChance || pctOrZero('criticalStrikeChance'),
+    tenacity: base.tenacity || pctOrZero('tenacity'),
+    baseHealthRegen: base.baseHealthRegen || pctOrZero('healthRegen'),
+    attackSpeed: base.attackSpeed || pctOrZero('attackSpeed'),
+    lifeSteal: base.lifeSteal || pctOrZero('lifesteal'),
+    moveSpeedPercent: base.moveSpeedPercent || pctOrZero('movespeed'),
+    healShieldPower: base.healShieldPower || pctOrZero('healAndShieldPower'),
+  };
 }
 
 function buildItemPassiveDescription(
