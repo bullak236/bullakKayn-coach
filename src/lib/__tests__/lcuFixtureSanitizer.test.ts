@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  createLcuSanitizerState,
   formatFieldPresenceMarkdown,
   inspectLcuFieldPresence,
   sanitizeLcuPayload,
@@ -8,11 +9,19 @@ import {
 describe('lcuFixtureSanitizer', () => {
   const sampleSummoner = {
     accountId: 99887766,
+    currentAccountId: 99887766,
+    originalAccountId: 99887766,
+    encryptedAccountId: 'enc-acc-1',
     summonerId: 11223344,
+    encryptedSummonerId: 'enc-sum-1',
     puuid: 'real-puuid-secret-12345',
+    currentPuuid: 'real-puuid-secret-12345',
     gameName: 'MirkoReal',
     tagLine: 'LAS',
     displayName: 'MirkoReal',
+    internalName: 'mirkoreal',
+    riotId: 'MirkoReal#LAS',
+    profileUri: '/lol-match-history/v1/products/lol/real-puuid-secret-12345/matches',
   };
 
   const sampleMatchList = {
@@ -31,10 +40,12 @@ describe('lcuFixtureSanitizer', () => {
               participantId: 1,
               player: {
                 accountId: 99887766,
+                currentAccountId: 99887766,
                 summonerId: 11223344,
                 summonerName: 'MirkoReal',
                 gameName: 'MirkoReal',
                 tagLine: 'LAS',
+                matchHistoryUri: '/v1/stats/player_history/LA2/99887766',
               },
             },
           ],
@@ -55,20 +66,25 @@ describe('lcuFixtureSanitizer', () => {
         participantId: 1,
         player: {
           accountId: 99887766,
+          currentAccountId: 99887766,
           summonerId: 11223344,
           summonerName: 'MirkoReal',
           gameName: 'MirkoReal',
           tagLine: 'LAS',
+          matchHistoryUri: '/v1/stats/player_history/LA2/99887766',
         },
       },
       {
         participantId: 2,
         player: {
           accountId: 55443322,
+          currentAccountId: 55443322,
           summonerId: 66778899,
+          puuid: 'other-puuid-999',
           summonerName: 'EnemyOne',
           riotIdGameName: 'EnemyOne',
-          riotIdTagline: 'LA2',
+          riotIdTagline: 'LAS',
+          matchHistoryUri: '/v1/stats/player_history/LA2/55443322',
         },
       },
     ],
@@ -126,33 +142,70 @@ describe('lcuFixtureSanitizer', () => {
     ],
   };
 
-  it('deterministically anonymizes Riot IDs, puuids, summonerIds, accountIds and player names across payloads', () => {
-    const state = {
-      summonerIds: new Map<string, number>(),
-      accountIds: new Map<string, number>(),
-      puuids: new Map<string, string>(),
-      names: new Map<string, string>(),
-    };
+  it('deterministically anonymizes all IDs, names, tags, currentAccountId, matchHistoryUri and URLs with zero leakage', () => {
+    const state = createLcuSanitizerState();
 
     const cleanSummoner = sanitizeLcuPayload(sampleSummoner, state) as typeof sampleSummoner;
+    const cleanMatchList = sanitizeLcuPayload(sampleMatchList, state) as typeof sampleMatchList;
     const cleanGame = sanitizeLcuPayload(sampleGameDetail, state) as typeof sampleGameDetail;
+    const cleanTimeline = sanitizeLcuPayload(sampleTimeline, state) as typeof sampleTimeline;
 
-    expect(cleanSummoner.gameName).not.toBe('MirkoReal');
-    expect(cleanSummoner.tagLine).not.toBe('LAS');
-    expect(cleanSummoner.puuid).not.toBe('real-puuid-secret-12345');
-    expect(cleanSummoner.summonerId).not.toBe(11223344);
-    expect(cleanSummoner.accountId).not.toBe(99887766);
-
-    // Deterministic across payloads so player matching still works in sanitized fixtures
+    // Deterministic cross-field and cross-payload linking
+    expect(cleanSummoner.accountId).toBe(cleanSummoner.currentAccountId);
+    expect(cleanSummoner.accountId).toBe(cleanSummoner.originalAccountId);
+    expect(cleanSummoner.accountId).toBe(900001);
     expect(cleanGame.participantIdentities[0]?.player.summonerId).toBe(
       cleanSummoner.summonerId
     );
     expect(cleanGame.participantIdentities[0]?.player.accountId).toBe(
       cleanSummoner.accountId
     );
-    expect(cleanGame.participantIdentities[1]?.player.summonerName).not.toBe('EnemyOne');
-    expect(cleanGame.participantIdentities[1]?.player.riotIdGameName).not.toBe('EnemyOne');
-    expect(cleanGame.participantIdentities[1]?.player.riotIdTagline).not.toBe('LA2');
+    expect(cleanGame.participantIdentities[0]?.player.currentAccountId).toBe(
+      cleanSummoner.accountId
+    );
+    expect(cleanGame.participantIdentities[0]?.player.matchHistoryUri).toBe(
+      `/v1/stats/player_history/LA2/${cleanSummoner.accountId}`
+    );
+    expect(cleanMatchList.games.games[0]?.participantIdentities[0]?.player.matchHistoryUri).toBe(
+      `/v1/stats/player_history/LA2/${cleanSummoner.accountId}`
+    );
+    expect(cleanSummoner.riotId).toBe(`${cleanSummoner.gameName}#ANON`);
+    expect(cleanSummoner.profileUri).toBe(
+      `/lol-match-history/v1/products/lol/${cleanSummoner.puuid}/matches`
+    );
+
+    // Exhaustive zero-leak check across the full serialized output of all 4 payloads
+    const serialized = JSON.stringify({
+      cleanSummoner,
+      cleanMatchList,
+      cleanGame,
+      cleanTimeline,
+    });
+
+    const forbiddenValues = [
+      '99887766',
+      '55443322',
+      '11223344',
+      '66778899',
+      'real-puuid-secret-12345',
+      'other-puuid-999',
+      'enc-acc-1',
+      'enc-sum-1',
+      'MirkoReal',
+      'mirkoreal',
+      'EnemyOne',
+      'LAS',
+    ];
+
+    for (const secret of forbiddenValues) {
+      expect(
+        serialized,
+        `Original PII value "${secret}" leaked in sanitized output`
+      ).not.toContain(secret);
+    }
+
+    // Tag fields must never retain LA2
+    expect(cleanGame.participantIdentities[1]?.player.riotIdTagline).toBe('ANON');
   });
 
   it('reports games count, single-game warning, and real field presence table', () => {

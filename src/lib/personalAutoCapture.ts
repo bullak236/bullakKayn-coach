@@ -1,6 +1,7 @@
 import { defaultLcuAdapter } from '@/lib/lcuAdapter';
 import { getLcuWatcher } from '@/lib/lcuWatcher';
 import { syncPatchData } from '@/lib/patchSync';
+import type { PersonalCoachSettings } from '@/lib/personalCoachSchemas';
 import {
   readPersonalCoachSettings,
   saveRawAndUpsertMatches,
@@ -9,12 +10,35 @@ import { fetchPersonalMatchesFromLcu } from '@/lib/personalMatchIngest';
 
 const RETRY_DELAYS_MS = [5_000, 15_000, 30_000] as const;
 
-let activeRetryTimers: ReturnType<typeof setTimeout>[] = [];
-let initialized = false;
+interface AutoCaptureGlobalState {
+  initialized: boolean;
+  activeRetryTimers: ReturnType<typeof setTimeout>[];
+}
+
+declare global {
+  var __kaynAutoCaptureState: AutoCaptureGlobalState | undefined;
+}
+
+function getAutoCaptureState(): AutoCaptureGlobalState {
+  if (!globalThis.__kaynAutoCaptureState) {
+    globalThis.__kaynAutoCaptureState = {
+      initialized: false,
+      activeRetryTimers: [],
+    };
+  }
+  return globalThis.__kaynAutoCaptureState;
+}
 
 function clearRetryTimers() {
-  for (const t of activeRetryTimers) clearTimeout(t);
-  activeRetryTimers = [];
+  const state = getAutoCaptureState();
+  for (const t of state.activeRetryTimers) clearTimeout(t);
+  state.activeRetryTimers = [];
+}
+
+export function resetAutoCaptureStateForTests(): void {
+  clearRetryTimers();
+  const state = getAutoCaptureState();
+  state.initialized = false;
 }
 
 async function runSingleLcuCaptureAttempt(): Promise<number> {
@@ -33,6 +57,7 @@ async function runSingleLcuCaptureAttempt(): Promise<number> {
 
 export function schedulePostGameCaptureRetries(): void {
   clearRetryTimers();
+  const state = getAutoCaptureState();
   for (const delay of RETRY_DELAYS_MS) {
     const timer = setTimeout(() => {
       void runSingleLcuCaptureAttempt()
@@ -43,7 +68,7 @@ export function schedulePostGameCaptureRetries(): void {
         })
         .catch(() => undefined);
     }, delay);
-    activeRetryTimers.push(timer);
+    state.activeRetryTimers.push(timer);
   }
 }
 
@@ -57,12 +82,38 @@ export function applyAutoCaptureServerMode(enabled: boolean): void {
   }
 }
 
-export async function ensureAutoCaptureInitialized(): Promise<void> {
-  if (initialized) return;
-  initialized = true;
-  const settings = await readPersonalCoachSettings();
-  if (settings.autoCaptureEnabled) {
-    applyAutoCaptureServerMode(true);
-    void runSingleLcuCaptureAttempt().catch(() => undefined);
+export interface AutoCaptureInitDeps {
+  readSettings?: () => Promise<PersonalCoachSettings>;
+  setServerKeepAlive?: (
+    enabled: boolean,
+    onPostGameTransition?: (phase: string) => void
+  ) => void;
+  runInitialSync?: () => Promise<number>;
+}
+
+export async function ensureAutoCaptureInitialized(
+  deps: AutoCaptureInitDeps = {}
+): Promise<void> {
+  const state = getAutoCaptureState();
+  if (state.initialized) return;
+  state.initialized = true;
+
+  const readSettings = deps.readSettings ?? (() => readPersonalCoachSettings());
+  const settings = await readSettings();
+  if (!settings.autoCaptureEnabled) {
+    return;
   }
+
+  console.info('[auto-capture] Captura automatica activa al iniciar servidor');
+
+  if (deps.setServerKeepAlive) {
+    deps.setServerKeepAlive(true, () => {
+      schedulePostGameCaptureRetries();
+    });
+  } else {
+    applyAutoCaptureServerMode(true);
+  }
+
+  const runInitialSync = deps.runInitialSync ?? runSingleLcuCaptureAttempt;
+  void runInitialSync().catch(() => undefined);
 }

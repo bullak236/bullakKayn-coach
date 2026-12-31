@@ -1,6 +1,7 @@
 export interface LcuSanitizerState {
   summonerIds: Map<string, number>;
   accountIds: Map<string, number>;
+  encryptedIds: Map<string, string>;
   puuids: Map<string, string>;
   names: Map<string, string>;
 }
@@ -9,6 +10,7 @@ export function createLcuSanitizerState(): LcuSanitizerState {
   return {
     summonerIds: new Map(),
     accountIds: new Map(),
+    encryptedIds: new Map(),
     puuids: new Map(),
     names: new Map(),
   };
@@ -20,21 +22,66 @@ const NAME_KEYS = new Set([
   'summonerName',
   'internalName',
   'riotIdGameName',
+  'playerName',
+  'fullName',
 ]);
 
-const TAG_KEYS = new Set(['tagLine', 'riotIdTagline']);
+const TAG_KEYS = new Set(['tagLine', 'riotIdTagline', 'riotIdTagLine']);
 
-const PUUID_KEYS = new Set(['puuid']);
-const SUMMONER_ID_KEYS = new Set(['summonerId']);
-const ACCOUNT_ID_KEYS = new Set(['accountId']);
+const RIOT_ID_COMPOSITE_KEYS = new Set(['riotId']);
 
-function mapId(map: Map<string, number>, raw: unknown, baseOffset: number): number | unknown {
+const PUUID_KEYS = new Set([
+  'puuid',
+  'currentPuuid',
+  'encryptedPuuid',
+  'ownerPuuid',
+]);
+
+const SUMMONER_ID_KEYS = new Set(['summonerId', 'encryptedSummonerId']);
+
+const ACCOUNT_ID_KEYS = new Set([
+  'accountId',
+  'currentAccountId',
+  'originalAccountId',
+  'encryptedAccountId',
+]);
+
+const URI_KEYS = new Set(['matchHistoryUri', 'profileUri', 'uri', 'url']);
+
+const PLAYER_HISTORY_URI_REGEX = /(\/player_history\/[^/]+\/)(\d+)/gi;
+const LOL_PUUID_URI_REGEX = /(\/lol\/)([^/?#]+)(\/matches\b)/gi;
+
+function isNumericLike(raw: unknown): boolean {
+  if (typeof raw === 'number' && Number.isFinite(raw)) return true;
+  if (typeof raw === 'string' && /^\d+$/.test(raw.trim())) return true;
+  return false;
+}
+
+function mapNumericId(
+  map: Map<string, number>,
+  raw: unknown,
+  baseOffset: number
+): number | unknown {
   if (typeof raw !== 'number' && typeof raw !== 'string') return raw;
-  const key = String(raw);
+  const key = String(raw).trim();
   if (!key || key === '0') return raw;
   const existing = map.get(key);
   if (existing !== undefined) return existing;
   const next = baseOffset + map.size + 1;
+  map.set(key, next);
+  return next;
+}
+
+function mapEncryptedId(
+  map: Map<string, string>,
+  raw: unknown,
+  prefix: string
+): string | unknown {
+  if (typeof raw !== 'string' || !raw.trim()) return raw;
+  const key = raw.trim();
+  const existing = map.get(key);
+  if (existing !== undefined) return existing;
+  const next = `${prefix}-${String(map.size + 1).padStart(4, '0')}`;
   map.set(key, next);
   return next;
 }
@@ -58,16 +105,49 @@ function mapName(map: Map<string, string>, raw: unknown): string | unknown {
   return next;
 }
 
-/**
- * Recursively anonymizes LCU responses deterministically so player linking
- * (`summonerId`, `accountId`, `puuid`) remains testable without leaking PII.
- */
-export function sanitizeLcuPayload(
-  input: unknown,
-  state: LcuSanitizerState = createLcuSanitizerState()
-): unknown {
+function mapRiotIdComposite(
+  state: LcuSanitizerState,
+  raw: unknown
+): string | unknown {
+  if (typeof raw !== 'string' || !raw.trim()) return raw;
+  const hashIdx = raw.lastIndexOf('#');
+  if (hashIdx === -1) return mapName(state.names, raw);
+  const namePart = raw.slice(0, hashIdx);
+  const anonName = mapName(state.names, namePart);
+  return `${String(anonName)}#ANON`;
+}
+
+function sanitizeUriString(raw: string, state: LcuSanitizerState): string {
+  const knownMappedAccounts = new Set(Array.from(state.accountIds.values(), String));
+  let out = raw.replace(
+    PLAYER_HISTORY_URI_REGEX,
+    (_full, prefix: string, accountId: string) => {
+      if (knownMappedAccounts.has(accountId)) {
+        return `${prefix}${accountId}`;
+      }
+      const mapped = mapNumericId(state.accountIds, accountId, 900_000);
+      return `${prefix}${String(mapped)}`;
+    }
+  );
+
+  out = out.replace(
+    LOL_PUUID_URI_REGEX,
+    (_full, prefix: string, puuid: string, suffix: string) => {
+      if (puuid.startsWith('anon-puuid-')) return `${prefix}${puuid}${suffix}`;
+      const mapped = mapPuuid(state.puuids, puuid);
+      return `${prefix}${String(mapped)}${suffix}`;
+    }
+  );
+
+  return out;
+}
+
+function sanitizePassOne(input: unknown, state: LcuSanitizerState): unknown {
+  if (typeof input === 'string') {
+    return sanitizeUriString(input, state);
+  }
   if (Array.isArray(input)) {
-    return input.map((item) => sanitizeLcuPayload(item, state));
+    return input.map((item) => sanitizePassOne(item, state));
   }
   if (!input || typeof input !== 'object') {
     return input;
@@ -76,20 +156,97 @@ export function sanitizeLcuPayload(
   const out: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(input as Record<string, unknown>)) {
     if (SUMMONER_ID_KEYS.has(key)) {
-      out[key] = mapId(state.summonerIds, value, 800_000);
+      out[key] = isNumericLike(value)
+        ? mapNumericId(state.summonerIds, value, 800_000)
+        : mapEncryptedId(state.encryptedIds, value, 'anon-sum');
     } else if (ACCOUNT_ID_KEYS.has(key)) {
-      out[key] = mapId(state.accountIds, value, 900_000);
+      out[key] = isNumericLike(value)
+        ? mapNumericId(state.accountIds, value, 900_000)
+        : mapEncryptedId(state.encryptedIds, value, 'anon-acc');
     } else if (PUUID_KEYS.has(key)) {
       out[key] = mapPuuid(state.puuids, value);
+    } else if (RIOT_ID_COMPOSITE_KEYS.has(key)) {
+      out[key] = mapRiotIdComposite(state, value);
     } else if (NAME_KEYS.has(key)) {
       out[key] = mapName(state.names, value);
     } else if (TAG_KEYS.has(key)) {
       out[key] = typeof value === 'string' && value.trim() ? 'ANON' : value;
+    } else if (URI_KEYS.has(key) && typeof value === 'string') {
+      out[key] = sanitizeUriString(value, state);
     } else {
-      out[key] = sanitizeLcuPayload(value, state);
+      out[key] = sanitizePassOne(value, state);
     }
   }
   return out;
+}
+
+function escapeRegExp(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function scrubResidualPii(input: unknown, state: LcuSanitizerState): unknown {
+  if (Array.isArray(input)) {
+    return input.map((item) => scrubResidualPii(item, state));
+  }
+  if (input && typeof input === 'object') {
+    const out: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(input as Record<string, unknown>)) {
+      out[key] = scrubResidualPii(value, state);
+    }
+    return out;
+  }
+  if (typeof input !== 'string' || !input) {
+    return input;
+  }
+
+  let text = input;
+
+  // Replace known puuids and encrypted IDs anywhere inside arbitrary strings
+  for (const [orig, replacement] of state.puuids.entries()) {
+    if (orig && text.includes(orig)) {
+      text = text.split(orig).join(replacement);
+    }
+  }
+  for (const [orig, replacement] of state.encryptedIds.entries()) {
+    if (orig && text.includes(orig)) {
+      text = text.split(orig).join(replacement);
+    }
+  }
+
+  // Replace numeric accountIds / summonerIds using digit boundaries so timestamps/gameId stay intact
+  for (const [orig, replacement] of state.accountIds.entries()) {
+    const rx = new RegExp(`(?<!\\d)${escapeRegExp(orig)}(?!\\d)`, 'g');
+    text = text.replace(rx, String(replacement));
+  }
+  for (const [orig, replacement] of state.summonerIds.entries()) {
+    const rx = new RegExp(`(?<!\\d)${escapeRegExp(orig)}(?!\\d)`, 'g');
+    text = text.replace(rx, String(replacement));
+  }
+
+  // Replace known player names (case-insensitive, longest first to avoid partial collisions)
+  const sortedNames = Array.from(state.names.entries()).sort(
+    (a, b) => b[0].length - a[0].length
+  );
+  for (const [lowerOrig, replacement] of sortedNames) {
+    if (lowerOrig.length < 2) continue;
+    const rx = new RegExp(escapeRegExp(lowerOrig), 'gi');
+    text = text.replace(rx, replacement);
+  }
+
+  return text;
+}
+
+/**
+ * Recursively anonymizes LCU responses deterministically in two passes so player
+ * linking (`summonerId`, `accountId`, `currentAccountId`, `puuid`, `matchHistoryUri`)
+ * remains testable while guaranteeing zero residual PII leakage across fields/URLs.
+ */
+export function sanitizeLcuPayload(
+  input: unknown,
+  state: LcuSanitizerState = createLcuSanitizerState()
+): unknown {
+  const passOne = sanitizePassOne(input, state);
+  return scrubResidualPii(passOne, state);
 }
 
 export interface LcuFieldPresenceRow {
