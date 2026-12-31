@@ -286,4 +286,124 @@ describe('personalCoachEngine', () => {
     expect(diag.recommenderAudit.matchedFormGames).toBe(2);
     expect(diag.recommenderAudit.divergedFormGames).toBe(1);
   });
+
+  it('marks LCU-missing metrics as REQUIRES_RIOT_API and prevents routine/leaks from picking unevaluable focuses', async () => {
+    const benchmarks = await loadCoachBenchmarks();
+    const lcuOnlyMatches = Array.from({ length: 10 }, (_, idx) =>
+      makeMatch({
+        gameId: 900 + idx,
+        sources: ['LCU'],
+        transform: null,
+        timeline: {
+          frames: [
+            { minute: 10, timestampSec: 600, gold: 3100, currentGold: 500, xp: 4000, level: 7, minionsKilled: 6, jungleMinionsKilled: 52, x: 5000, y: 5000, enemyJgGold: 3000, enemyJgXp: 3900, enemyJgCs: 50 },
+          ],
+          itemEvents: [],
+          skillEvents: [],
+          deaths: [],
+          kills: [],
+          objectives: [],
+          transformMinuteSec: null,
+        },
+      })
+    );
+
+    // Even if an existing routine previously pointed to firstItemMin/firstBackMin, replace unevaluable focuses
+    const staleRoutine: RoutinePlan = {
+      schemaVersion: 1,
+      updatedAt: '2026-12-30T00:00:00.000Z',
+      primary: {
+        metric: 'firstItemMin',
+        label: 'Minuto del 1.º ítem',
+        description: 'Cerrar primer core',
+        recentResults: [],
+        masteredCount: 0,
+      },
+      secondaries: [
+        {
+          metric: 'firstBackMin',
+          label: 'Minuto del primer back',
+          description: 'Recall ideal',
+          recentResults: [],
+          masteredCount: 0,
+        },
+        {
+          metric: 'deaths',
+          label: 'Muertes totales',
+          description: 'Reducir muertes',
+          recentResults: [],
+          masteredCount: 0,
+        },
+      ],
+      history: [],
+    };
+
+    const diag = buildPersonalCoachDiagnosis({
+      matches: lcuOnlyMatches,
+      benchmarks,
+      completedItemIds: new Set([6699, 6692, 3036]),
+      queueFilter: 'SOLOQ',
+      patchFilter: null,
+      championNamesById: new Map([[64, 'Lee Sin']]),
+      matchupNotes: {},
+      existingRoutine: staleRoutine,
+      tiltAlertEnabled: false,
+      tiltLossStreakThreshold: 3,
+    });
+
+    const itemAvail = diag.metricsAvailability.find((m) => m.key === 'itemTimings');
+    const skillAvail = diag.metricsAvailability.find((m) => m.key === 'skillOrder1To4');
+    const transformAvail = diag.metricsAvailability.find((m) => m.key === 'transformTiming');
+    expect(itemAvail?.status).toBe('REQUIRES_RIOT_API');
+    expect(itemAvail?.valueSummary.toLowerCase()).toContain('requiere riot api');
+    expect(skillAvail?.status).toBe('REQUIRES_RIOT_API');
+    expect(transformAvail?.status).toBe('REQUIRES_RIOT_API');
+
+    const activeRoutineKeys = [
+      diag.routine.primary.metric,
+      diag.routine.secondaries[0].metric,
+      diag.routine.secondaries[1].metric,
+    ];
+    expect(activeRoutineKeys).not.toContain('firstItemMin');
+    expect(activeRoutineKeys).not.toContain('firstBackMin');
+    expect(diag.lpLeaks.map((l) => l.metric)).not.toContain('firstItemMin');
+    expect(diag.lpLeaks.map((l) => l.metric)).not.toContain('firstBackMin');
+
+    // When Riot API timeline events exist, availability flips to AVAILABLE
+    const withRiotTimeline = [
+      makeMatch({
+        gameId: 999,
+        sources: ['RIOT_API'],
+        timeline: {
+          frames: [],
+          itemEvents: [{ timestampSec: 600, type: 'ITEM_PURCHASED', itemId: 6699, beforeId: null, afterId: null }],
+          skillEvents: [
+            { timestampSec: 55, skillSlot: 'Q', level: 1 },
+            { timestampSec: 110, skillSlot: 'E', level: 2 },
+            { timestampSec: 145, skillSlot: 'Q', level: 3 },
+            { timestampSec: 185, skillSlot: 'W', level: 4 },
+          ],
+          deaths: [],
+          kills: [],
+          objectives: [],
+          transformMinuteSec: 720,
+        },
+      }),
+    ];
+    const riotDiag = buildPersonalCoachDiagnosis({
+      matches: withRiotTimeline,
+      benchmarks,
+      completedItemIds: new Set([6699]),
+      queueFilter: 'SOLOQ',
+      patchFilter: null,
+      championNamesById: new Map([[64, 'Lee Sin']]),
+      matchupNotes: {},
+      existingRoutine: null,
+      tiltAlertEnabled: false,
+      tiltLossStreakThreshold: 3,
+    });
+    expect(riotDiag.metricsAvailability.find((m) => m.key === 'itemTimings')?.status).toBe('AVAILABLE');
+    expect(riotDiag.metricsAvailability.find((m) => m.key === 'skillOrder1To4')?.status).toBe('AVAILABLE');
+    expect(riotDiag.metricsAvailability.find((m) => m.key === 'transformTiming')?.status).toBe('AVAILABLE');
+  });
 });

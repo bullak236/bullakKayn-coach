@@ -97,6 +97,14 @@ export interface SessionTiltAlert {
   message: string | null;
 }
 
+export interface MetricAvailabilityEntry {
+  key: 'itemTimings' | 'skillOrder1To4' | 'transformTiming';
+  label: string;
+  status: 'AVAILABLE' | 'REQUIRES_RIOT_API';
+  valueSummary: string;
+  note: string;
+}
+
 export interface PersonalCoachDiagnosis {
   queueFilter: QueueBucket | 'ALL';
   patchFilter: string | null;
@@ -104,6 +112,7 @@ export interface PersonalCoachDiagnosis {
   comparableMatchCount: number;
   lpLeaksStatus: 'READY' | 'INSUFFICIENT_DATA';
   lpLeaks: LpLeakDiagnosis[];
+  metricsAvailability: MetricAvailabilityEntry[];
   contextMetrics: {
     avgKda: number | null;
     avgDamagePerMin: number | null;
@@ -482,15 +491,39 @@ function makeDefaultFocus(metric: FocusMetricKey): RoutineFocusState {
   };
 }
 
+const RIOT_API_TIMELINE_METRICS: ReadonlySet<FocusMetricKey> = new Set([
+  'firstItemMin',
+  'firstBackMin',
+]);
+
+const DEFAULT_LCU_EVALUABLE_FALLBACKS: readonly FocusMetricKey[] = [
+  'deaths',
+  'csPerMin',
+  'controlWardsBought',
+  'wardsKilled',
+  'killParticipation',
+  'deathsPre10',
+  'deathsPreObjective',
+  'jungleCsAt10',
+  'goldDiffAt10',
+  'xpDiffAt10',
+];
+
 export function createDefaultRoutinePlan(
-  candidates: ReadonlyArray<{ metric: FocusMetricKey; label: string; description: string }> = []
+  candidates: ReadonlyArray<{ metric: FocusMetricKey; label: string; description: string }> = [],
+  evaluableMetrics?: ReadonlySet<FocusMetricKey>
 ): RoutinePlan {
-  const fallbackKeys: FocusMetricKey[] = ['deaths', 'csPerMin', 'controlWardsBought'];
+  const isAllowed = (k: FocusMetricKey) =>
+    evaluableMetrics ? evaluableMetrics.has(k) : !RIOT_API_TIMELINE_METRICS.has(k);
+
   const picked: FocusMetricKey[] = [];
   for (const c of candidates) {
-    if (!picked.includes(c.metric)) picked.push(c.metric);
+    if (isAllowed(c.metric) && !picked.includes(c.metric)) picked.push(c.metric);
   }
-  for (const fk of fallbackKeys) {
+  for (const fk of DEFAULT_LCU_EVALUABLE_FALLBACKS) {
+    if (isAllowed(fk) && !picked.includes(fk)) picked.push(fk);
+  }
+  for (const fk of DEFAULT_LCU_EVALUABLE_FALLBACKS) {
     if (!picked.includes(fk)) picked.push(fk);
   }
   return {
@@ -504,12 +537,16 @@ export function createDefaultRoutinePlan(
 
 /**
  * Evaluates mastery (7 of the last 10 evaluable games) and rotates mastered
- * focuses automatically to the next candidate LP leak.
+ * or unevaluable focuses automatically to the next evaluable candidate LP leak.
  */
 export function evaluateAndRotateRoutine(
   plan: RoutinePlan,
-  nextCandidates: ReadonlyArray<{ metric: FocusMetricKey; label: string; description: string }>
+  nextCandidates: ReadonlyArray<{ metric: FocusMetricKey; label: string; description: string }>,
+  evaluableMetrics?: ReadonlySet<FocusMetricKey>
 ): RoutinePlan {
+  const isAllowed = (k: FocusMetricKey) =>
+    evaluableMetrics ? evaluableMetrics.has(k) : !RIOT_API_TIMELINE_METRICS.has(k);
+
   const isMastered = (focus: RoutineFocusState) => {
     const evaluable = focus.recentResults.filter((r) => r !== 'NO_DATA').slice(-10);
     const metCount = evaluable.filter((r) => r === 'MET').length;
@@ -522,14 +559,22 @@ export function evaluateAndRotateRoutine(
     plan.secondaries[1].metric,
   ]);
   const history = [...plan.history];
-  const queue = nextCandidates.filter((c) => !activeMetrics.has(c.metric));
-  const pullNext = (fallbackKey: FocusMetricKey): RoutineFocusState => {
+  const queue = nextCandidates.filter(
+    (c) => isAllowed(c.metric) && !activeMetrics.has(c.metric)
+  );
+  const pullNext = (preferredFallbacks: readonly FocusMetricKey[]): RoutineFocusState => {
     const hit = queue.shift();
     if (hit) {
       activeMetrics.add(hit.metric);
       return makeDefaultFocus(hit.metric);
     }
-    return makeDefaultFocus(fallbackKey);
+    for (const fk of [...preferredFallbacks, ...DEFAULT_LCU_EVALUABLE_FALLBACKS]) {
+      if (isAllowed(fk) && !activeMetrics.has(fk)) {
+        activeMetrics.add(fk);
+        return makeDefaultFocus(fk);
+      }
+    }
+    return makeDefaultFocus('deaths');
   };
 
   let primary = plan.primary;
@@ -537,35 +582,51 @@ export function evaluateAndRotateRoutine(
   let sec1 = plan.secondaries[1];
   let rotated = false;
 
-  if (isMastered(primary)) {
-    history.push({
-      metric: primary.metric,
-      label: primary.label,
-      masteredAt: new Date().toISOString(),
-    });
+  if (isMastered(primary) || !isAllowed(primary.metric)) {
+    if (isMastered(primary)) {
+      history.push({
+        metric: primary.metric,
+        label: primary.label,
+        masteredAt: new Date().toISOString(),
+      });
+    }
+    activeMetrics.delete(primary.metric);
     primary = sec0;
     sec0 = sec1;
-    sec1 = pullNext('wardsKilled');
+    sec1 = pullNext(['wardsKilled', 'controlWardsBought', 'csPerMin']);
     rotated = true;
   }
 
-  if (isMastered(sec0)) {
-    history.push({
-      metric: sec0.metric,
-      label: sec0.label,
-      masteredAt: new Date().toISOString(),
-    });
-    sec0 = pullNext('firstItemMin');
+  if (isMastered(sec0) || !isAllowed(sec0.metric)) {
+    if (isMastered(sec0)) {
+      history.push({
+        metric: sec0.metric,
+        label: sec0.label,
+        masteredAt: new Date().toISOString(),
+      });
+    }
+    activeMetrics.delete(sec0.metric);
+    sec0 = pullNext(['killParticipation', 'deathsPre10', 'csPerMin']);
     rotated = true;
   }
 
-  if (isMastered(sec1)) {
-    history.push({
-      metric: sec1.metric,
-      label: sec1.label,
-      masteredAt: new Date().toISOString(),
-    });
-    sec1 = pullNext('killParticipation');
+  if (isMastered(sec1) || !isAllowed(sec1.metric)) {
+    if (isMastered(sec1)) {
+      history.push({
+        metric: sec1.metric,
+        label: sec1.label,
+        masteredAt: new Date().toISOString(),
+      });
+    }
+    activeMetrics.delete(sec1.metric);
+    sec1 = pullNext(['controlWardsBought', 'wardsKilled', 'deaths']);
+    rotated = true;
+  }
+
+  // Final safety check in case primary became unevaluable after promotion from sec0/sec1
+  if (!isAllowed(primary.metric)) {
+    activeMetrics.delete(primary.metric);
+    primary = pullNext(['deaths', 'csPerMin', 'controlWardsBought']);
     rotated = true;
   }
 
@@ -614,6 +675,74 @@ export function buildPersonalCoachDiagnosis(params: {
   const metricsList = filtered.map((m) =>
     extractMatchMetrics(m, params.completedItemIds)
   );
+
+  // Determine which metrics are actually evaluable from the current sample
+  const itemTimingCount = metricsList.filter(
+    (m) => m.firstItemMin !== null || m.firstBackMin !== null
+  ).length;
+  const skillOrderCount = metricsList.filter(
+    (m) => m.skillOrder1To4.length > 0
+  ).length;
+  const transformTimingCount = metricsList.filter(
+    (m) => m.transformMin !== null
+  ).length;
+
+  const avgFirstItem = median(
+    metricsList.map((m) => m.firstItemMin).filter((v): v is number => v !== null)
+  );
+  const avgTransform = median(
+    metricsList.map((m) => m.transformMin).filter((v): v is number => v !== null)
+  );
+
+  const metricsAvailability: MetricAvailabilityEntry[] = [
+    {
+      key: 'itemTimings',
+      label: 'Compras de ítems y primer back',
+      status: itemTimingCount > 0 ? 'AVAILABLE' : 'REQUIRES_RIOT_API',
+      valueSummary:
+        itemTimingCount > 0
+          ? `Disponible (${itemTimingCount}/${filtered.length} partidas${avgFirstItem !== null ? ` · 1.º ítem med. ${round2(avgFirstItem)}m` : ''})`
+          : 'No disponible — requiere Riot API',
+      note: 'El timeline local del LCU no incluye eventos ITEM_PURCHASED ni ITEM_UNDO.',
+    },
+    {
+      key: 'skillOrder1To4',
+      label: 'Subida de habilidades (niveles 1–4)',
+      status: skillOrderCount > 0 ? 'AVAILABLE' : 'REQUIRES_RIOT_API',
+      valueSummary:
+        skillOrderCount > 0
+          ? `Disponible (${skillOrderCount}/${filtered.length} partidas)`
+          : 'No disponible — requiere Riot API',
+      note: 'El timeline local del LCU no incluye eventos SKILL_LEVEL_UP.',
+    },
+    {
+      key: 'transformTiming',
+      label: 'Minuto de transformación',
+      status: transformTimingCount > 0 ? 'AVAILABLE' : 'REQUIRES_RIOT_API',
+      valueSummary:
+        transformTimingCount > 0
+          ? `Disponible (${transformTimingCount}/${filtered.length} partidas${avgTransform !== null ? ` · med. ${round2(avgTransform)}m` : ''})`
+          : 'No disponible — requiere Riot API',
+      note: 'El LCU no incluye championTransform ni evento de transformación en timeline.',
+    },
+  ];
+
+  const evaluableMetrics = new Set<FocusMetricKey>();
+  if (filtered.length === 0) {
+    for (const key of DEFAULT_LCU_EVALUABLE_FALLBACKS) {
+      evaluableMetrics.add(key);
+    }
+  } else {
+    for (const key of Object.keys(METRIC_META) as FocusMetricKey[]) {
+      const hasData = metricsList.some((m) => getMetricValue(m, key) !== null);
+      if (hasData) evaluableMetrics.add(key);
+    }
+    if (evaluableMetrics.size < 3) {
+      for (const key of DEFAULT_LCU_EVALUABLE_FALLBACKS) {
+        evaluableMetrics.add(key);
+      }
+    }
+  }
 
   // Context averages (never generate LP leaks)
   const kdaVals = metricsList.map((m) => m.kda).filter((v): v is number => v !== null);
@@ -682,24 +811,23 @@ export function buildPersonalCoachDiagnosis(params: {
     lpLeaks.sort((a, b) => b.normalizedGap - a.normalizedGap);
   }
 
-  // Routine evaluation + rotation
-  const baseRoutine =
-    params.existingRoutine ??
-    createDefaultRoutinePlan(
-      lpLeaks.map((l) => ({
-        metric: l.metric,
-        label: l.label,
-        description: l.description,
-      }))
-    );
-
-  const routine = evaluateAndRotateRoutine(
-    baseRoutine,
-    lpLeaks.map((l) => ({
+  // Routine evaluation + rotation (strictly over evaluable metrics)
+  const leakCandidates = lpLeaks
+    .filter((l) => evaluableMetrics.has(l.metric))
+    .map((l) => ({
       metric: l.metric,
       label: l.label,
       description: l.description,
-    }))
+    }));
+
+  const baseRoutine =
+    params.existingRoutine ??
+    createDefaultRoutinePlan(leakCandidates, evaluableMetrics);
+
+  const routine = evaluateAndRotateRoutine(
+    baseRoutine,
+    leakCandidates,
+    evaluableMetrics
   );
 
   // Extra 1: Death tagging & most frequent cause
@@ -821,6 +949,7 @@ export function buildPersonalCoachDiagnosis(params: {
     comparableMatchCount: filtered.length,
     lpLeaksStatus,
     lpLeaks,
+    metricsAvailability,
     contextMetrics: {
       avgKda: avg(kdaVals),
       avgDamagePerMin: avg(dpmVals),

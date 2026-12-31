@@ -11,6 +11,7 @@ const SAMPLE_DIAGNOSIS: PersonalCoachDiagnosis = {
   totalMatchesStored: 12,
   comparableMatchCount: 12,
   lpLeaksStatus: 'READY',
+  metricsAvailability: [],
   lpLeaks: [
     {
       metric: 'deaths',

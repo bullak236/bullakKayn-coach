@@ -3,6 +3,7 @@ import path from 'node:path';
 import { resolveProjectDataDir } from '@/lib/dataDir';
 import { discoverLcuCredentials, lcuGetJson } from '@/lib/lcuClient';
 import {
+  auditSanitizedForPiiLeaks,
   createLcuSanitizerState,
   extractGamesFromMatchList,
   formatFieldPresenceMarkdown,
@@ -91,14 +92,26 @@ async function main() {
     timeline: sanitizeLcuPayload(timeline, sanitizerState),
   };
 
+  const audit = auditSanitizedForPiiLeaks(
+    [summoner, matchList, gameDetail, timeline],
+    cleanPayload
+  );
+  if (audit.leaks.length > 0) {
+    const fields = Array.from(new Set(audit.leaks.map((l) => l.field))).join(', ');
+    throw new Error(
+      `Auditoria PII fallo (${audit.leaks.length} posibles filtraciones en: ${fields}). No se escribio captured-lcu-sample.json.`
+    );
+  }
+
   const outFile = path.join(sanitizedDir, 'captured-lcu-sample.json');
   await fs.writeFile(outFile, JSON.stringify(cleanPayload, null, 2), 'utf-8');
 
   const report = inspectLcuFieldPresence({ matchList, gameDetail, timeline });
   console.log('\n=== REPORTE DE CAPTURA LCU ===\n');
   console.log(formatFieldPresenceMarkdown(report));
+  console.log(`\nAuditoria PII: ${audit.checkedCount} valores revisados, 0 filtraciones.`);
   console.log(`\nCrudos (ignorados por Git): ${rawDir}`);
-  console.log(`Fixture anonimizado listo para commit: ${outFile}`);
+  console.log(`Fixture anonimizado listo para revisar: ${outFile}`);
 }
 
 main().catch((err) => {

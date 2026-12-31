@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  auditSanitizedForPiiLeaks,
   createLcuSanitizerState,
   formatFieldPresenceMarkdown,
   inspectLcuFieldPresence,
@@ -206,6 +207,42 @@ describe('lcuFixtureSanitizer', () => {
 
     // Tag fields must never retain LA2
     expect(cleanGame.participantIdentities[1]?.player.riotIdTagline).toBe('ANON');
+  });
+
+  it('audits raw payloads including tagLine and riotIdTagline and detects leaks without returning secret values', () => {
+    const rawWithUniqueTags = {
+      gameName: 'MirkoUnique',
+      tagLine: 'MIK1',
+      riotIdGameName: 'EnemyUnique',
+      riotIdTagline: 'ENM2',
+      riotIdTagLine: 'ENM3',
+      puuid: 'raw-puuid-audit-999',
+      accountId: 44332211,
+      currentAccountId: 44332211,
+      summonerId: 77665544,
+    };
+
+    const sanitized = sanitizeLcuPayload(rawWithUniqueTags);
+    const cleanAudit = auditSanitizedForPiiLeaks([rawWithUniqueTags], sanitized);
+    expect(cleanAudit.checkedCount).toBeGreaterThanOrEqual(7);
+    expect(cleanAudit.leaks).toEqual([]);
+
+    // Deliberately leaked tagLine / riotIdTagline must be flagged
+    const leakyPayload = {
+      ...(sanitized as Record<string, unknown>),
+      tagLine: 'MIK1',
+      riotIdTagline: 'ENM2',
+      riotIdTagLine: 'ENM3',
+    };
+    const leakyAudit = auditSanitizedForPiiLeaks([rawWithUniqueTags], leakyPayload);
+    expect(leakyAudit.leaks.some((l) => l.field === 'tagLine')).toBe(true);
+    expect(leakyAudit.leaks.some((l) => l.field === 'riotIdTagline')).toBe(true);
+    expect(leakyAudit.leaks.some((l) => l.field === 'riotIdTagLine')).toBe(true);
+    // Audit output must NEVER echo back raw secret values
+    const serializedAudit = JSON.stringify(leakyAudit);
+    expect(serializedAudit).not.toContain('MIK1');
+    expect(serializedAudit).not.toContain('ENM2');
+    expect(serializedAudit).not.toContain('ENM3');
   });
 
   it('reports games count, single-game warning, and real field presence table', () => {

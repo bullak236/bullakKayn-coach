@@ -249,6 +249,99 @@ export function sanitizeLcuPayload(
   return scrubResidualPii(passOne, state);
 }
 
+export interface PiiLeakFinding {
+  field: string;
+  length: number;
+}
+
+export interface PiiLeakAuditReport {
+  checkedCount: number;
+  leaks: PiiLeakFinding[];
+}
+
+function collectRawSensitiveEntries(
+  input: unknown,
+  out: Array<{ field: string; value: string; isNumeric: boolean }>,
+  seen: Set<string>
+): void {
+  if (Array.isArray(input)) {
+    for (const item of input) collectRawSensitiveEntries(item, out, seen);
+    return;
+  }
+  if (!input || typeof input !== 'object') return;
+
+  for (const [key, rawVal] of Object.entries(input as Record<string, unknown>)) {
+    const isSensitiveField =
+      PUUID_KEYS.has(key) ||
+      SUMMONER_ID_KEYS.has(key) ||
+      ACCOUNT_ID_KEYS.has(key) ||
+      NAME_KEYS.has(key) ||
+      TAG_KEYS.has(key) ||
+      RIOT_ID_COMPOSITE_KEYS.has(key);
+
+    if (isSensitiveField && (typeof rawVal === 'string' || typeof rawVal === 'number')) {
+      const value = String(rawVal).trim();
+      if (
+        !value ||
+        value === '0' ||
+        (TAG_KEYS.has(key) && value.toUpperCase() === 'ANON')
+      ) {
+        continue;
+      }
+      const dedupKey = `${key}:${value}`;
+      if (!seen.has(dedupKey)) {
+        seen.add(dedupKey);
+        out.push({
+          field: key,
+          value,
+          isNumeric: /^\d+$/.test(value),
+        });
+      }
+    } else {
+      collectRawSensitiveEntries(rawVal, out, seen);
+    }
+  }
+}
+
+/**
+ * Audits a sanitized payload against one or more raw LCU payloads to verify
+ * zero PII leakage (including `tagLine`, `riotIdTagline`, `riotIdTagLine`, IDs,
+ * PUUIDs, names and `riotId`). Never returns or logs raw secret values.
+ */
+export function auditSanitizedForPiiLeaks(
+  rawPayloads: readonly unknown[],
+  sanitizedPayload: unknown
+): PiiLeakAuditReport {
+  const entries: Array<{ field: string; value: string; isNumeric: boolean }> = [];
+  const seen = new Set<string>();
+  for (const raw of rawPayloads) {
+    collectRawSensitiveEntries(raw, entries, seen);
+  }
+
+  const serialized = JSON.stringify(sanitizedPayload) ?? '';
+  const leaks: PiiLeakFinding[] = [];
+
+  for (const entry of entries) {
+    const matched = entry.isNumeric
+      ? new RegExp(`(?<!\\d)${escapeRegExp(entry.value)}(?!\\d)`).test(serialized)
+      : TAG_KEYS.has(entry.field)
+        ? new RegExp(
+            `"(?:${Array.from(TAG_KEYS).join('|')})"\\s*:\\s*"${escapeRegExp(entry.value)}"`
+          ).test(serialized) ||
+          new RegExp(`#${escapeRegExp(entry.value)}(?=["\\s,/]|$)`).test(serialized)
+        : serialized.toLowerCase().includes(entry.value.toLowerCase());
+
+    if (matched) {
+      leaks.push({ field: entry.field, length: entry.value.length });
+    }
+  }
+
+  return {
+    checkedCount: entries.length,
+    leaks,
+  };
+}
+
 export interface LcuFieldPresenceRow {
   field: string;
   source: 'gameDetail' | 'timeline';

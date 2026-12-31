@@ -412,6 +412,34 @@ export function PersonalCoachDashboard({
                   </p>
                 </div>
               </div>
+
+              <div
+                data-testid="metrics-availability-list"
+                className="mt-3 space-y-1.5 border-t border-[var(--border-subtle)] pt-3 text-xs"
+              >
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
+                  Disponibilidad de métricas de timeline
+                </p>
+                {diagnosis.metricsAvailability.map((entry) => (
+                  <div
+                    key={entry.key}
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1.5"
+                  >
+                    <span className="font-medium text-[var(--text-primary)]">
+                      {entry.label}
+                    </span>
+                    <span
+                      className={`rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                        entry.status === 'AVAILABLE'
+                          ? 'bg-emerald-500/20 text-emerald-200'
+                          : 'bg-amber-500/20 text-amber-200'
+                      }`}
+                    >
+                      {entry.valueSummary}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </section>
 
             {/* Routine 1+2 & AI Review */}
