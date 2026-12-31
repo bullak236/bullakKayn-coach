@@ -75,4 +75,7 @@ bullakKayn-coach/
   - `src/engine/coachEvalHarness.ts` + `src/test-fixtures/eval/kayn-eval-suite-40.json` + `scripts/evalCoach.ts` (`npm run eval:coach`) validan 40 casos anonimizados contra `eval-baseline.json`, junto a feedback 👍/👎 (`/api/personal-coach/feedback`) y comparación a ciegas (`/api/personal-coach/blind-compare`).
 - **6 funciones nuevas de coaching (Fase 6 v2.1):**
   - `matchMissionEngine.ts` + `matchMissionStore.ts` + `/api/personal-coach/mission`, `debriefEngine.ts`, `decisionTrainerEngine.ts`, `matchupDossierEngine.ts`, `banAssistantEngine.ts`, `sessionAnalysisEngine.ts` y endpoint unificado `/api/personal-coach/insights`.
+- **Contrato compartido de Corpus y Modelos (Etapa 1–2):**
+  - `src/engine/corpusFeatures.ts` (`FEATURE_SCHEMA_VERSION = 1`, checksum SHA-256 canónico) + `src/test-fixtures/corpus/golden-features.json` definen features estrictamente causales (pre-draft sin `championTransform`, frames por minuto, eventos clave y cuantización `uint8`).
+  - El worker recolector privado (`corpus-worker/`) está estrictamente excluido por `.gitignore` y `secretSafety.test.ts` del repositorio público.
 - **CI y verificación:** `.github/workflows/ci.yml` corre `typecheck`, `test` (100 % offline + `secretSafety.test.ts`) y `build` en cada push/PR a `main`. Playwright E2E (`tests/e2e/app.spec.ts` y `tests/e2e/layout.spec.ts`) valida las 4 pestañas y layouts multi-resolución contra el servidor standalone.

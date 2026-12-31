@@ -15,6 +15,7 @@ const FORBIDDEN_TRACKED_PATH_PATTERNS: ReadonlyArray<RegExp> = [
   /^data\/lcu-config\.json$/,
   /^data\/personal-coach\//,
   /captured-lcu-sample\.json$/,
+  /^corpus-worker\//,
 ];
 
 describe('repository secret safety gate', () => {
@@ -28,6 +29,7 @@ describe('repository secret safety gate', () => {
       'data/lcu-config.json',
       'data/personal-coach/',
       'captured-lcu-sample.json',
+      'corpus-worker/',
     ];
     for (const rule of requiredRules) {
       expect(gitignore, `Missing .gitignore rule: ${rule}`).toContain(rule);

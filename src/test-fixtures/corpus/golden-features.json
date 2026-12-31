@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "checksum": "8aba397dd61adc0dfdcaadd02b10f446f2ad35d5fb96f97cae0525be337732fa",
+  "input": {
+    "stratum": "MASTER_PLUS",
+    "kaynParticipantId": 2,
+    "enemyJgParticipantId": 7,
+    "kaynTeamId": 100,
+    "completedItemIds": [6699, 6692],
+    "frames": [
+      {
+        "timestamp": 0,
+        "participantFrames": {
+          "2": { "totalGold": 500, "currentGold": 0, "xp": 0, "level": 1, "minionsKilled": 0, "jungleMinionsKilled": 0 },
+          "7": { "totalGold": 500, "currentGold": 0, "xp": 0, "level": 1, "minionsKilled": 0, "jungleMinionsKilled": 0 }
+        },
+        "events": []
+      },
+      {
+        "timestamp": 240000,
+        "participantFrames": {
+          "2": { "totalGold": 1500, "currentGold": 1000, "xp": 1550, "level": 4, "minionsKilled": 0, "jungleMinionsKilled": 24 },
+          "7": { "totalGold": 1350, "currentGold": 850, "xp": 1400, "level": 4, "minionsKilled": 0, "jungleMinionsKilled": 20 }
+        },
+        "events": [
+          { "type": "ITEM_PURCHASED", "timestamp": 230000, "participantId": 2, "itemId": 2055 },
+          { "type": "ITEM_PURCHASED", "timestamp": 232000, "participantId": 2, "itemId": 6699 },
+          { "type": "ITEM_UNDO", "timestamp": 234000, "participantId": 2, "beforeId": 6699 }
+        ]
+      },
+      {
+        "timestamp": 600000,
+        "participantFrames": {
+          "2": { "totalGold": 3900, "currentGold": 600, "xp": 4300, "level": 7, "minionsKilled": 8, "jungleMinionsKilled": 64 },
+          "7": { "totalGold": 3400, "currentGold": 500, "xp": 3900, "level": 6, "minionsKilled": 6, "jungleMinionsKilled": 58 }
+        },
+        "events": [
+          { "type": "ITEM_PURCHASED", "timestamp": 540000, "participantId": 2, "itemId": 6699 },
+          { "type": "CHAMPION_KILL", "timestamp": 560000, "killerId": 2, "victimId": 7, "assistingParticipantIds": [1] },
+          { "type": "ELITE_MONSTER_KILL", "timestamp": 590000, "monsterType": "HORDE", "killerTeamId": 100, "position": { "x": 5000, "y": 10400 } },
+          { "type": "CHAMPION_KILL", "timestamp": 595000, "killerId": 7, "victimId": 2, "position": { "x": 9800, "y": 4400 } }
+        ]
+      }
+    ]
+  },
+  "expectedMinuteFrames": [
+    {
+      "minute": 4,
+      "isBlueSide": 1,
+      "goldDiff": 150,
+      "xpDiff": 150,
+      "csDiff": 4,
+      "levelDiff": 0,
+      "unspentGold": 1000,
+      "killsToDate": 0,
+      "deathsToDate": 0,
+      "assistsToDate": 0,
+      "teamDragons": 0,
+      "enemyDragons": 0,
+      "teamGrubs": 0,
+      "teamHeralds": 0,
+      "completedItemsCount": 0,
+      "controlWardsToDate": 1,
+      "isMasterPlus": 1
+    },
+    {
+      "minute": 10,
+      "isBlueSide": 1,
+      "goldDiff": 500,
+      "xpDiff": 400,
+      "csDiff": 8,
+      "levelDiff": 1,
+      "unspentGold": 600,
+      "killsToDate": 1,
+      "deathsToDate": 1,
+      "assistsToDate": 0,
+      "teamDragons": 0,
+      "enemyDragons": 0,
+      "teamGrubs": 1,
+      "teamHeralds": 0,
+      "completedItemsCount": 1,
+      "controlWardsToDate": 1,
+      "isMasterPlus": 1
+    }
+  ]
+}

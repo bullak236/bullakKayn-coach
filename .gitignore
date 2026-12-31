@@ -19,3 +19,4 @@ src/test-fixtures/lcu/captured-lcu-sample.json
 test-results/
 playwright-report/
 blob-report/
+corpus-worker/
