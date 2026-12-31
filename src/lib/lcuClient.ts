@@ -23,8 +23,8 @@ export interface LeagueUxProcessInfo {
 const STANDARD_DRIVE_LETTERS: readonly string[] = ['C', 'D', 'E', 'F'];
 
 export const DEFAULT_LOL_CANDIDATE_DIRS: readonly string[] =
-  STANDARD_DRIVE_LETTERS.map(
-    (drive) => `${drive}:${path.sep}Riot Games${path.sep}League of Legends`
+  STANDARD_DRIVE_LETTERS.map((drive) =>
+    path.win32.join(`${drive}:`, 'Riot Games', 'League of Legends')
   );
 
 function getProgramDataRoot(): string {
