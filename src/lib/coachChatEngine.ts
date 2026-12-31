@@ -19,12 +19,12 @@ import {
 } from '@/lib/personalCoachSchemas';
 
 export const StructuredAssertionSchema = z.object({
-  claim: z.string().trim().min(5).max(240),
+  claim: z.string().trim().min(5).max(400),
   metric: z.string().trim().min(1).max(60),
   value: z.union([z.number(), z.string(), z.null()]),
   matchKey: z.string().trim().nullable().default(null),
   knowledgeId: z.string().trim().nullable().default(null),
-  action: z.string().trim().min(4).max(220),
+  action: z.string().trim().min(4).max(400),
 });
 export type StructuredAssertion = z.infer<typeof StructuredAssertionSchema>;
 
@@ -38,6 +38,27 @@ const StageOutputSchema = z.object({
     .nullable()
     .optional(),
 });
+
+function parseStageAssertions(rawText: string): {
+  assertions: StructuredAssertion[];
+  suggestedRecommendation?: z.infer<typeof StageOutputSchema>['suggestedRecommendation'];
+} {
+  const cleaned = rawText
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/, '');
+  const json: unknown = JSON.parse(cleaned);
+  if (Array.isArray(json)) {
+    return {
+      assertions: z.array(StructuredAssertionSchema).min(1).max(6).parse(json),
+    };
+  }
+  const parsed = StageOutputSchema.parse(json);
+  return {
+    assertions: parsed.assertions,
+    suggestedRecommendation: parsed.suggestedRecommendation,
+  };
+}
 
 export interface VerifiedAssertion extends StructuredAssertion {
   verified: true;
@@ -538,11 +559,7 @@ export async function runCoachChatTurn(params: {
   let candidateAssertions: StructuredAssertion[];
   let suggestedRec: z.infer<typeof StageOutputSchema>['suggestedRecommendation'];
   try {
-    const cleanAnalyst = analystOut.text
-      .trim()
-      .replace(/^```(?:json)?\s*/i, '')
-      .replace(/\s*```$/, '');
-    const parsedAnalyst = StageOutputSchema.parse(JSON.parse(cleanAnalyst));
+    const parsedAnalyst = parseStageAssertions(analystOut.text);
     candidateAssertions = parsedAnalyst.assertions;
     suggestedRec = parsedAnalyst.suggestedRecommendation;
   } catch {
@@ -577,11 +594,7 @@ export async function runCoachChatTurn(params: {
 
     if (reviewerOut) {
       try {
-        const cleanReviewer = reviewerOut.text
-          .trim()
-          .replace(/^```(?:json)?\s*/i, '')
-          .replace(/\s*```$/, '');
-        const parsedReviewer = StageOutputSchema.parse(JSON.parse(cleanReviewer));
+        const parsedReviewer = parseStageAssertions(reviewerOut.text);
         candidateAssertions = parsedReviewer.assertions;
         reviewerApplied = true;
       } catch {

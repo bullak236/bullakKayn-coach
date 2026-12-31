@@ -319,6 +319,40 @@ describe('coachChatEngine structured verifier (adversarial suite)', () => {
     expect(spyTiers).toEqual(['CAPABLE', 'CAPABLE']);
   });
 
+  it('accepts direct JSON array and longer claims from Reviewer while still enforcing FactLedger verification', async () => {
+    const longClaim =
+      'Tu mediana de muertes totales está en 5.5 frente a tu meta personal de 5 en las últimas 12 partidas comparables de SoloQ, lo que frena tu escalado de LP especialmente cuando no asegurás prioridad antes de objetivos mayores.';
+    const longAction =
+      'Antes de cada objetivo mayor (dragón, larvas o heraldo), hacé un recall limpio con 60 segundos de margen para llegar con vida completa y componentes comprados, evitando peleas 1v1 aisladas sin tu transformación.';
+    const analystOutput = JSON.stringify({
+      assertions: [
+        { claim: 'Muertes mediana 5.5 vs meta 5.', metric: 'deaths', value: 5.5, matchKey: null, knowledgeId: 'mistake_no_form_duel', action: 'No pelees 1v1 pre-forma.' },
+      ],
+    });
+    const reviewerArrayOutput = JSON.stringify([
+      { claim: longClaim, metric: 'deaths', value: 5.5, matchKey: null, knowledgeId: 'mistake_no_form_duel', action: longAction },
+      { claim: 'Valor falso 88 muertes.', metric: 'deaths', value: 88, matchKey: null, knowledgeId: null, action: 'Descartado por FactLedger.' },
+    ]);
+
+    const res = await runCoachChatTurn({
+      mode: 'WEEKLY_REVIEW',
+      question: '¿Qué corrijo?',
+      matches,
+      diagnosis: SAMPLE_DIAG,
+      memory: defaultCoachMemory(),
+      otpComparison: null,
+      knowledgeEntries: SAMPLE_KB,
+      aiAdapter: makeFakeAi([analystOutput, reviewerArrayOutput]),
+    });
+
+    expect(res.source).toBe('GEMINI');
+    expect(res.pipelineStages.reviewerApplied).toBe(true);
+    expect(res.pipelineStages.droppedByVerifier).toBe(1);
+    expect(res.assertions).toHaveLength(1);
+    expect(res.assertions[0]?.metric).toBe('deaths');
+    expect(res.assertions[0]?.value).toBe(5.5);
+  });
+
   it('falls back deterministically when all AI assertions fail structured verification', async () => {
     const badAi = makeFakeAi([
       JSON.stringify({
