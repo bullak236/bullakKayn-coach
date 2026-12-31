@@ -94,6 +94,7 @@ export interface RunHistoricalImportParams {
   region?: 'americas' | 'europe' | 'asia';
   dataDir?: string;
   pageSize?: number;
+  queueId?: number | null;
   reset?: boolean;
   maxScanTotal?: number;
   itemsById?: ReadonlyMap<number, ItemStaticData>;
@@ -165,9 +166,11 @@ export async function runHistoricalImportJob(
         return await saveImportJobState(state, dataDir);
       }
 
+      const queueParam =
+        params.queueId === null ? '' : `&queue=${params.queueId ?? 420}`;
       const idsUrl = `https://${region}.api.riotgames.com/lol/match/v5/matches/by-puuid/${encodeURIComponent(
         params.puuid
-      )}/ids?start=${state.pageStart}&count=${pageSize}`;
+      )}/ids?start=${state.pageStart}&count=${pageSize}${queueParam}`;
       const ids =
         (await limiter.requestJson<string[]>(idsUrl, params.apiKey, fetchFn)) ?? [];
 

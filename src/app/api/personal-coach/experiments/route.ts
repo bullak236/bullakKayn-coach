@@ -24,8 +24,9 @@ async function buildEvaluations() {
   const completedItemIds = new Set(
     (patch?.items ?? []).filter((i) => i.totalGold >= 2200).map((i) => i.id)
   );
+  const soloqMatches = matches.filter((m) => m.queueBucket === 'SOLOQ');
   return experiments.map((exp) =>
-    evaluateExperiment(exp, matches, completedItemIds)
+    evaluateExperiment(exp, soloqMatches, completedItemIds)
   );
 }
 

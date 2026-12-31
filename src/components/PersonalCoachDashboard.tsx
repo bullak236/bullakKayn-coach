@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CeilingToolsPanel } from '@/components/CeilingToolsPanel';
 import { CoachChatPanel } from '@/components/CoachChatPanel';
 import { DeathReviewQueue } from '@/components/DeathReviewQueue';
@@ -288,7 +288,22 @@ export function PersonalCoachDashboard({
     }
   };
 
-  const unreviewedLatest = matches.find((m) => !m.postGameReview?.reviewedAt);
+  const filteredMatches = useMemo(() => {
+    const majorMinor = (ver: string) => {
+      const parts = ver.split('.');
+      return parts.length >= 2 ? `${parts[0]}.${parts[1]}` : ver;
+    };
+    const seasonKey = (ver: string) => {
+      const match = ver.trim().match(/^(\d+)\./);
+      return match ? `S${match[1]}` : 'UNKNOWN';
+    };
+    return matches
+      .filter((m) => queueFilter === 'ALL' || m.queueBucket === queueFilter)
+      .filter((m) => seasonFilter === 'ALL' || seasonKey(m.gameVersion) === seasonFilter)
+      .filter((m) => !patchFilter || majorMinor(m.gameVersion) === majorMinor(patchFilter));
+  }, [matches, queueFilter, seasonFilter, patchFilter]);
+
+  const unreviewedLatest = filteredMatches.find((m) => !m.postGameReview?.reviewedAt);
 
   return (
     <div data-testid="personal-coach-dashboard" className="space-y-4">
@@ -832,7 +847,7 @@ export function PersonalCoachDashboard({
       {diagnosis ? (
         <>
           <MetricTrendChart
-            matches={matches}
+            matches={filteredMatches}
             routineHistory={diagnosis.routine.history}
             completedItemIds={new Set([6699, 6692, 6697, 3071, 3036, 3033, 6695, 3179, 6333, 3065, 3814, 2517, 2520, 2525])}
           />
@@ -852,7 +867,7 @@ export function PersonalCoachDashboard({
       <MatchMapTelemetry
         minimapUrl={minimapUrl}
         mapNodes={mapNodes}
-        matches={matches}
+        matches={filteredMatches}
         otpMinutePoints={otpMinutePoints}
       />
     </div>

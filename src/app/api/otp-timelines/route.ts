@@ -38,8 +38,9 @@ export async function GET(request: Request) {
     (patch?.items ?? []).filter((i) => i.totalGold >= 2200).map((i) => i.id)
   );
 
+  const soloqMatches = myMatches.filter((m) => m.queueBucket === 'SOLOQ');
   const comparison = compareAgainstOtps({
-    myMatches,
+    myMatches: soloqMatches,
     otpMatches: cached?.matches ?? [],
     completedItemIds,
     filters: { style, enemyJunglerId, patch: patchFilter, mapSide },

@@ -142,9 +142,10 @@ export async function POST(request: Request) {
   const cachedOtp = patch
     ? await readCachedOtpTimelines(patch.meta.patchVersion)
     : null;
+  const soloqMatches = matches.filter((m) => m.queueBucket === 'SOLOQ');
   const otpComparison = cachedOtp
     ? compareAgainstOtps({
-        myMatches: matches,
+        myMatches: soloqMatches,
         otpMatches: cachedOtp.matches,
         completedItemIds,
         filters: { style: 'ALL', enemyJunglerId: null, patch: null, mapSide: 'ALL' },
@@ -156,7 +157,7 @@ export async function POST(request: Request) {
     mode: parsed.data.mode,
     question: parsed.data.question,
     enemyJunglerQuery: parsed.data.enemyJunglerQuery,
-    matches,
+    matches: soloqMatches,
     diagnosis,
     memory: evaluatedMemory,
     otpComparison,

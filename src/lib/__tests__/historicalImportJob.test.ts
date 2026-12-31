@@ -144,6 +144,7 @@ describe('historicalImportJob', () => {
     expect(finalState.skippedAlreadyRich).toBe(1);
     expect(finalState.kaynFound).toBe(1);
     expect(finalState.added).toBe(1);
+    expect(requestedUrls.some((u) => u.includes('/ids?start=0&count=2&queue=420'))).toBe(true);
     expect(requestedUrls.some((u) => u.endsWith('/matches/LA2_1001'))).toBe(false);
 
     const savedState = await readImportJobState(dataDir);

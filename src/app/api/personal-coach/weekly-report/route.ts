@@ -42,6 +42,7 @@ export async function GET() {
     tiltLossStreakThreshold: settings.tiltLossStreakThreshold,
   });
 
-  const report = buildWeeklyReport({ matches, diagnosis });
+  const soloqMatches = matches.filter((m) => m.queueBucket === 'SOLOQ');
+  const report = buildWeeklyReport({ matches: soloqMatches, diagnosis });
   return NextResponse.json({ report });
 }
