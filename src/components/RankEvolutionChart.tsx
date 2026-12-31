@@ -119,6 +119,27 @@ export function RankEvolutionChart({
             ? 'Tocá "Foto LP ahora" o sincronizá con Riot API para empezar a graficar tu curva de LP.'
             : 'Requiere RIOT_API_KEY en Conexiones para capturar fotos desde league-v4.'}
         </p>
+      ) : latest && series.length === 1 ? (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-sky-500/30 bg-sky-950/15 px-3.5 py-3 text-xs">
+          <div className="space-y-0.5">
+            <p className="text-[10px] font-semibold uppercase tracking-wide text-sky-300">
+              Punto inicial registrado (1 foto)
+            </p>
+            <p className="text-sm font-bold tabular-nums text-[var(--text-primary)]">
+              {latest.tier} {latest.rank} · {latest.leaguePoints} LP
+            </p>
+            <p className="text-[11px] tabular-nums text-[var(--text-secondary)]">
+              {latest.wins}W / {latest.losses}L (
+              {latest.wins + latest.losses > 0
+                ? `${((latest.wins / (latest.wins + latest.losses)) * 100).toFixed(1)}% WR`
+                : '—'}
+              ) · Captura: {new Date(latest.capturedAt).toLocaleString('es-AR')}
+            </p>
+          </div>
+          <p className="max-w-xs text-[11px] text-[var(--text-muted)]">
+            Apenas juegues tu próxima ranked y se guarde la 2.ª foto, acá se va a dibujar la curva de LP.
+          </p>
+        </div>
       ) : (
         <div className="mt-3 overflow-x-auto">
           <svg
@@ -134,16 +155,14 @@ export function RankEvolutionChart({
               stroke="rgba(148,163,184,0.2)"
               strokeWidth="1"
             />
-            {points.length >= 2 ? (
-              <polyline
-                points={polyline}
-                fill="none"
-                stroke="#38bdf8"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            ) : null}
+            <polyline
+              points={polyline}
+              fill="none"
+              stroke="#38bdf8"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
             {points.map((pt) => (
               <g key={pt.snap.id}>
                 <circle
@@ -160,6 +179,47 @@ export function RankEvolutionChart({
                 </circle>
               </g>
             ))}
+            {points.length >= 2 ? (
+              <>
+                <text
+                  x={points[0]!.x}
+                  y={Math.max(12, points[0]!.y - 10)}
+                  textAnchor="start"
+                  fill="#cbd5e1"
+                  fontSize="10"
+                >
+                  {points[0]!.snap.tier} {points[0]!.snap.rank} · {points[0]!.snap.leaguePoints} LP
+                </text>
+                <text
+                  x={points[points.length - 1]!.x}
+                  y={Math.max(12, points[points.length - 1]!.y - 10)}
+                  textAnchor="end"
+                  fill="#7dd3fc"
+                  fontSize="10"
+                  fontWeight="700"
+                >
+                  {points[points.length - 1]!.snap.tier} {points[points.length - 1]!.snap.rank} · {points[points.length - 1]!.snap.leaguePoints} LP
+                </text>
+                <text
+                  x={padX}
+                  y={height - 6}
+                  textAnchor="start"
+                  fill="#94a3b8"
+                  fontSize="9"
+                >
+                  {new Date(points[0]!.snap.capturedAt).toLocaleDateString('es-AR')}
+                </text>
+                <text
+                  x={width - padX}
+                  y={height - 6}
+                  textAnchor="end"
+                  fill="#94a3b8"
+                  fontSize="9"
+                >
+                  {new Date(points[points.length - 1]!.snap.capturedAt).toLocaleDateString('es-AR')}
+                </text>
+              </>
+            ) : null}
           </svg>
         </div>
       )}
