@@ -145,8 +145,9 @@ export async function generatePersonalAiReview(
     const generated = await adapter.generateText({
       prompt,
       jsonMode: true,
-      timeoutMs: 4_500,
-      maxOutputTokens: 500,
+      tier: 'CAPABLE',
+      timeoutMs: 10_000,
+      maxOutputTokens: 1600,
     });
     if (!generated) return fallback;
 

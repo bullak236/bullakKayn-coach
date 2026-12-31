@@ -133,7 +133,8 @@ describe('otpComparisonEngine', () => {
 
     expect(res.mySampleSize).toBe(2);
     expect(res.otpSampleSize).toBe(1);
-    expect(res.otpBreakdown).toEqual({ Cesaroxx: 1, Void: 0 });
+    expect(res.distinctOtpsCount).toBe(1);
+    expect(res.otpBreakdown).toEqual({ Cesaroxx: 1 });
     expect(res.sampleWarning).toContain('muestra');
 
     const gold10 = res.metrics.find((m) => m.key === 'goldAt10')!;

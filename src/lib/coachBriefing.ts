@@ -161,8 +161,9 @@ export async function generateCoachBriefing(
       systemInstruction,
       prompt: promptInput,
       jsonMode: true,
+      tier: 'FAST',
       timeoutMs,
-      maxOutputTokens: 500,
+      maxOutputTokens: 1000,
     });
     if (!generated) {
       return {

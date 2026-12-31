@@ -17,7 +17,8 @@
     "generate:tags": "tsx scripts/generateChampionTags.ts",
     "sync": "tsx scripts/syncPatch.ts",
     "sync:otp": "tsx scripts/syncOtpStats.ts",
-    "capture:lcu": "tsx scripts/captureLcuFixtures.ts"
+    "capture:lcu": "tsx scripts/captureLcuFixtures.ts",
+    "eval:coach": "tsx scripts/evalCoach.ts"
   },
   "dependencies": {
     "next": "^15.3.0",

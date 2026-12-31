@@ -128,6 +128,7 @@ export function normalizeTimeline(
   const deaths: NormalizedTimeline['deaths'] = [];
   const kills: NormalizedTimeline['kills'] = [];
   const objectives: NormalizedTimeline['objectives'] = [];
+  const buildings: NormalizedTimeline['buildings'] = [];
   let transformMinuteSec: number | null = null;
   let inferredSkillLevel = 0;
 
@@ -166,6 +167,7 @@ export function normalizeTimeline(
         enemyMinions !== null || enemyJgMinions !== null
           ? (enemyMinions ?? 0) + (enemyJgMinions ?? 0)
           : null,
+      enemyJgLevel: asIntOrNull(enemyPf?.level),
     });
 
     for (const evRaw of asArray(frame.events)) {
@@ -215,6 +217,7 @@ export function normalizeTimeline(
       if (ev.type === 'CHAMPION_KILL') {
         if (ev.victimId === localParticipantId) {
           const killerId = asIntOrNull(ev.killerId);
+          const assisting = asArray(ev.assistingParticipantIds);
           deaths.push({
             timestampSec: evSec,
             x: px,
@@ -223,6 +226,7 @@ export function normalizeTimeline(
               killerId !== null && participantChampionsById
                 ? (participantChampionsById.get(killerId) ?? null)
                 : null,
+            assistingCount: Array.isArray(ev.assistingParticipantIds) ? assisting.length : null,
             causeTag: null,
           });
         } else if (ev.killerId === localParticipantId) {
@@ -255,6 +259,18 @@ export function normalizeTimeline(
           x: px,
           y: py,
           participantInvolved: involved,
+          assistingCount: Array.isArray(ev.assistingParticipantIds) ? assisting.length : null,
+        });
+      }
+
+      if (ev.type === 'BUILDING_KILL' && typeof ev.buildingType === 'string') {
+        buildings.push({
+          timestampSec: evSec,
+          teamId: asIntOrNull(ev.teamId),
+          buildingType: ev.buildingType,
+          laneType: typeof ev.laneType === 'string' ? ev.laneType : null,
+          x: px,
+          y: py,
         });
       }
     }
@@ -267,6 +283,7 @@ export function normalizeTimeline(
     deaths,
     kills,
     objectives,
+    buildings,
     transformMinuteSec,
   };
 }
@@ -631,6 +648,7 @@ export function mergeTimelines(
       ...d,
       causeTag: ex.deaths[idx]?.causeTag ?? d.causeTag ?? null,
       killerChampionId: d.killerChampionId ?? ex.deaths[idx]?.killerChampionId ?? null,
+      assistingCount: d.assistingCount ?? ex.deaths[idx]?.assistingCount ?? null,
     })
   );
 
@@ -641,6 +659,13 @@ export function mergeTimelines(
     })
   );
 
+  const mergedObjectives = (
+    inc.objectives.length >= ex.objectives.length ? inc.objectives : ex.objectives
+  ).map((o, idx) => ({
+    ...o,
+    assistingCount: o.assistingCount ?? ex.objectives[idx]?.assistingCount ?? null,
+  }));
+
   return {
     timeline: {
       frames: inc.frames.length >= ex.frames.length ? inc.frames : ex.frames,
@@ -648,8 +673,11 @@ export function mergeTimelines(
       skillEvents: inc.skillEvents.length > ex.skillEvents.length ? inc.skillEvents : ex.skillEvents,
       deaths: mergedDeaths,
       kills: mergedKills,
-      objectives:
-        inc.objectives.length >= ex.objectives.length ? inc.objectives : ex.objectives,
+      objectives: mergedObjectives,
+      buildings:
+        (inc.buildings?.length ?? 0) >= (ex.buildings?.length ?? 0)
+          ? (inc.buildings ?? [])
+          : (ex.buildings ?? []),
       transformMinuteSec: ex.transformMinuteSec ?? inc.transformMinuteSec,
     },
     upgradedFromIncoming: upgraded,

@@ -5,8 +5,11 @@ import { resolveProjectDataDir } from '@/lib/dataDir';
 import { getRuntimeSecret } from '@/lib/localEnvStore';
 import { atomicWriteJson, readJsonSafe } from '@/lib/personalCoachRepository';
 
-export const DEFAULT_GEMINI_MODEL = 'gemini-3.1-flash-lite';
-export const FALLBACK_GEMINI_MODEL = 'gemini-3-flash-preview';
+export const FAST_GEMINI_MODEL = 'gemini-3.1-flash-lite';
+export const CAPABLE_GEMINI_MODEL = 'gemini-3-flash-preview';
+export const DEFAULT_GEMINI_MODEL = FAST_GEMINI_MODEL;
+export const FALLBACK_GEMINI_MODEL = CAPABLE_GEMINI_MODEL;
+export type AiModelTier = 'FAST' | 'CAPABLE';
 const MAX_REQUESTS_PER_HOUR = 30;
 const MAX_REQUESTS_PER_DAY = 120;
 
@@ -30,6 +33,7 @@ export interface AiGenerateOptions {
   jsonMode?: boolean;
   timeoutMs?: number;
   maxOutputTokens?: number;
+  tier?: AiModelTier;
 }
 
 export interface AiProviderAdapter {
@@ -65,14 +69,19 @@ function extractCandidateText(payload: unknown): string | null {
   return combined || null;
 }
 
-export function resolveGeminiModelChain(requestedModel?: string): string[] {
+export function resolveGeminiModelChain(
+  requestedModel?: string,
+  tier: AiModelTier = 'FAST'
+): string[] {
+  const baseChain =
+    tier === 'CAPABLE'
+      ? [CAPABLE_GEMINI_MODEL, FAST_GEMINI_MODEL]
+      : [FAST_GEMINI_MODEL, CAPABLE_GEMINI_MODEL];
   const raw = (requestedModel ?? getRuntimeSecret('GEMINI_MODEL')).trim();
   if (raw && !/^gemini-(1\.5|2\.0|2\.5)-/i.test(raw) && !/^gemini-3\.8-/i.test(raw)) {
-    return raw === FALLBACK_GEMINI_MODEL
-      ? [raw, DEFAULT_GEMINI_MODEL]
-      : [raw, DEFAULT_GEMINI_MODEL, FALLBACK_GEMINI_MODEL];
+    return [raw, ...baseChain.filter((m) => m !== raw)];
   }
-  return [DEFAULT_GEMINI_MODEL, FALLBACK_GEMINI_MODEL];
+  return baseChain;
 }
 
 /**
@@ -176,7 +185,7 @@ export class GeminiProviderAdapter implements AiProviderAdapter {
     const usage = await this.getUsageStatus();
     if (!usage.allowed) return null;
 
-    const models = resolveGeminiModelChain(this.requestedModel);
+    const models = resolveGeminiModelChain(this.requestedModel, options.tier ?? 'FAST');
     const timeoutMs = options.timeoutMs ?? 12_000;
 
     for (const model of models) {
@@ -185,6 +194,9 @@ export class GeminiProviderAdapter implements AiProviderAdapter {
           contents: [{ role: 'user', parts: [{ text: options.prompt }] }],
           generationConfig: {
             maxOutputTokens: options.maxOutputTokens ?? 1024,
+            ...(model === CAPABLE_GEMINI_MODEL
+              ? { thinkingConfig: { thinkingBudget: 512 } }
+              : {}),
             ...(options.jsonMode
               ? { responseMimeType: 'application/json' }
               : {}),

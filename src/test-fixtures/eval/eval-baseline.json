@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-31",
+  "minOverallScore": 95,
+  "minPrimaryProblemMatch": 95,
+  "minEvidenceAccuracy": 100,
+  "minActionability": 95,
+  "minZeroHallucination": 100,
+  "minBrevity": 100
+}

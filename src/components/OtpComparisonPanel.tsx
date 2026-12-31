@@ -16,8 +16,12 @@ interface OtpTimelinesApiResponse {
   synced: boolean;
   syncedAt: string | null;
   patchVersion: string;
+  poolSize: number;
+  distinctOtpsCount: number;
   totalCachedOtpMatches: number;
   hasRiotApiKey: boolean;
+  availableEnemyJunglers: Array<{ id: number; name: string }>;
+  availablePatches: string[];
   comparison: OtpComparisonResult;
 }
 
@@ -27,18 +31,24 @@ export function OtpComparisonPanel({
 }: OtpComparisonPanelProps) {
   const [style, setStyle] = useState<KaynForm | 'ALL'>('ALL');
   const [mapSide, setMapSide] = useState<MapSide | 'ALL'>('ALL');
+  const [enemyJunglerId, setEnemyJunglerId] = useState<string>('');
+  const [patchFilter, setPatchFilter] = useState<string>('');
+  const [poolSize, setPoolSize] = useState<number>(8);
   const [data, setData] = useState<OtpTimelinesApiResponse | null>(null);
   const [syncing, setSyncing] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const loadComparison = useCallback(async () => {
     const query = new URLSearchParams({ style, mapSide });
+    if (enemyJunglerId) query.set('enemyJunglerId', enemyJunglerId);
+    if (patchFilter) query.set('patch', patchFilter);
     const res = await fetch(`/api/otp-timelines?${query.toString()}`);
     if (!res.ok) return;
     const json = (await res.json()) as OtpTimelinesApiResponse;
     setData(json);
+    if (typeof json.poolSize === 'number') setPoolSize(json.poolSize);
     onOtpPointsChange?.(json.comparison.otpMinutePoints);
-  }, [style, mapSide, onOtpPointsChange]);
+  }, [style, mapSide, enemyJunglerId, patchFilter, onOtpPointsChange]);
 
   useEffect(() => {
     void loadComparison();
@@ -48,7 +58,11 @@ export function OtpComparisonPanel({
     setSyncing(true);
     setErrorMsg(null);
     try {
-      const res = await fetch('/api/otp-timelines', { method: 'POST' });
+      const res = await fetch('/api/otp-timelines', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ poolSize }),
+      });
       const body = (await res.json()) as { error?: string };
       if (!res.ok) {
         setErrorMsg(body.error ?? 'No se pudieron sincronizar los OTPs.');
@@ -72,11 +86,11 @@ export function OtpComparisonPanel({
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
         <div>
           <h3 className="text-sm font-semibold text-[var(--text-primary)]">
-            Comparación contra OTPs (Cesaroxx &amp; Void)
+            Referencia de OTPs de elo alto (anonimizada)
           </h3>
           <p className="mt-0.5 text-[11px] text-[var(--text-muted)] tabular-nums">
             {comp
-              ? `Tus partidas: ${comp.mySampleSize} · OTPs: ${comp.otpSampleSize} (Cesaroxx: ${comp.otpBreakdown.Cesaroxx}, Void: ${comp.otpBreakdown.Void})`
+              ? `Tus partidas: ${comp.mySampleSize} · OTPs: ${comp.otpSampleSize} partidas de ${comp.distinctOtpsCount} jugador(es)`
               : 'Cargando comparación...'}
             {data?.syncedAt
               ? ` · Sync: ${new Date(data.syncedAt).toLocaleString('es-AR')}`
@@ -97,6 +111,32 @@ export function OtpComparisonPanel({
             <option value="BLUE">Azul</option>
           </select>
           <select
+            aria-label="Filtrar jungla rival OTP"
+            value={enemyJunglerId}
+            onChange={(e) => setEnemyJunglerId(e.target.value)}
+            className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-1 text-xs text-[var(--text-primary)]"
+          >
+            <option value="">Todos los junglas</option>
+            {(data?.availableEnemyJunglers ?? []).map((jg) => (
+              <option key={jg.id} value={String(jg.id)}>
+                vs {jg.name}
+              </option>
+            ))}
+          </select>
+          <select
+            aria-label="Filtrar parche OTP"
+            value={patchFilter}
+            onChange={(e) => setPatchFilter(e.target.value)}
+            className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-1 text-xs text-[var(--text-primary)]"
+          >
+            <option value="">Todos los parches</option>
+            {(data?.availablePatches ?? []).map((p) => (
+              <option key={p} value={p}>
+                Parche {p}
+              </option>
+            ))}
+          </select>
+          <select
             aria-label="Filtrar lado OTP"
             value={mapSide}
             onChange={(e) => setMapSide(e.target.value as MapSide | 'ALL')}
@@ -106,13 +146,24 @@ export function OtpComparisonPanel({
             <option value="BLUE_SIDE">Lado Azul</option>
             <option value="RED_SIDE">Lado Rojo</option>
           </select>
+          <select
+            aria-label="Tamaño de muestra OTP"
+            value={String(poolSize)}
+            onChange={(e) => setPoolSize(Number(e.target.value))}
+            className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-1 text-xs text-[var(--text-primary)]"
+          >
+            <option value="4">Pool: 4 OTPs</option>
+            <option value="8">Pool: 8 OTPs</option>
+            <option value="12">Pool: 12 OTPs</option>
+            <option value="18">Pool: 18 OTPs</option>
+          </select>
           <button
             type="button"
             disabled={!hasRiotApiKey || syncing}
             onClick={() => void handleSync()}
             className="rounded-md border border-purple-400/50 bg-purple-500/20 px-2.5 py-1 text-[11px] font-semibold text-purple-100 hover:bg-purple-500/30 disabled:opacity-40"
           >
-            {syncing ? 'Sincronizando...' : 'Sincronizar timelines OTP'}
+            {syncing ? 'Sincronizando...' : 'Sincronizar OTPs'}
           </button>
         </div>
       </div>

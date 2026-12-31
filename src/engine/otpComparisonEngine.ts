@@ -2,10 +2,11 @@ import type { KaynForm, MapSide } from '@/engine/types';
 import { extractMatchMetrics } from '@/engine/personalCoachEngine';
 import type { NormalizedPersonalMatch } from '@/lib/personalCoachSchemas';
 
-export type OtpTag = 'Cesaroxx' | 'Void';
+export type OtpTag = string;
 
 export interface OtpCachedMatch {
   otpTag: OtpTag;
+  regionBucket?: 'americas' | 'europe' | 'asia';
   match: NormalizedPersonalMatch;
 }
 
@@ -48,7 +49,10 @@ export interface OtpComparisonResult {
   filters: OtpComparisonFilters;
   mySampleSize: number;
   otpSampleSize: number;
+  distinctOtpsCount: number;
   otpBreakdown: Record<OtpTag, number>;
+  availablePatches: string[];
+  availableEnemyJunglerIds: number[];
   sampleWarning: string | null;
   metrics: OtpMetricRow[];
   otpCoreItemIds: Array<{ itemId: number; count: number; sharePercent: number }>;
@@ -162,10 +166,24 @@ export function compareAgainstOtps(params: {
     matchesFilters(o.match, params.filters)
   );
 
-  const otpBreakdown: Record<OtpTag, number> = { Cesaroxx: 0, Void: 0 };
+  const otpBreakdown: Record<OtpTag, number> = {};
   for (const o of otpFiltered) {
     otpBreakdown[o.otpTag] = (otpBreakdown[o.otpTag] ?? 0) + 1;
   }
+  const distinctOtpsCount = Object.keys(otpBreakdown).length;
+
+  const patchSet = new Set<string>();
+  const jgSet = new Set<number>();
+  for (const o of params.otpMatches) {
+    patchSet.add(majorMinorOf(o.match.gameVersion));
+    if (o.match.enemyJunglerId) jgSet.add(o.match.enemyJunglerId);
+  }
+  for (const m of params.myMatches) {
+    patchSet.add(majorMinorOf(m.gameVersion));
+    if (m.enemyJunglerId) jgSet.add(m.enemyJunglerId);
+  }
+  const availablePatches = Array.from(patchSet).sort((a, b) => b.localeCompare(a));
+  const availableEnemyJunglerIds = Array.from(jgSet).sort((a, b) => a - b);
 
   const extractAll = (list: readonly NormalizedPersonalMatch[]) => {
     const metrics = list.map((m) =>
@@ -289,7 +307,10 @@ export function compareAgainstOtps(params: {
     filters: params.filters,
     mySampleSize: myFiltered.length,
     otpSampleSize: otpFiltered.length,
+    distinctOtpsCount,
     otpBreakdown,
+    availablePatches,
+    availableEnemyJunglerIds,
     sampleWarning,
     metrics,
     otpCoreItemIds,

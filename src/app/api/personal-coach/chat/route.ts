@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { computeMatchSignals } from '@/engine/matchSignalsEngine';
 import { compareAgainstOtps } from '@/engine/otpComparisonEngine';
 import { buildPersonalCoachDiagnosis } from '@/engine/personalCoachEngine';
 import { GeminiProviderAdapter } from '@/lib/aiProviderAdapter';
@@ -11,6 +12,7 @@ import {
   readCoachMemory,
   saveCoachMemory,
 } from '@/lib/coachMemoryStore';
+import { loadKaynKnowledgeBase } from '@/lib/kaynKnowledgeStore';
 import { readCachedOtpTimelines } from '@/lib/otpTimelineSync';
 import { syncPatchData } from '@/lib/patchSync';
 import { FocusMetricKeySchema } from '@/lib/personalCoachSchemas';
@@ -105,7 +107,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ saved: true, memory: updated });
   }
 
-  const [matches, benchmarks, matchupNotes, existingRoutine, settings, patch, memory] =
+  const [matches, benchmarks, matchupNotes, existingRoutine, settings, patch, memory, knowledgeEntries] =
     await Promise.all([
       listPersonalMatches(),
       loadCoachBenchmarks(),
@@ -114,7 +116,10 @@ export async function POST(request: Request) {
       readPersonalCoachSettings(),
       syncPatchData().catch(() => null),
       readCoachMemory(),
+      loadKaynKnowledgeBase().catch(() => []),
     ]);
+
+  const itemsById = new Map((patch?.items ?? []).map((i) => [i.id, i]));
 
   const completedItemIds = new Set(
     (patch?.items ?? []).filter((i) => i.totalGold >= 2200).map((i) => i.id)
@@ -143,6 +148,9 @@ export async function POST(request: Request) {
     ? await readCachedOtpTimelines(patch.meta.patchVersion)
     : null;
   const soloqMatches = matches.filter((m) => m.queueBucket === 'SOLOQ');
+  const matchSignals = soloqMatches
+    .slice(0, 5)
+    .map((m) => computeMatchSignals(m, itemsById));
   const otpComparison = cachedOtp
     ? compareAgainstOtps({
         myMatches: soloqMatches,
@@ -161,6 +169,8 @@ export async function POST(request: Request) {
     diagnosis,
     memory: evaluatedMemory,
     otpComparison,
+    matchSignals,
+    knowledgeEntries,
     aiAdapter: adapter,
   });
 

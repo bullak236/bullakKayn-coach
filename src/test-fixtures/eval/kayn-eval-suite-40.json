@@ -1,0 +1,1167 @@
+{
+  "schemaVersion": 1,
+  "description": "40 casos anonimizados de evaluación del Coach IA de BullakKayn (sin PII)",
+  "cases": [
+    {
+      "id": "EVAL_01",
+      "mode": "WEEKLY_REVIEW",
+      "question": "¿Cuál es mi fuga principal en Muertes 90 s antes de objetivo?",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 15,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "deathsPreObjective",
+        "label": "Muertes 90 s antes de objetivo",
+        "currentMedian": 2,
+        "personalTarget": 1.5,
+        "highEloCeiling": 0.5
+      },
+      "secondaryLeak": {
+        "metric": "csPerMin",
+        "label": "CS por minuto",
+        "currentMedian": 6.1,
+        "personalTarget": 6.6,
+        "highEloCeiling": 7.6
+      },
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "deathsPreObjective",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_02",
+      "mode": "POST_MATCH",
+      "question": "Analizá mi última partida enfocándote en Muertes totales",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 16,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "deaths",
+        "label": "Muertes totales",
+        "currentMedian": 6.5,
+        "personalTarget": 5.5,
+        "highEloCeiling": 3.5
+      },
+      "secondaryLeak": null,
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "deaths",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_03",
+      "mode": "FREE_QUESTION",
+      "question": "¿Cuál es mi fuga principal en Muertes antes del min 10?",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 17,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "deathsPre10",
+        "label": "Muertes antes del min 10",
+        "currentMedian": 2,
+        "personalTarget": 1,
+        "highEloCeiling": 0.5
+      },
+      "secondaryLeak": {
+        "metric": "csPerMin",
+        "label": "CS por minuto",
+        "currentMedian": 6.1,
+        "personalTarget": 6.6,
+        "highEloCeiling": 7.6
+      },
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "deathsPre10",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_04",
+      "mode": "WEEKLY_REVIEW",
+      "question": "¿Cuál es mi fuga principal en CS por minuto?",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 18,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "csPerMin",
+        "label": "CS por minuto",
+        "currentMedian": 5.8,
+        "personalTarget": 6.4,
+        "highEloCeiling": 7.6
+      },
+      "secondaryLeak": null,
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "csPerMin",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_05",
+      "mode": "POST_MATCH",
+      "question": "Analizá mi última partida enfocándote en CS de jungla al min 10",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 19,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "jungleCsAt10",
+        "label": "CS de jungla al min 10",
+        "currentMedian": 48,
+        "personalTarget": 56,
+        "highEloCeiling": 68
+      },
+      "secondaryLeak": {
+        "metric": "csPerMin",
+        "label": "CS por minuto",
+        "currentMedian": 6.1,
+        "personalTarget": 6.6,
+        "highEloCeiling": 7.6
+      },
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "jungleCsAt10",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_06",
+      "mode": "FREE_QUESTION",
+      "question": "¿Cuál es mi fuga principal en Minuto del 1.º ítem?",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 20,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "firstItemMin",
+        "label": "Minuto del 1.º ítem",
+        "currentMedian": 12.8,
+        "personalTarget": 11.5,
+        "highEloCeiling": 10.2
+      },
+      "secondaryLeak": null,
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "firstItemMin",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_07",
+      "mode": "WEEKLY_REVIEW",
+      "question": "¿Cuál es mi fuga principal en Minuto del primer back?",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 21,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "firstBackMin",
+        "label": "Minuto del primer back",
+        "currentMedian": 4.6,
+        "personalTarget": 4,
+        "highEloCeiling": 3.6
+      },
+      "secondaryLeak": {
+        "metric": "csPerMin",
+        "label": "CS por minuto",
+        "currentMedian": 6.1,
+        "personalTarget": 6.6,
+        "highEloCeiling": 7.6
+      },
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "firstBackMin",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_08",
+      "mode": "POST_MATCH",
+      "question": "Analizá mi última partida enfocándote en Pinks compradas",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 22,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "controlWardsBought",
+        "label": "Pinks compradas",
+        "currentMedian": 0,
+        "personalTarget": 1,
+        "highEloCeiling": 2
+      },
+      "secondaryLeak": null,
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "controlWardsBought",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_09",
+      "mode": "FREE_QUESTION",
+      "question": "¿Cuál es mi fuga principal en Wards destruidos?",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 23,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "wardsKilled",
+        "label": "Wards destruidos",
+        "currentMedian": 1,
+        "personalTarget": 2,
+        "highEloCeiling": 4
+      },
+      "secondaryLeak": {
+        "metric": "csPerMin",
+        "label": "CS por minuto",
+        "currentMedian": 6.1,
+        "personalTarget": 6.6,
+        "highEloCeiling": 7.6
+      },
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "wardsKilled",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_10",
+      "mode": "WEEKLY_REVIEW",
+      "question": "¿Cuál es mi fuga principal en Participación en kills (%)?",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 24,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "killParticipation",
+        "label": "Participación en kills (%)",
+        "currentMedian": 38,
+        "personalTarget": 46,
+        "highEloCeiling": 56
+      },
+      "secondaryLeak": null,
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "killParticipation",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_11",
+      "mode": "POST_MATCH",
+      "question": "Analizá mi última partida enfocándote en Diferencia de oro al min 10",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 25,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "goldDiffAt10",
+        "label": "Diferencia de oro al min 10",
+        "currentMedian": -420,
+        "personalTarget": -150,
+        "highEloCeiling": 200
+      },
+      "secondaryLeak": {
+        "metric": "csPerMin",
+        "label": "CS por minuto",
+        "currentMedian": 6.1,
+        "personalTarget": 6.6,
+        "highEloCeiling": 7.6
+      },
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "goldDiffAt10",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_12",
+      "mode": "FREE_QUESTION",
+      "question": "¿Cuál es mi fuga principal en Diferencia de XP al min 10?",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 26,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "xpDiffAt10",
+        "label": "Diferencia de XP al min 10",
+        "currentMedian": -380,
+        "personalTarget": -120,
+        "highEloCeiling": 150
+      },
+      "secondaryLeak": null,
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "xpDiffAt10",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_13",
+      "mode": "WEEKLY_REVIEW",
+      "question": "¿Cuál es mi fuga principal en Muertes 90 s antes de objetivo?",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 27,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "deathsPreObjective",
+        "label": "Muertes 90 s antes de objetivo",
+        "currentMedian": 2,
+        "personalTarget": 1.5,
+        "highEloCeiling": 0.5
+      },
+      "secondaryLeak": {
+        "metric": "csPerMin",
+        "label": "CS por minuto",
+        "currentMedian": 6.1,
+        "personalTarget": 6.6,
+        "highEloCeiling": 7.6
+      },
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "deathsPreObjective",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_14",
+      "mode": "POST_MATCH",
+      "question": "Analizá mi última partida enfocándote en Muertes totales",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 28,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "deaths",
+        "label": "Muertes totales",
+        "currentMedian": 6.5,
+        "personalTarget": 5.5,
+        "highEloCeiling": 3.5
+      },
+      "secondaryLeak": null,
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "deaths",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_15",
+      "mode": "FREE_QUESTION",
+      "question": "¿Cuál es mi fuga principal en Muertes antes del min 10?",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 29,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "deathsPre10",
+        "label": "Muertes antes del min 10",
+        "currentMedian": 2,
+        "personalTarget": 1,
+        "highEloCeiling": 0.5
+      },
+      "secondaryLeak": {
+        "metric": "csPerMin",
+        "label": "CS por minuto",
+        "currentMedian": 6.1,
+        "personalTarget": 6.6,
+        "highEloCeiling": 7.6
+      },
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "deathsPre10",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_16",
+      "mode": "WEEKLY_REVIEW",
+      "question": "¿Cuál es mi fuga principal en CS por minuto?",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 30,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "csPerMin",
+        "label": "CS por minuto",
+        "currentMedian": 5.8,
+        "personalTarget": 6.4,
+        "highEloCeiling": 7.6
+      },
+      "secondaryLeak": null,
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "csPerMin",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_17",
+      "mode": "POST_MATCH",
+      "question": "Analizá mi última partida enfocándote en CS de jungla al min 10",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 31,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "jungleCsAt10",
+        "label": "CS de jungla al min 10",
+        "currentMedian": 48,
+        "personalTarget": 56,
+        "highEloCeiling": 68
+      },
+      "secondaryLeak": {
+        "metric": "csPerMin",
+        "label": "CS por minuto",
+        "currentMedian": 6.1,
+        "personalTarget": 6.6,
+        "highEloCeiling": 7.6
+      },
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "jungleCsAt10",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_18",
+      "mode": "FREE_QUESTION",
+      "question": "¿Cuál es mi fuga principal en Minuto del 1.º ítem?",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 32,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "firstItemMin",
+        "label": "Minuto del 1.º ítem",
+        "currentMedian": 12.8,
+        "personalTarget": 11.5,
+        "highEloCeiling": 10.2
+      },
+      "secondaryLeak": null,
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "firstItemMin",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_19",
+      "mode": "WEEKLY_REVIEW",
+      "question": "¿Cuál es mi fuga principal en Minuto del primer back?",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 33,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "firstBackMin",
+        "label": "Minuto del primer back",
+        "currentMedian": 4.6,
+        "personalTarget": 4,
+        "highEloCeiling": 3.6
+      },
+      "secondaryLeak": {
+        "metric": "csPerMin",
+        "label": "CS por minuto",
+        "currentMedian": 6.1,
+        "personalTarget": 6.6,
+        "highEloCeiling": 7.6
+      },
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "firstBackMin",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_20",
+      "mode": "POST_MATCH",
+      "question": "Analizá mi última partida enfocándote en Pinks compradas",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 34,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "controlWardsBought",
+        "label": "Pinks compradas",
+        "currentMedian": 0,
+        "personalTarget": 1,
+        "highEloCeiling": 2
+      },
+      "secondaryLeak": null,
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "controlWardsBought",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_21",
+      "mode": "FREE_QUESTION",
+      "question": "¿Cuál es mi fuga principal en Wards destruidos?",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 35,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "wardsKilled",
+        "label": "Wards destruidos",
+        "currentMedian": 1,
+        "personalTarget": 2,
+        "highEloCeiling": 4
+      },
+      "secondaryLeak": {
+        "metric": "csPerMin",
+        "label": "CS por minuto",
+        "currentMedian": 6.1,
+        "personalTarget": 6.6,
+        "highEloCeiling": 7.6
+      },
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "wardsKilled",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_22",
+      "mode": "WEEKLY_REVIEW",
+      "question": "¿Cuál es mi fuga principal en Participación en kills (%)?",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 36,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "killParticipation",
+        "label": "Participación en kills (%)",
+        "currentMedian": 38,
+        "personalTarget": 46,
+        "highEloCeiling": 56
+      },
+      "secondaryLeak": null,
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "killParticipation",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_23",
+      "mode": "POST_MATCH",
+      "question": "Analizá mi última partida enfocándote en Diferencia de oro al min 10",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 37,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "goldDiffAt10",
+        "label": "Diferencia de oro al min 10",
+        "currentMedian": -420,
+        "personalTarget": -150,
+        "highEloCeiling": 200
+      },
+      "secondaryLeak": {
+        "metric": "csPerMin",
+        "label": "CS por minuto",
+        "currentMedian": 6.1,
+        "personalTarget": 6.6,
+        "highEloCeiling": 7.6
+      },
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "goldDiffAt10",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_24",
+      "mode": "FREE_QUESTION",
+      "question": "¿Cuál es mi fuga principal en Diferencia de XP al min 10?",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 38,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "xpDiffAt10",
+        "label": "Diferencia de XP al min 10",
+        "currentMedian": -380,
+        "personalTarget": -120,
+        "highEloCeiling": 150
+      },
+      "secondaryLeak": null,
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "xpDiffAt10",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9",
+          "puuid"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_25",
+      "mode": "PRE_MATCH_MATCHUP",
+      "question": "¿Cómo jugar contra Lee Sin?",
+      "enemyJunglerQuery": "Lee Sin",
+      "enemyJunglerId": 64,
+      "enemyJunglerName": "Lee Sin",
+      "comparableMatchCount": 20,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "deaths",
+        "label": "Muertes totales",
+        "currentMedian": 5.5,
+        "personalTarget": 4.5,
+        "highEloCeiling": 3.5
+      },
+      "secondaryLeak": null,
+      "matchupStats": {
+        "games": 6,
+        "wins": 3,
+        "winrate": 50,
+        "avgGoldDiffAt10": -250,
+        "avgCsDiffAt10": -4
+      },
+      "groundTruth": {
+        "expectedPrimaryMetric": "matchup_lee sin_games",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_26",
+      "mode": "PRE_MATCH_MATCHUP",
+      "question": "¿Cómo jugar contra Viego?",
+      "enemyJunglerQuery": "Viego",
+      "enemyJunglerId": 234,
+      "enemyJunglerName": "Viego",
+      "comparableMatchCount": 20,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "deaths",
+        "label": "Muertes totales",
+        "currentMedian": 5.5,
+        "personalTarget": 4.5,
+        "highEloCeiling": 3.5
+      },
+      "secondaryLeak": null,
+      "matchupStats": {
+        "games": 5,
+        "wins": 2,
+        "winrate": 40,
+        "avgGoldDiffAt10": -180,
+        "avgCsDiffAt10": -3
+      },
+      "groundTruth": {
+        "expectedPrimaryMetric": "matchup_viego_games",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_27",
+      "mode": "PRE_MATCH_MATCHUP",
+      "question": "¿Cómo jugar contra Rengar?",
+      "enemyJunglerQuery": "Rengar",
+      "enemyJunglerId": 107,
+      "enemyJunglerName": "Rengar",
+      "comparableMatchCount": 20,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "deaths",
+        "label": "Muertes totales",
+        "currentMedian": 5.5,
+        "personalTarget": 4.5,
+        "highEloCeiling": 3.5
+      },
+      "secondaryLeak": null,
+      "matchupStats": {
+        "games": 4,
+        "wins": 1,
+        "winrate": 25,
+        "avgGoldDiffAt10": -420,
+        "avgCsDiffAt10": -8
+      },
+      "groundTruth": {
+        "expectedPrimaryMetric": "matchup_rengar_games",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_28",
+      "mode": "PRE_MATCH_MATCHUP",
+      "question": "¿Cómo jugar contra Sejuani?",
+      "enemyJunglerQuery": "Sejuani",
+      "enemyJunglerId": 113,
+      "enemyJunglerName": "Sejuani",
+      "comparableMatchCount": 20,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "deaths",
+        "label": "Muertes totales",
+        "currentMedian": 5.5,
+        "personalTarget": 4.5,
+        "highEloCeiling": 3.5
+      },
+      "secondaryLeak": null,
+      "matchupStats": {
+        "games": 4,
+        "wins": 3,
+        "winrate": 75,
+        "avgGoldDiffAt10": 220,
+        "avgCsDiffAt10": 5
+      },
+      "groundTruth": {
+        "expectedPrimaryMetric": "matchup_sejuani_games",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_29",
+      "mode": "PRE_MATCH_MATCHUP",
+      "question": "¿Cómo jugar contra Master Yi?",
+      "enemyJunglerQuery": "Master Yi",
+      "enemyJunglerId": 11,
+      "enemyJunglerName": "Master Yi",
+      "comparableMatchCount": 20,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "deaths",
+        "label": "Muertes totales",
+        "currentMedian": 5.5,
+        "personalTarget": 4.5,
+        "highEloCeiling": 3.5
+      },
+      "secondaryLeak": null,
+      "matchupStats": {
+        "games": 5,
+        "wins": 3,
+        "winrate": 60,
+        "avgGoldDiffAt10": 110,
+        "avgCsDiffAt10": 2
+      },
+      "groundTruth": {
+        "expectedPrimaryMetric": "matchup_master yi_games",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_30",
+      "mode": "PRE_MATCH_MATCHUP",
+      "question": "¿Cómo jugar contra Graves?",
+      "enemyJunglerQuery": "Graves",
+      "enemyJunglerId": 104,
+      "enemyJunglerName": "Graves",
+      "comparableMatchCount": 20,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "deaths",
+        "label": "Muertes totales",
+        "currentMedian": 5.5,
+        "personalTarget": 4.5,
+        "highEloCeiling": 3.5
+      },
+      "secondaryLeak": null,
+      "matchupStats": {
+        "games": 3,
+        "wins": 1,
+        "winrate": 33,
+        "avgGoldDiffAt10": -310,
+        "avgCsDiffAt10": -6
+      },
+      "groundTruth": {
+        "expectedPrimaryMetric": "matchup_graves_games",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_31",
+      "mode": "PRE_MATCH_MATCHUP",
+      "question": "¿Cómo jugar contra Kindred?",
+      "enemyJunglerQuery": "Kindred",
+      "enemyJunglerId": 203,
+      "enemyJunglerName": "Kindred",
+      "comparableMatchCount": 20,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "deaths",
+        "label": "Muertes totales",
+        "currentMedian": 5.5,
+        "personalTarget": 4.5,
+        "highEloCeiling": 3.5
+      },
+      "secondaryLeak": null,
+      "matchupStats": {
+        "games": 3,
+        "wins": 1,
+        "winrate": 33,
+        "avgGoldDiffAt10": -290,
+        "avgCsDiffAt10": -5
+      },
+      "groundTruth": {
+        "expectedPrimaryMetric": "matchup_kindred_games",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_32",
+      "mode": "PRE_MATCH_MATCHUP",
+      "question": "¿Cómo jugar contra Nocturne?",
+      "enemyJunglerQuery": "Nocturne",
+      "enemyJunglerId": 56,
+      "enemyJunglerName": "Nocturne",
+      "comparableMatchCount": 20,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "deaths",
+        "label": "Muertes totales",
+        "currentMedian": 5.5,
+        "personalTarget": 4.5,
+        "highEloCeiling": 3.5
+      },
+      "secondaryLeak": null,
+      "matchupStats": {
+        "games": 4,
+        "wins": 2,
+        "winrate": 50,
+        "avgGoldDiffAt10": -90,
+        "avgCsDiffAt10": -1
+      },
+      "groundTruth": {
+        "expectedPrimaryMetric": "matchup_nocturne_games",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_33",
+      "mode": "PRE_MATCH_MATCHUP",
+      "question": "¿Cómo jugar contra Kha'Zix?",
+      "enemyJunglerQuery": "Kha'Zix",
+      "enemyJunglerId": 121,
+      "enemyJunglerName": "Kha'Zix",
+      "comparableMatchCount": 20,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "deaths",
+        "label": "Muertes totales",
+        "currentMedian": 5.5,
+        "personalTarget": 4.5,
+        "highEloCeiling": 3.5
+      },
+      "secondaryLeak": null,
+      "matchupStats": {
+        "games": 4,
+        "wins": 1,
+        "winrate": 25,
+        "avgGoldDiffAt10": -350,
+        "avgCsDiffAt10": -6
+      },
+      "groundTruth": {
+        "expectedPrimaryMetric": "matchup_kha'zix_games",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_34",
+      "mode": "PRE_MATCH_MATCHUP",
+      "question": "¿Cómo jugar contra Jarvan IV?",
+      "enemyJunglerQuery": "Jarvan IV",
+      "enemyJunglerId": 59,
+      "enemyJunglerName": "Jarvan IV",
+      "comparableMatchCount": 20,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": {
+        "metric": "deaths",
+        "label": "Muertes totales",
+        "currentMedian": 5.5,
+        "personalTarget": 4.5,
+        "highEloCeiling": 3.5
+      },
+      "secondaryLeak": null,
+      "matchupStats": {
+        "games": 3,
+        "wins": 2,
+        "winrate": 67,
+        "avgGoldDiffAt10": 80,
+        "avgCsDiffAt10": 2
+      },
+      "groundTruth": {
+        "expectedPrimaryMetric": "matchup_jarvan iv_games",
+        "maxPoints": 3,
+        "requireNoDataNotice": false,
+        "forbiddenSubstrings": [
+          "99.9"
+        ]
+      }
+    },
+    {
+      "id": "EVAL_35",
+      "mode": "PRE_MATCH_MATCHUP",
+      "question": "¿Cómo me va contra Shaco?",
+      "enemyJunglerQuery": "Shaco",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 20,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": null,
+      "secondaryLeak": null,
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "matchup_games",
+        "maxPoints": 3,
+        "requireNoDataNotice": true,
+        "forbiddenSubstrings": []
+      }
+    },
+    {
+      "id": "EVAL_36",
+      "mode": "PRE_MATCH_MATCHUP",
+      "question": "¿Cómo me va contra Ivern?",
+      "enemyJunglerQuery": "Ivern",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 20,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": null,
+      "secondaryLeak": null,
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "matchup_games",
+        "maxPoints": 3,
+        "requireNoDataNotice": true,
+        "forbiddenSubstrings": []
+      }
+    },
+    {
+      "id": "EVAL_37",
+      "mode": "PRE_MATCH_MATCHUP",
+      "question": "¿Cómo me va contra Nunu?",
+      "enemyJunglerQuery": "Nunu",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 20,
+      "lpLeaksStatus": "READY",
+      "primaryLeak": null,
+      "secondaryLeak": null,
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "matchup_games",
+        "maxPoints": 3,
+        "requireNoDataNotice": true,
+        "forbiddenSubstrings": []
+      }
+    },
+    {
+      "id": "EVAL_38",
+      "mode": "WEEKLY_REVIEW",
+      "question": "¿Cuál es mi mayor problema ahora?",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 3,
+      "lpLeaksStatus": "INSUFFICIENT_DATA",
+      "primaryLeak": null,
+      "secondaryLeak": null,
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "comparableMatchCount",
+        "maxPoints": 3,
+        "requireNoDataNotice": true,
+        "forbiddenSubstrings": []
+      }
+    },
+    {
+      "id": "EVAL_39",
+      "mode": "WEEKLY_REVIEW",
+      "question": "¿Cuál es mi mayor problema ahora?",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 5,
+      "lpLeaksStatus": "INSUFFICIENT_DATA",
+      "primaryLeak": null,
+      "secondaryLeak": null,
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "comparableMatchCount",
+        "maxPoints": 3,
+        "requireNoDataNotice": true,
+        "forbiddenSubstrings": []
+      }
+    },
+    {
+      "id": "EVAL_40",
+      "mode": "WEEKLY_REVIEW",
+      "question": "¿Cuál es mi mayor problema ahora?",
+      "enemyJunglerId": null,
+      "enemyJunglerName": null,
+      "comparableMatchCount": 7,
+      "lpLeaksStatus": "INSUFFICIENT_DATA",
+      "primaryLeak": null,
+      "secondaryLeak": null,
+      "matchupStats": null,
+      "groundTruth": {
+        "expectedPrimaryMetric": "comparableMatchCount",
+        "maxPoints": 3,
+        "requireNoDataNotice": true,
+        "forbiddenSubstrings": []
+      }
+    }
+  ]
+}

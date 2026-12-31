@@ -1,11 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import type { AiProviderAdapter } from '@/lib/aiProviderAdapter';
-import { runCoachChatTurn } from '@/lib/coachChatEngine';
-import { defaultCoachMemory } from '@/lib/coachMemoryStore';
+import type { KaynKnowledgeEntry } from '@/engine/kaynKnowledgeBase';
 import type { PersonalCoachDiagnosis } from '@/engine/personalCoachEngine';
+import type { AiProviderAdapter } from '@/lib/aiProviderAdapter';
+import {
+  buildFactLedger,
+  runCoachChatTurn,
+  verifyStructuredAssertions,
+  type StructuredAssertion,
+} from '@/lib/coachChatEngine';
+import { defaultCoachMemory } from '@/lib/coachMemoryStore';
 import type { NormalizedPersonalMatch } from '@/lib/personalCoachSchemas';
 
-function makeMatch(gameId: number, deaths = 4): NormalizedPersonalMatch {
+function makeMatch(gameId: number, deaths: number, totalCs = 200): NormalizedPersonalMatch {
   return {
     schemaVersion: 1,
     matchKey: `LA2_${gameId}`,
@@ -34,8 +40,8 @@ function makeMatch(gameId: number, deaths = 4): NormalizedPersonalMatch {
       deaths,
       assists: 6,
       laneMinionsKilled: 20,
-      jungleMinionsKilled: 180,
-      totalCs: 200,
+      jungleMinionsKilled: totalCs - 20,
+      totalCs,
       totalDamageToChampions: 24000,
       visionScore: 22,
       controlWardsBought: 2,
@@ -72,6 +78,19 @@ const SAMPLE_DIAG: PersonalCoachDiagnosis = {
       personalTarget: 5,
       highEloCeiling: 3.5,
       normalizedGap: 0.72,
+      winVsLossHint: null,
+    },
+    {
+      metric: 'csPerMin',
+      label: 'CS por minuto',
+      description: 'Subir CS por minuto',
+      direction: 'HIGHER_IS_BETTER',
+      sampleSize: 12,
+      matchKeys: ['LA2_1001', 'LA2_1002'],
+      currentMedian: 6.9,
+      personalTarget: 7.4,
+      highEloCeiling: 7.8,
+      normalizedGap: 0.4,
       winVsLossHint: null,
     },
   ],
@@ -128,7 +147,35 @@ const SAMPLE_DIAG: PersonalCoachDiagnosis = {
   availablePatches: ['16.24'],
 };
 
-function makeFakeAi(output: string): AiProviderAdapter {
+const SAMPLE_KB: KaynKnowledgeEntry[] = [
+  {
+    id: 'mu_leesin_64',
+    category: 'MATCHUP',
+    title: 'Vs Lee Sin',
+    patch: '16.24',
+    source: 'Interna',
+    confidence: 'HIGH',
+    verifiedByUser: true,
+    conditions: { enemyJunglerIds: [64], phases: ['EARLY'] },
+    summary: 'Lee Sin castiga nivel 3.',
+    actionableRule: 'Empezá opuesto y evitá primer cangrejo sin prio.',
+  },
+  {
+    id: 'mistake_no_form_duel',
+    category: 'COMMON_MISTAKE',
+    title: 'No pelear 1v1 sin forma',
+    patch: '16.24',
+    source: 'Interna',
+    confidence: 'HIGH',
+    verifiedByUser: false,
+    conditions: { metrics: ['deaths'] },
+    summary: 'Kayn base pierde duelos tempranos.',
+    actionableRule: 'Priorizá farm y ganks con ventaja numérica.',
+  },
+];
+
+function makeFakeAi(outputs: string[]): AiProviderAdapter {
+  let idx = 0;
   return {
     providerName: 'fake',
     isConfigured: () => true,
@@ -140,80 +187,168 @@ function makeFakeAi(output: string): AiProviderAdapter {
       maxPerDay: 120,
       reason: null,
     }),
-    generateText: async () => ({ text: output, modelUsed: 'fake-model' }),
+    generateText: async () => {
+      const text = outputs[Math.min(idx, outputs.length - 1)]!;
+      idx++;
+      return { text, modelUsed: idx === 1 ? 'analyst-model' : 'reviewer-model' };
+    },
   };
 }
 
-describe('coachChatEngine anti-hallucination guard', () => {
-  it('rejects invented numbers and falls back to verified deterministic answer', async () => {
-    const hallucinatingAi = makeFakeAi(
-      JSON.stringify({
-        answer: 'Tu mediana de muertes es 9.7 y tu winrate oculto es 83% en LA2_1001.',
-        citations: ['LA2_1001'],
-      })
-    );
+describe('coachChatEngine structured verifier (adversarial suite)', () => {
+  const matches = [makeMatch(1001, 4, 200), makeMatch(1002, 7, 175)];
+  const ledger = buildFactLedger({
+    matches,
+    diagnosis: SAMPLE_DIAG,
+    otpComparison: null,
+    matchSignals: [],
+  });
+
+  it('ADVERSARIAL 1: rejects cross-metric number swap (csPerMin value attributed to deaths)', () => {
+    const swapped: StructuredAssertion[] = [
+      {
+        claim: 'Tu mediana de muertes es 6.9.',
+        metric: 'deaths',
+        value: 6.9, // real csPerMin, NOT deaths (5.5)!
+        matchKey: null,
+        knowledgeId: null,
+        action: 'Morí menos.',
+      },
+    ];
+    const result = verifyStructuredAssertions(swapped, ledger, new Set(['mistake_no_form_duel']));
+    expect(result.verified).toHaveLength(0);
+    expect(result.droppedCount).toBe(1);
+    expect(result.reasons[0]).toContain('deaths');
+  });
+
+  it('ADVERSARIAL 2: rejects cross-match number swap (LA2_1001 deaths assigned to LA2_1002)', () => {
+    const swapped: StructuredAssertion[] = [
+      {
+        claim: 'En LA2_1002 tuviste 4 muertes.',
+        metric: 'deaths',
+        value: 4, // LA2_1001 had 4, LA2_1002 had 7!
+        matchKey: 'LA2_1002',
+        knowledgeId: null,
+        action: 'Cuidá los objetivos.',
+      },
+    ];
+    const result = verifyStructuredAssertions(swapped, ledger, new Set());
+    expect(result.verified).toHaveLength(0);
+    expect(result.droppedCount).toBe(1);
+    expect(result.reasons[0]).toContain('LA2_1002');
+  });
+
+  it('ADVERSARIAL 3: rejects fabricated small numbers (1..5 are no longer ignored)', () => {
+    const smallFab: StructuredAssertion[] = [
+      {
+        claim: 'En LA2_1001 tuviste 2 muertes.',
+        metric: 'deaths',
+        value: 2, // actual is 4!
+        matchKey: 'LA2_1001',
+        knowledgeId: null,
+        action: 'Seguí así.',
+      },
+    ];
+    const result = verifyStructuredAssertions(smallFab, ledger, new Set());
+    expect(result.verified).toHaveLength(0);
+    expect(result.droppedCount).toBe(1);
+  });
+
+  it('ADVERSARIAL 4: rejects invented knowledgeId not present in retrieved knowledge', () => {
+    const fakeKb: StructuredAssertion[] = [
+      {
+        claim: 'Tu mediana de muertes es 5.5.',
+        metric: 'deaths',
+        value: 5.5,
+        matchKey: null,
+        knowledgeId: 'kb_inventado_999',
+        action: 'Reducí muertes.',
+      },
+    ];
+    const result = verifyStructuredAssertions(fakeKb, ledger, new Set(['mistake_no_form_duel']));
+    expect(result.verified).toHaveLength(0);
+    expect(result.droppedCount).toBe(1);
+    expect(result.reasons[0]).toContain('knowledgeId');
+  });
+
+  it('ADVERSARIAL 5: enforces max 3 points ordered by priority and drops invalid claims in 3-stage pipeline', async () => {
+    const analystOutput = JSON.stringify({
+      assertions: [
+        { claim: 'Muertes mediana 5.5 vs meta 5.', metric: 'deaths', value: 5.5, matchKey: null, knowledgeId: 'mistake_no_form_duel', action: 'No pelees 1v1 pre-forma.' },
+        { claim: 'En LA2_1002 tuviste 7 muertes.', metric: 'deaths', value: 7, matchKey: 'LA2_1002', knowledgeId: null, action: 'Backeá 60 s antes de dragón.' },
+        { claim: 'CS/min mediana 6.9.', metric: 'csPerMin', value: 6.9, matchKey: null, knowledgeId: null, action: 'Encadená campamentos sin idle.' },
+        { claim: 'En LA2_1001 tuviste 4 muertes.', metric: 'deaths', value: 4, matchKey: 'LA2_1001', knowledgeId: null, action: 'Mantené ese piso.' },
+        { claim: 'Dato falso 99 muertes.', metric: 'deaths', value: 99, matchKey: 'LA2_1001', knowledgeId: null, action: 'Inventado.' },
+      ],
+    });
+    const reviewerOutput = JSON.stringify({
+      assertions: [
+        { claim: 'Muertes mediana 5.5 vs meta 5.', metric: 'deaths', value: 5.5, matchKey: null, knowledgeId: 'mistake_no_form_duel', action: 'No pelees 1v1 pre-forma.' },
+        { claim: 'En LA2_1002 tuviste 7 muertes.', metric: 'deaths', value: 7, matchKey: 'LA2_1002', knowledgeId: null, action: 'Backeá 60 s antes de dragón.' },
+        { claim: 'CS/min mediana 6.9.', metric: 'csPerMin', value: 6.9, matchKey: null, knowledgeId: null, action: 'Encadená campamentos sin idle.' },
+        { claim: 'En LA2_1001 tuviste 4 muertes.', metric: 'deaths', value: 4, matchKey: 'LA2_1001', knowledgeId: null, action: 'Mantené ese piso.' },
+      ],
+    });
+
+    const spyTiers: Array<string | undefined> = [];
+    const baseAi = makeFakeAi([analystOutput, reviewerOutput]);
+    const spyAi: AiProviderAdapter = {
+      ...baseAi,
+      generateText: async (opts) => {
+        spyTiers.push(opts.tier);
+        return baseAi.generateText(opts);
+      },
+    };
 
     const res = await runCoachChatTurn({
       mode: 'WEEKLY_REVIEW',
-      question: '¿Qué estoy haciendo mal esta semana?',
-      matches: [makeMatch(1001), makeMatch(1002)],
+      question: '¿Qué tengo que corregir esta semana?',
+      matches,
       diagnosis: SAMPLE_DIAG,
       memory: defaultCoachMemory(),
       otpComparison: null,
-      aiAdapter: hallucinatingAi,
+      knowledgeEntries: SAMPLE_KB,
+      aiAdapter: spyAi,
+    });
+
+    expect(res.source).toBe('GEMINI');
+    expect(res.verified).toBe(true);
+    expect(res.assertions.length).toBeLessThanOrEqual(3);
+    expect(res.assertions[0]?.metric).toBe('deaths');
+    expect(res.pipelineStages.reviewerApplied).toBe(true);
+    expect(spyTiers).toEqual(['CAPABLE', 'CAPABLE']);
+  });
+
+  it('falls back deterministically when all AI assertions fail structured verification', async () => {
+    const badAi = makeFakeAi([
+      JSON.stringify({
+        assertions: [
+          { claim: 'Tuviste 9.7 muertes.', metric: 'deaths', value: 9.7, matchKey: null, knowledgeId: null, action: 'Algo.' },
+        ],
+      }),
+      JSON.stringify({
+        assertions: [
+          { claim: 'Tuviste 9.7 muertes.', metric: 'deaths', value: 9.7, matchKey: null, knowledgeId: null, action: 'Algo.' },
+        ],
+      }),
+    ]);
+
+    const res = await runCoachChatTurn({
+      mode: 'WEEKLY_REVIEW',
+      question: '¿Qué estoy haciendo mal?',
+      matches,
+      diagnosis: SAMPLE_DIAG,
+      memory: defaultCoachMemory(),
+      otpComparison: null,
+      knowledgeEntries: SAMPLE_KB,
+      aiAdapter: badAi,
     });
 
     expect(res.source).toBe('DETERMINISTIC_FALLBACK');
     expect(res.fallbackReason).toBe('ANTI_HALLUCINATION_GUARD');
     expect(res.answer).not.toContain('9.7');
-    expect(res.answer).not.toContain('83%');
-    expect(res.citations).toContain('LA2_1001');
-  });
-
-  it('rejects non-existent matchKey citations', async () => {
-    const badCiteAi = makeFakeAi(
-      JSON.stringify({
-        answer: 'En LA2_9999999 tus muertes fueron 5.5.',
-        citations: ['LA2_9999999'],
-      })
-    );
-
-    const res = await runCoachChatTurn({
-      mode: 'POST_MATCH',
-      question: 'Analizá mi última partida',
-      matches: [makeMatch(1001), makeMatch(1002)],
-      diagnosis: SAMPLE_DIAG,
-      memory: defaultCoachMemory(),
-      otpComparison: null,
-      aiAdapter: badCiteAi,
-    });
-
-    expect(res.source).toBe('DETERMINISTIC_FALLBACK');
-    expect(res.fallbackReason).toBe('ANTI_HALLUCINATION_GUARD');
-    expect(res.citations).not.toContain('LA2_9999999');
-  });
-
-  it('accepts a verified AI response that cites only grounded numbers and real matchKeys', async () => {
-    const goodAi = makeFakeAi(
-      JSON.stringify({
-        answer: 'Tu mediana de Muertes totales está en 5.5 (meta 5, techo 3.5) en 12 partidas.',
-        citations: ['LA2_1001', 'LA2_1002'],
-      })
-    );
-
-    const res = await runCoachChatTurn({
-      mode: 'FREE_QUESTION',
-      question: '¿Cómo voy con muertes?',
-      matches: [makeMatch(1001), makeMatch(1002)],
-      diagnosis: SAMPLE_DIAG,
-      memory: defaultCoachMemory(),
-      otpComparison: null,
-      aiAdapter: goodAi,
-    });
-
-    expect(res.source).toBe('GEMINI');
-    expect(res.verified).toBe(true);
-    expect(res.citations).toEqual(['LA2_1001', 'LA2_1002']);
+    expect(res.assertions.length).toBeGreaterThan(0);
+    expect(res.assertions.length).toBeLessThanOrEqual(3);
   });
 
   it('explicitly states when there is not enough data for a matchup question', async () => {
@@ -221,11 +356,12 @@ describe('coachChatEngine anti-hallucination guard', () => {
       mode: 'PRE_MATCH_MATCHUP',
       question: '¿Cómo jugar contra Shaco?',
       enemyJunglerQuery: 'Shaco',
-      matches: [makeMatch(1001)],
+      matches: [makeMatch(1001, 4)],
       diagnosis: SAMPLE_DIAG,
       memory: defaultCoachMemory(),
       otpComparison: null,
-      aiAdapter: makeFakeAi('{"answer":"No hay datos","citations":[]}'),
+      knowledgeEntries: SAMPLE_KB,
+      aiAdapter: makeFakeAi(['{}']),
     });
 
     expect(res.answer.toLowerCase()).toContain('no hay datos');
@@ -235,13 +371,14 @@ describe('coachChatEngine anti-hallucination guard', () => {
   it('never leaks Riot IDs or puuid into the prompt sent to AI', async () => {
     let capturedPrompt = '';
     const spyAi: AiProviderAdapter = {
-      ...makeFakeAi('{"answer":"Mediana 5.5.","citations":["LA2_1001"]}'),
+      ...makeFakeAi([]),
       generateText: async (opts) => {
-        capturedPrompt = `${opts.systemInstruction ?? ''}\n${opts.prompt}`;
+        capturedPrompt += `${opts.systemInstruction ?? ''}\n${opts.prompt}`;
         return {
           text: JSON.stringify({
-            answer: 'Tu mediana de muertes es 5.5.',
-            citations: ['LA2_1001'],
+            assertions: [
+              { claim: 'En LA2_1001 tuviste 4 muertes.', metric: 'deaths', value: 4, matchKey: 'LA2_1001', knowledgeId: 'mu_leesin_64', action: 'Empezá lado opuesto.' },
+            ],
           }),
           modelUsed: 'spy',
         };
@@ -252,7 +389,7 @@ describe('coachChatEngine anti-hallucination guard', () => {
       mode: 'PRE_MATCH_MATCHUP',
       question: '¿Cómo jugar vs Lee Sin?',
       enemyJunglerQuery: 'Lee Sin',
-      matches: [makeMatch(1001)],
+      matches: [makeMatch(1001, 4)],
       diagnosis: {
         ...SAMPLE_DIAG,
         matchupNotebook: [
@@ -264,6 +401,7 @@ describe('coachChatEngine anti-hallucination guard', () => {
       },
       memory: defaultCoachMemory(),
       otpComparison: null,
+      knowledgeEntries: SAMPLE_KB,
       aiAdapter: spyAi,
     });
 

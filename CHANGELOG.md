@@ -2,6 +2,17 @@
 
 Todos los cambios relevantes de **BullakKayn Coach** se documentan en este archivo siguiendo [Semantic Versioning](https://semver.org/).
 
+## [2.1.0 — en curso] — 2026-12-31
+
+### Agregado
+- **Fase 1–3 — Layout y navegación:** fix de superposición de `FormRecommendationCard`, tests E2E de layout multi-resolución, instalación y pin de 3 skills de diseño, rediseño de primera pantalla de Champ Select (`1366×768` sin scroll), nombres de ítems/runas en español (`es_AR`) desde Data Dragon y reorganización de Coach Personal en 5 subpestañas (`Resumen`, `Partidas`, `Mapa`, `Coach IA`, `Herramientas`).
+- **Fase 5 — Coach IA de nivel alto (5 capas):**
+  - **5.1 Señales calculadas (`matchSignalsEngine.ts`):** por muerte/objetivo (diferencia de oro/nivel, oro sin gastar, tiempo al próximo objetivo, participantes, zona del mapa y pérdida posterior en 90 s), eficiencia de primer clear, calidad de cada recall cancelando `ITEM_UNDO`, conversión de ganks y preparación de objetivos. Cada señal declara precisión explícita (`EXACT_EVENT` / `MINUTE_FRAME_APPROX` / `UNAVAILABLE`). Enriquecimiento retrocompatible de `BUILDING_KILL`, `assistingCount` y `enemyJgLevel`.
+  - **5.2 Base de conocimiento de Kayn (`data/kayn-knowledge-base.json` + `kaynKnowledgeBase.ts` + `/api/personal-coach/knowledge`):** 31 entradas cortas, originales y versionadas (`patch`, `source`, `confidence`, `verifiedByUser`) con recuperación selectiva y aprobación local en 1 clic (`data/personal-coach/knowledge-approvals.json`).
+  - **5.3 Pool ampliado y anonimizado de OTPs (`otpTimelineSync.ts` + `otpComparisonEngine.ts` + `OtpComparisonPanel.tsx`):** lectura configurable desde `data/kayn-otps.json` (`otpTimelinePoolSize`), etiquetas anónimas `OTP_01..OTP_NN` sin PII de terceros, filtros por forma, jungla rival, parche y lado, y conteo explícito de partidas y jugadores distintos.
+  - **5.4 Razonamiento de 3 etapas y verificador estructurado (`coachChatEngine.ts` + `aiProviderAdapter.ts`):** ruteo por tarea (`FAST: gemini-3.1-flash-lite` / `CAPABLE: gemini-3-flash-preview`), pipeline `Analista → Revisor → Verificador determinístico` con `FactLedger` (`metric + matchKey -> exact value`) que rechaza swaps cruzados, números chicos inventados (`1..5`) y `knowledgeId` no autorizados. Tests adversariales dedicados.
+  - **5.5 Harness de evaluación (`coachEvalHarness.ts` + `kayn-eval-suite-40.json` + `scripts/evalCoach.ts`):** 40 casos anonimizados con gate de regresión (`npm run eval:coach`), feedback 👍/👎 con motivo (`/api/personal-coach/feedback`, enviando rechazos a `data/personal-coach/eval-cases.json`) y comparación a ciegas A/B contra otra app (`/api/personal-coach/blind-compare`).
+
 ## [2.0.0] — 2026-12-31
 
 ### Agregado

@@ -41,7 +41,8 @@ npm run build
 
 | Script | Qué hace |
 | :--- | :--- |
-| `npm test` | Corre los **113 tests en 31 archivos** (100 % offline, sin `data/cache/`). |
+| `npm test` | Corre los **163 tests en 48 archivos** (100 % offline, sin `data/cache/`). |
+| `npm run eval:coach` | Corre los **40 casos anonimizados** del harness de evaluación del Coach IA contra el baseline. |
 | `npm run typecheck` | Valida TypeScript estricto (`tsc --noEmit`). |
 | `npm run capture:lcu` | Captura solo lectura desde tu cliente abierto y anonimiza fixtures para tests. |
 | `npm run sync:otp` | Sincroniza offline el meta de OTPs (`match-v5`) si tenés `RIOT_API_KEY`. |

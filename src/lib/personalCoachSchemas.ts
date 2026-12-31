@@ -26,6 +26,7 @@ export const DeathEventSchema = z.object({
   x: z.number().nullable(),
   y: z.number().nullable(),
   killerChampionId: z.number().int().nullable(),
+  assistingCount: z.number().int().nonnegative().nullable().optional(),
   causeTag: DeathCauseTagSchema.nullable(),
 });
 export type DeathEvent = z.infer<typeof DeathEventSchema>;
@@ -46,8 +47,19 @@ export const ObjectiveEventSchema = z.object({
   x: z.number().nullable(),
   y: z.number().nullable(),
   participantInvolved: z.boolean(),
+  assistingCount: z.number().int().nonnegative().nullable().optional(),
 });
 export type ObjectiveEvent = z.infer<typeof ObjectiveEventSchema>;
+
+export const BuildingKillEventSchema = z.object({
+  timestampSec: z.number().nonnegative(),
+  teamId: z.number().int().nullable(),
+  buildingType: z.string().min(1),
+  laneType: z.string().nullable(),
+  x: z.number().nullable(),
+  y: z.number().nullable(),
+});
+export type BuildingKillEvent = z.infer<typeof BuildingKillEventSchema>;
 
 export const TimelineItemPurchaseEventSchema = z.object({
   timestampSec: z.number().nonnegative(),
@@ -79,6 +91,7 @@ export const TimelineMinuteFrameSchema = z.object({
   enemyJgGold: z.number().nullable(),
   enemyJgXp: z.number().nullable(),
   enemyJgCs: z.number().nullable(),
+  enemyJgLevel: z.number().int().nullable().optional(),
 });
 export type TimelineMinuteFrame = z.infer<typeof TimelineMinuteFrameSchema>;
 
@@ -89,6 +102,7 @@ export const NormalizedTimelineSchema = z.object({
   deaths: z.array(DeathEventSchema),
   kills: z.array(KillEventSchema),
   objectives: z.array(ObjectiveEventSchema),
+  buildings: z.array(BuildingKillEventSchema).optional(),
   transformMinuteSec: z.number().nonnegative().nullable(),
 });
 export type NormalizedTimeline = z.infer<typeof NormalizedTimelineSchema>;
@@ -162,6 +176,7 @@ export const PersonalCoachSettingsSchema = z.object({
   riotPlatform: z.string().default('la2'),
   riotRegion: z.enum(['americas', 'europe', 'asia']).default('americas'),
   maxRiotScanMatches: z.number().int().min(10).max(200).default(100),
+  otpTimelinePoolSize: z.number().int().min(2).max(18).default(8),
   riotKeyType: z.enum(['PERSONAL', 'DEVELOPMENT']).default('PERSONAL'),
   riotKeySavedAt: z.string().nullable().default(null),
   riotKeyFingerprint: z.string().nullable().default(null),

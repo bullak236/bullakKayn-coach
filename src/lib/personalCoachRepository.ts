@@ -67,6 +67,7 @@ export const DEFAULT_PERSONAL_COACH_SETTINGS: PersonalCoachSettings = {
   riotPlatform: 'la2',
   riotRegion: 'americas',
   maxRiotScanMatches: 100,
+  otpTimelinePoolSize: 8,
   riotKeyType: 'PERSONAL',
   riotKeySavedAt: null,
   riotKeyFingerprint: null,

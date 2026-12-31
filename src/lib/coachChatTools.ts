@@ -1,3 +1,5 @@
+import type { KaynKnowledgeEntry } from '@/engine/kaynKnowledgeBase';
+import type { MatchSignalsReport } from '@/engine/matchSignalsEngine';
 import type { OtpComparisonResult } from '@/engine/otpComparisonEngine';
 import type { PersonalCoachDiagnosis } from '@/engine/personalCoachEngine';
 import type { CoachMemoryFile } from '@/lib/coachMemoryStore';
@@ -120,6 +122,8 @@ export function selectToolsForTurn(params: {
   diagnosis: PersonalCoachDiagnosis;
   memory: CoachMemoryFile;
   otpComparison: OtpComparisonResult | null;
+  matchSignals?: readonly MatchSignalsReport[];
+  knowledgeEntries?: readonly KaynKnowledgeEntry[];
 }): { toolsUsed: string[]; payload: Record<string, unknown> } {
   const q = params.question.toLowerCase();
   const payload: Record<string, unknown> = {};
@@ -160,6 +164,33 @@ export function selectToolsForTurn(params: {
       toolsUsed.push('queryCoachMemory');
       payload.coachMemory = queryCoachMemory(params.memory);
     }
+  }
+
+  if (params.matchSignals && params.matchSignals.length > 0) {
+    toolsUsed.push('queryMatchSignals');
+    payload.matchSignals = params.matchSignals.slice(0, 3).map((s) => ({
+      matchKey: s.matchKey,
+      hasTimeline: s.hasTimeline,
+      firstClearCsAt4: s.firstClearEfficiency.jungleCsAt4,
+      firstClearLevelAt4: s.firstClearEfficiency.levelAt4,
+      firstClearPrecision: s.firstClearEfficiency.precision,
+      deathsWithLossAfter: s.deaths.filter((d) => d.lostAfterDeath.length > 0).length,
+      earlyLaneKills: s.gankConversion.earlyLaneKills,
+      earlyLaneDeaths: s.gankConversion.earlyLaneDeaths,
+      objectivePrepRate: s.objectivePreparation.preparedRate,
+    }));
+  }
+
+  if (params.knowledgeEntries && params.knowledgeEntries.length > 0) {
+    toolsUsed.push('queryKaynKnowledge');
+    payload.knowledge = params.knowledgeEntries.map((k) => ({
+      id: k.id,
+      title: k.title,
+      category: k.category,
+      verifiedByUser: k.verifiedByUser,
+      confidence: k.confidence,
+      rule: k.actionableRule,
+    }));
   }
 
   return { toolsUsed, payload };
