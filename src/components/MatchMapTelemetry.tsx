@@ -5,6 +5,7 @@ import {
   buildMapTelemetry,
   type MapTelemetryFilters,
 } from '@/engine/mapTelemetryEngine';
+import type { OtpMinutePoint } from '@/engine/otpComparisonEngine';
 import type { JungleMapNodesFile } from '@/engine/types';
 import type { NormalizedPersonalMatch } from '@/lib/personalCoachSchemas';
 
@@ -12,13 +13,16 @@ interface MatchMapTelemetryProps {
   minimapUrl: string;
   mapNodes: JungleMapNodesFile;
   matches: readonly NormalizedPersonalMatch[];
+  otpMinutePoints?: readonly OtpMinutePoint[];
 }
 
 export function MatchMapTelemetry({
   minimapUrl,
   mapNodes,
   matches,
+  otpMinutePoints = [],
 }: MatchMapTelemetryProps) {
+  const [showOtpOverlay, setShowOtpOverlay] = useState(true);
   const [filters, setFilters] = useState<MapTelemetryFilters>({
     style: 'ALL',
     mapSide: 'ALL',
@@ -181,6 +185,34 @@ export function MatchMapTelemetry({
               </g>
             ))}
 
+            {/* Discrete OTP minute markers (O1..O6) — NO polyline so we never fake the path */}
+            {showOtpOverlay &&
+              otpMinutePoints.map((pt) => (
+                <g key={`otp-m-${pt.minute}`}>
+                  <circle
+                    cx={pt.svgX}
+                    cy={pt.svgY}
+                    r="20"
+                    fill="#3b0764"
+                    fillOpacity="0.9"
+                    stroke="#c084fc"
+                    strokeWidth="4"
+                  >
+                    <title>{`OTP min ${pt.minute} (muestra: ${pt.sampleSize})`}</title>
+                  </circle>
+                  <text
+                    x={pt.svgX}
+                    y={pt.svgY + 6}
+                    textAnchor="middle"
+                    fill="#f3e8ff"
+                    fontSize="16"
+                    fontWeight="700"
+                  >
+                    O{pt.minute}
+                  </text>
+                </g>
+              ))}
+
             {/* Kills (emerald dots) */}
             {telemetry.kills.map((pt, idx) => (
               <circle
@@ -232,6 +264,17 @@ export function MatchMapTelemetry({
               <span className="h-2.5 w-2.5 rounded-full bg-sky-400" />
               Ruta min 1–6
             </span>
+            {otpMinutePoints.length > 0 ? (
+              <label className="inline-flex cursor-pointer items-center gap-1.5 text-purple-200">
+                <input
+                  type="checkbox"
+                  checked={showOtpOverlay}
+                  onChange={(e) => setShowOtpOverlay(e.target.checked)}
+                />
+                <span className="h-2.5 w-2.5 rounded-full bg-purple-400" />
+                Puntos OTP (O1–O6)
+              </label>
+            ) : null}
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
               Kills ({telemetry.kills.length})

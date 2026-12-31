@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { MatchMapTelemetry } from '@/components/MatchMapTelemetry';
+import { OtpComparisonPanel } from '@/components/OtpComparisonPanel';
 import { RankEvolutionChart } from '@/components/RankEvolutionChart';
+import type { OtpMinutePoint } from '@/engine/otpComparisonEngine';
 import type { PersonalCoachDiagnosis } from '@/engine/personalCoachEngine';
 import type { JungleMapNodesFile, KaynForm } from '@/engine/types';
 import type { PersonalAiReviewResponse } from '@/lib/personalAiReview';
@@ -41,6 +43,7 @@ export function PersonalCoachDashboard({
   onDiagnosisLoaded,
 }: PersonalCoachDashboardProps) {
   const [queueFilter, setQueueFilter] = useState<QueueBucket | 'ALL'>('SOLOQ');
+  const [seasonFilter, setSeasonFilter] = useState<string>('ALL');
   const [patchFilter, setPatchFilter] = useState<string>('');
   const [matches, setMatches] = useState<NormalizedPersonalMatch[]>([]);
   const [diagnosis, setDiagnosis] = useState<PersonalCoachDiagnosis | null>(null);
@@ -57,6 +60,7 @@ export function PersonalCoachDashboard({
   const [importJob, setImportJob] = useState<
     (HistoricalImportJobState & { isRunningInMemory?: boolean }) | null
   >(null);
+  const [otpMinutePoints, setOtpMinutePoints] = useState<OtpMinutePoint[]>([]);
 
   const loadRankAndImport = useCallback(async () => {
     const [rankRes, importRes] = await Promise.all([
@@ -82,6 +86,7 @@ export function PersonalCoachDashboard({
 
   const loadAll = useCallback(async () => {
     const query = new URLSearchParams({ queue: queueFilter });
+    if (seasonFilter && seasonFilter !== 'ALL') query.set('season', seasonFilter);
     if (patchFilter) query.set('patch', patchFilter);
 
     const [summaryRes, matchesRes] = await Promise.all([
@@ -107,7 +112,7 @@ export function PersonalCoachDashboard({
       };
       setMatches(mData.matches);
     }
-  }, [queueFilter, patchFilter, onDiagnosisLoaded]);
+  }, [queueFilter, seasonFilter, patchFilter, onDiagnosisLoaded]);
 
   useEffect(() => {
     void loadAll();
@@ -369,6 +374,19 @@ export function PersonalCoachDashboard({
                 <option value="FLEX">Flex</option>
                 <option value="NORMAL">Normales</option>
                 <option value="ALL">Todas</option>
+              </select>
+              <select
+                aria-label="Filtrar temporada"
+                value={seasonFilter}
+                onChange={(e) => setSeasonFilter(e.target.value)}
+                className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-1 text-xs text-[var(--text-primary)]"
+              >
+                <option value="ALL">Todas las temps.</option>
+                {(diagnosis?.availableSeasons ?? []).map((s) => (
+                  <option key={s} value={s}>
+                    Temporada {s}
+                  </option>
+                ))}
               </select>
               <select
                 aria-label="Filtrar parche"
@@ -797,11 +815,18 @@ export function PersonalCoachDashboard({
         </>
       ) : null}
 
+      {/* Phase 5 OTP comparison (Cesaroxx & Void) */}
+      <OtpComparisonPanel
+        hasRiotApiKey={hasRiotApiKey}
+        onOtpPointsChange={setOtpMinutePoints}
+      />
+
       {/* Phase 4 Map Telemetry */}
       <MatchMapTelemetry
         minimapUrl={minimapUrl}
         mapNodes={mapNodes}
         matches={matches}
+        otpMinutePoints={otpMinutePoints}
       />
     </div>
   );
