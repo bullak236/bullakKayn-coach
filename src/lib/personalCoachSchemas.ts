@@ -162,6 +162,19 @@ export const PersonalCoachSettingsSchema = z.object({
   riotPlatform: z.string().default('la2'),
   riotRegion: z.enum(['americas', 'europe', 'asia']).default('americas'),
   maxRiotScanMatches: z.number().int().min(10).max(200).default(100),
+  riotKeyType: z.enum(['PERSONAL', 'DEVELOPMENT']).default('PERSONAL'),
+  riotKeySavedAt: z.string().nullable().default(null),
+  riotKeyFingerprint: z.string().nullable().default(null),
+  resolvedRiotAccount: z
+    .object({
+      gameName: z.string(),
+      tagLine: z.string(),
+      region: z.enum(['americas', 'europe', 'asia']),
+      puuidResolvedAt: z.string(),
+    })
+    .nullable()
+    .default(null),
+  lastBackupAt: z.string().nullable().default(null),
 });
 export type PersonalCoachSettings = z.infer<typeof PersonalCoachSettingsSchema>;
 

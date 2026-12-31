@@ -1,10 +1,11 @@
 import { NextResponse } from 'next/server';
+import { getRuntimeSecret } from '@/lib/localEnvStore';
 import { syncRiotOtpStats } from '@/lib/riotOtpSync';
 
 export const dynamic = 'force-dynamic';
 
 export async function POST() {
-  const apiKey = process.env.RIOT_API_KEY?.trim();
+  const apiKey = getRuntimeSecret('RIOT_API_KEY');
   if (!apiKey) {
     return NextResponse.json(
       {

@@ -11,6 +11,7 @@ import type {
   RuneStaticData,
 } from '@/engine/types';
 import { resolveProjectDataDir } from '@/lib/dataDir';
+import { getRuntimeSecret } from '@/lib/localEnvStore';
 import {
   aggregateOtpMatches,
   toMajorMinorPatchPrefix,
@@ -201,8 +202,8 @@ export async function getOtpStatsStatusSnapshot(
   return {
     synced: stats !== null,
     patchVersion: snap.meta.patchVersion,
-    hasRiotApiKey: Boolean(process.env.RIOT_API_KEY?.trim()),
-    hasGeminiApiKey: Boolean(process.env.GEMINI_API_KEY?.trim()),
+    hasRiotApiKey: Boolean(getRuntimeSecret('RIOT_API_KEY')),
+    hasGeminiApiKey: Boolean(getRuntimeSecret('GEMINI_API_KEY')),
     stats,
   };
 }
@@ -219,7 +220,7 @@ export interface SyncRiotOtpOptions {
 export async function syncRiotOtpStats(
   options: SyncRiotOtpOptions = {}
 ): Promise<OtpMetaStats> {
-  const apiKey = (options.apiKey ?? process.env.RIOT_API_KEY ?? '').trim();
+  const apiKey = (options.apiKey ?? getRuntimeSecret('RIOT_API_KEY')).trim();
   if (!apiKey) {
     throw new Error(
       'Falta configurar RIOT_API_KEY en .env.local. Copiá .env.example a .env.local y agregá tu Personal API Key de Riot Developer Portal.'

@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { getRuntimeSecret } from '@/lib/localEnvStore';
 import type { PersonalCoachDiagnosis } from '@/engine/personalCoachEngine';
 
 export const PersonalAiReviewResponseSchema = z.object({
@@ -120,14 +121,17 @@ export async function generatePersonalAiReview(
   diag: PersonalCoachDiagnosis,
   options: { apiKey?: string; requestedModel?: string; fetchFn?: typeof fetch } = {}
 ): Promise<PersonalAiReviewResponse> {
-  const apiKey = (options.apiKey ?? process.env.GEMINI_API_KEY ?? '').trim();
+  const apiKey = (options.apiKey ?? getRuntimeSecret('GEMINI_API_KEY')).trim();
   const fallback = buildDeterministicReview(diag);
   if (!apiKey) return fallback;
 
   const sanitized = buildSanitizedDiagnosisPayload(diag);
   const allowedNumbers = extractAllowedNumbers(sanitized);
   const fetchFn = options.fetchFn ?? fetch;
-  const model = options.requestedModel?.trim() || process.env.GEMINI_MODEL?.trim() || 'gemini-3.8-flash';
+  const model =
+    options.requestedModel?.trim() ||
+    getRuntimeSecret('GEMINI_MODEL') ||
+    'gemini-3.8-flash';
 
   try {
     const prompt = [

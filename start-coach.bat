@@ -54,6 +54,7 @@ if not exist ".next\standalone\server.js" (
 
 set "PORT=3000"
 set "HOSTNAME=127.0.0.1"
+set "KAYN_PROJECT_ROOT=%~dp0"
 set "KAYN_DATA_DIR=%~dp0data"
 
 echo Iniciando BullakKayn Coach en http://127.0.0.1:3000 ...

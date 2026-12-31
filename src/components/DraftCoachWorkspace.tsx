@@ -29,6 +29,8 @@ import { FormRecommendationCard } from '@/components/FormRecommendationCard';
 import { JunglePathingMap } from '@/components/JunglePathingMap';
 import { MacroBriefingPanel } from '@/components/MacroBriefingPanel';
 import type { PersonalCoachDiagnosis } from '@/engine/personalCoachEngine';
+import { ConnectionsPanel } from '@/components/ConnectionsPanel';
+import { DiagnosticsPanel } from '@/components/DiagnosticsPanel';
 import { OrderedBuildTrack } from '@/components/OrderedBuildTrack';
 import { OtpMetaPanel } from '@/components/OtpMetaPanel';
 import { PersonalCoachDashboard } from '@/components/PersonalCoachDashboard';
@@ -128,7 +130,11 @@ export function DraftCoachWorkspace({
     useState<LcuConnectionStatus>('DISCONNECTED');
   const [lcuAutoSync, setLcuAutoSync] = useState(true);
   const [missingSmiteWarning, setMissingSmiteWarning] = useState(false);
-  const [activeView, setActiveView] = useState<'CHAMP_SELECT' | 'PERSONAL_COACH'>('CHAMP_SELECT');
+  const [activeView, setActiveView] = useState<
+    'CHAMP_SELECT' | 'PERSONAL_COACH' | 'CONNECTIONS' | 'DIAGNOSTICS'
+  >('CHAMP_SELECT');
+  const [hasRiotKey, setHasRiotKey] = useState(initialOtpStatus.hasRiotApiKey);
+  const [hasGeminiKey, setHasGeminiKey] = useState(initialOtpStatus.hasGeminiApiKey);
   const [personalDiagnosis, setPersonalDiagnosis] = useState<PersonalCoachDiagnosis | null>(null);
   const [otpStats, setOtpStats] = useState<OtpMetaStats | null>(
     initialOtpStatus.stats
@@ -615,6 +621,34 @@ export function DraftCoachWorkspace({
             >
               Coach Personal
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeView === 'CONNECTIONS'}
+              data-testid="tab-connections"
+              onClick={() => setActiveView('CONNECTIONS')}
+              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                activeView === 'CONNECTIONS'
+                  ? 'bg-emerald-500/20 text-emerald-100'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              Conexiones
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeView === 'DIAGNOSTICS'}
+              data-testid="tab-diagnostics"
+              onClick={() => setActiveView('DIAGNOSTICS')}
+              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                activeView === 'DIAGNOSTICS'
+                  ? 'bg-amber-500/20 text-amber-100'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              Diagnóstico
+            </button>
           </div>
 
           {personalDiagnosis?.routine && activeView === 'CHAMP_SELECT' ? (
@@ -649,12 +683,21 @@ export function DraftCoachWorkspace({
           </div>
         ) : null}
 
-        {activeView === 'PERSONAL_COACH' ? (
+        {activeView === 'CONNECTIONS' ? (
+          <ConnectionsPanel
+            onKeysStatusChanged={({ hasRiotApiKey, hasGeminiApiKey }) => {
+              setHasRiotKey(hasRiotApiKey);
+              setHasGeminiKey(hasGeminiApiKey);
+            }}
+          />
+        ) : activeView === 'DIAGNOSTICS' ? (
+          <DiagnosticsPanel />
+        ) : activeView === 'PERSONAL_COACH' ? (
           <PersonalCoachDashboard
             minimapUrl={minimapUrl}
             mapNodes={mapNodes}
-            hasRiotApiKey={initialOtpStatus.hasRiotApiKey}
-            hasGeminiApiKey={initialOtpStatus.hasGeminiApiKey}
+            hasRiotApiKey={hasRiotKey}
+            hasGeminiApiKey={hasGeminiKey}
             onDiagnosisLoaded={setPersonalDiagnosis}
           />
         ) : (
@@ -841,7 +884,7 @@ export function DraftCoachWorkspace({
                     macroPlan={analysis.macroPlan}
                     recommendedForm={analysis.formRecommendation.recommendedForm}
                     analysis={analysis}
-                    hasGeminiApiKey={initialOtpStatus.hasGeminiApiKey}
+                    hasGeminiApiKey={hasGeminiKey}
                   />
                 </div>
               </div>
@@ -852,7 +895,7 @@ export function DraftCoachWorkspace({
         {/* Discrete Offline High-Elo OTP Meta Reference Bar */}
         <OtpMetaPanel
           patchVersion={patchVersion}
-          hasRiotApiKey={initialOtpStatus.hasRiotApiKey}
+          hasRiotApiKey={hasRiotKey}
           otpStats={otpStats}
           recommendedForm={analysis?.formRecommendation.recommendedForm ?? null}
           onOtpStatsSynced={setOtpStats}

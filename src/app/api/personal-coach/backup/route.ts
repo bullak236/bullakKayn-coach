@@ -2,12 +2,14 @@ import { NextResponse } from 'next/server';
 import {
   exportPersonalCoachBackup,
   importPersonalCoachBackup,
+  writePersonalCoachSettings,
 } from '@/lib/personalCoachStore';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET() {
   const bundle = await exportPersonalCoachBackup();
+  await writePersonalCoachSettings({ lastBackupAt: bundle.exportedAt });
   return new NextResponse(JSON.stringify(bundle, null, 2), {
     status: 200,
     headers: {

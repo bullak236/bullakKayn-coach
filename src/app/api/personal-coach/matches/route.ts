@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
 import { defaultLcuAdapter } from '@/lib/lcuAdapter';
+import { getRuntimeSecret } from '@/lib/localEnvStore';
 import { syncPatchData } from '@/lib/patchSync';
 import { ensureAutoCaptureInitialized } from '@/lib/personalAutoCapture';
 import {
@@ -32,8 +33,8 @@ export async function GET() {
     matches,
     total: matches.length,
     autoCaptureEnabled: settings.autoCaptureEnabled,
-    hasRiotApiKey: Boolean(process.env.RIOT_API_KEY?.trim()),
-    hasGeminiApiKey: Boolean(process.env.GEMINI_API_KEY?.trim()),
+    hasRiotApiKey: Boolean(getRuntimeSecret('RIOT_API_KEY')),
+    hasGeminiApiKey: Boolean(getRuntimeSecret('GEMINI_API_KEY')),
   });
 }
 
@@ -76,7 +77,7 @@ export async function POST(request: Request) {
   }
 
   if (requestedSources.includes('RIOT_API')) {
-    const apiKey = (process.env.RIOT_API_KEY ?? '').trim();
+    const apiKey = getRuntimeSecret('RIOT_API_KEY');
     const gameName = (parsed.data.gameName ?? settings.riotIdGameName).trim();
     const tagLine = (parsed.data.tagLine ?? settings.riotIdTagLine).trim();
     if (apiKey && gameName && tagLine) {

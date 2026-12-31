@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { getRuntimeSecret } from '@/lib/localEnvStore';
 import type {
   CoachBriefingResponse,
   DraftAnalysisResult,
@@ -20,7 +21,7 @@ const StructuredBulletsSchema = z.object({
 });
 
 export function resolveActiveGeminiModel(requestedModel?: string): string {
-  const clean = (requestedModel ?? process.env.GEMINI_MODEL ?? '').trim();
+  const clean = (requestedModel ?? getRuntimeSecret('GEMINI_MODEL')).trim();
   if (!clean) return DEFAULT_GEMINI_MODEL;
   // Upgrade deprecated 1.5 / 2.0 / 2.5 model IDs to current gemini-3.8-flash
   if (/^gemini-(1\.5|2\.0|2\.5)-/i.test(clean)) {
@@ -110,7 +111,7 @@ export async function generateCoachBriefing(
   options: GenerateCoachBriefingOptions = {}
 ): Promise<CoachBriefingResponse> {
   const fallbackBullets = buildDeterministicBriefingFallback(analysis);
-  const apiKey = (options.apiKey ?? process.env.GEMINI_API_KEY ?? '').trim();
+  const apiKey = (options.apiKey ?? getRuntimeSecret('GEMINI_API_KEY')).trim();
 
   if (!apiKey) {
     return {
