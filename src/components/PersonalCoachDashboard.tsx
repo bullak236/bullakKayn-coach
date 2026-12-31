@@ -1,15 +1,24 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { BanAndSessionPanel } from '@/components/BanAndSessionPanel';
 import { CeilingToolsPanel } from '@/components/CeilingToolsPanel';
 import { CoachChatPanel } from '@/components/CoachChatPanel';
 import { DeathReviewQueue } from '@/components/DeathReviewQueue';
+import { DecisionTrainerPanel } from '@/components/DecisionTrainerPanel';
 import { MatchMapTelemetry } from '@/components/MatchMapTelemetry';
+import { MatchMissionAndDebrief } from '@/components/MatchMissionAndDebrief';
+import { MatchupDossiersPanel } from '@/components/MatchupDossiersPanel';
 import { MetricTrendChart } from '@/components/MetricTrendChart';
 import { OtpComparisonPanel } from '@/components/OtpComparisonPanel';
 import { RankEvolutionChart } from '@/components/RankEvolutionChart';
+import type { BanAndPoolReport } from '@/engine/banAssistantEngine';
+import type { MatchDebriefReport } from '@/engine/debriefEngine';
+import type { DecisionTrainerResult } from '@/engine/decisionTrainerEngine';
+import type { MatchupDossier } from '@/engine/matchupDossierEngine';
 import type { OtpMinutePoint } from '@/engine/otpComparisonEngine';
 import type { PersonalCoachDiagnosis } from '@/engine/personalCoachEngine';
+import type { SessionAnalysisReport } from '@/engine/sessionAnalysisEngine';
 import type { JungleMapNodesFile, KaynForm } from '@/engine/types';
 import type { PersonalAiReviewResponse } from '@/lib/personalAiReview';
 import type {
@@ -59,8 +68,6 @@ export function PersonalCoachDashboard({
   const [syncMessage, setSyncMessage] = useState<string | null>(null);
   const [isSyncing, setIsSyncing] = useState(false);
   const [aiReview, setAiReview] = useState<PersonalAiReviewResponse | null>(null);
-  const [editingNoteId, setEditingNoteId] = useState<number | null>(null);
-  const [noteDraft, setNoteDraft] = useState('');
   const [showPostGame, setShowPostGame] = useState(true);
   const [soloqSnapshots, setSoloqSnapshots] = useState<RankSnapshot[]>([]);
   const [flexSnapshots, setFlexSnapshots] = useState<RankSnapshot[]>([]);
@@ -68,6 +75,35 @@ export function PersonalCoachDashboard({
     (HistoricalImportJobState & { isRunningInMemory?: boolean }) | null
   >(null);
   const [otpMinutePoints, setOtpMinutePoints] = useState<OtpMinutePoint[]>([]);
+  const [debriefMatchKey, setDebriefMatchKey] = useState<string>('');
+  const [insights, setInsights] = useState<{
+    debrief: MatchDebriefReport | null;
+    availableDebriefMatches: Array<{
+      matchKey: string;
+      win: boolean | null;
+      enemyJunglerName: string;
+      hasTimeline: boolean;
+    }>;
+    decisionTrainer: DecisionTrainerResult | null;
+    matchupDossiers: MatchupDossier[];
+    banAssistant: BanAndPoolReport | null;
+    sessionAnalysis: SessionAnalysisReport | null;
+  } | null>(null);
+
+  const loadInsights = useCallback(async () => {
+    const query = new URLSearchParams();
+    if (seasonFilter && seasonFilter !== 'ALL') query.set('season', seasonFilter);
+    if (patchFilter) query.set('patch', patchFilter);
+    if (debriefMatchKey) query.set('matchKey', debriefMatchKey);
+    const res = await fetch(`/api/personal-coach/insights?${query.toString()}`);
+    if (res.ok) {
+      const data = (await res.json()) as NonNullable<typeof insights>;
+      setInsights(data);
+      if (!debriefMatchKey && data.availableDebriefMatches.length > 0) {
+        setDebriefMatchKey(data.availableDebriefMatches[0]!.matchKey);
+      }
+    }
+  }, [seasonFilter, patchFilter, debriefMatchKey]);
 
   const loadRankAndImport = useCallback(async () => {
     const [rankRes, importRes] = await Promise.all([
@@ -124,7 +160,8 @@ export function PersonalCoachDashboard({
   useEffect(() => {
     void loadAll();
     void loadRankAndImport();
-  }, [loadAll, loadRankAndImport]);
+    void loadInsights();
+  }, [loadAll, loadRankAndImport, loadInsights]);
 
   useEffect(() => {
     if (importJob?.status !== 'RUNNING' && !importJob?.isRunningInMemory) {
@@ -252,15 +289,21 @@ export function PersonalCoachDashboard({
     await loadAll();
   };
 
-  const handleSaveMatchupNote = async (enemyJunglerId: number, enemyJunglerName: string) => {
+  const handleSaveMatchupNote = async (
+    enemyJunglerId: number,
+    enemyJunglerName: string,
+    explicitNote?: string
+  ) => {
     await fetch('/api/personal-coach/matchups', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ enemyJunglerId, enemyJunglerName, note: noteDraft }),
+      body: JSON.stringify({
+        enemyJunglerId,
+        enemyJunglerName,
+        note: explicitNote ?? '',
+      }),
     });
-    setEditingNoteId(null);
-    setNoteDraft('');
-    await loadAll();
+    await Promise.all([loadAll(), loadInsights()]);
   };
 
   const handleImportBackup = async (file: File) => {
@@ -500,7 +543,7 @@ export function PersonalCoachDashboard({
             </section>
           </div>
 
-          {/* Remaining LP leaks compact overview */}
+            {/* Remaining LP leaks compact overview */}
           {diagnosis && diagnosis.lpLeaks.length > 1 ? (
             <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
@@ -536,6 +579,13 @@ export function PersonalCoachDashboard({
               </ul>
             </section>
           ) : null}
+
+          <MatchMissionAndDebrief
+            debrief={insights?.debrief ?? null}
+            availableMatches={insights?.availableDebriefMatches ?? []}
+            selectedMatchKey={debriefMatchKey}
+            onSelectMatchKey={setDebriefMatchKey}
+          />
         </div>
       ) : null}
 
@@ -733,69 +783,12 @@ export function PersonalCoachDashboard({
               />
 
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-                <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 lg:col-span-8">
-                  <h3 className="text-sm font-semibold text-[var(--text-primary)]">
-                    Libreta de matchups (jungla rival)
-                  </h3>
-                  <div className="mt-2 max-h-56 space-y-2 overflow-y-auto text-xs">
-                    {diagnosis.matchupNotebook.length === 0 ? (
-                      <p className="text-[var(--text-muted)]">
-                        Sincronizá partidas para ver tus números por jungla enemigo.
-                      </p>
-                    ) : (
-                      diagnosis.matchupNotebook.map((row) => (
-                        <div
-                          key={row.enemyJunglerId}
-                          className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2"
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <strong className="text-[var(--text-primary)]">
-                              {row.enemyJunglerName}
-                            </strong>
-                            <span className="tabular-nums text-[11px] text-[var(--text-secondary)]">
-                              {row.games}p · {row.winrate}% WR · GD@10:{' '}
-                              {row.avgGoldDiffAt10 ?? '—'}
-                            </span>
-                          </div>
-                          {editingNoteId === row.enemyJunglerId ? (
-                            <div className="mt-1.5 flex gap-1.5">
-                              <input
-                                type="text"
-                                value={noteDraft}
-                                onChange={(e) => setNoteDraft(e.target.value)}
-                                placeholder="Tu nota táctica..."
-                                className="flex-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1 text-[11px] text-[var(--text-primary)]"
-                              />
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  void handleSaveMatchupNote(
-                                    row.enemyJunglerId,
-                                    row.enemyJunglerName
-                                  )
-                                }
-                                className="rounded bg-sky-500/20 px-2 py-1 text-[11px] font-semibold text-sky-200"
-                              >
-                                Guardar
-                              </button>
-                            </div>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setEditingNoteId(row.enemyJunglerId);
-                                setNoteDraft(row.note);
-                              }}
-                              className="mt-1 text-left text-[11px] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
-                            >
-                              {row.note ? `Nota: ${row.note}` : '+ Agregar nota'}
-                            </button>
-                          )}
-                        </div>
-                      ))
-                    )}
-                  </div>
-                </section>
+                <MatchupDossiersPanel
+                  dossiers={insights?.matchupDossiers ?? []}
+                  onSaveNote={(id, name, note) =>
+                    handleSaveMatchupNote(id, name, note)
+                  }
+                />
 
                 <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4 lg:col-span-4">
                   <h3 className="text-sm font-semibold text-[var(--text-primary)]">
@@ -839,6 +832,7 @@ export function PersonalCoachDashboard({
       {subTab === 'COACH_IA' ? (
         <div data-testid="coach-view-coach_ia" className="space-y-4">
           <CoachChatPanel />
+          <DecisionTrainerPanel trainer={insights?.decisionTrainer ?? null} />
           <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-sm font-semibold text-[var(--text-primary)]">
@@ -871,6 +865,10 @@ export function PersonalCoachDashboard({
       {/* SUBTAB 5: HERRAMIENTAS */}
       {subTab === 'HERRAMIENTAS' ? (
         <div data-testid="coach-view-herramientas" className="space-y-4">
+          <BanAndSessionPanel
+            banAssistant={insights?.banAssistant ?? null}
+            sessionAnalysis={insights?.sessionAnalysis ?? null}
+          />
           <OtpComparisonPanel
             hasRiotApiKey={hasRiotApiKey}
             onOtpPointsChange={setOtpMinutePoints}

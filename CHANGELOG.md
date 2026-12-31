@@ -12,6 +12,14 @@ Todos los cambios relevantes de **BullakKayn Coach** se documentan en este archi
   - **5.3 Pool ampliado y anonimizado de OTPs (`otpTimelineSync.ts` + `otpComparisonEngine.ts` + `OtpComparisonPanel.tsx`):** lectura configurable desde `data/kayn-otps.json` (`otpTimelinePoolSize`), etiquetas anónimas `OTP_01..OTP_NN` sin PII de terceros, filtros por forma, jungla rival, parche y lado, y conteo explícito de partidas y jugadores distintos.
   - **5.4 Razonamiento de 3 etapas y verificador estructurado (`coachChatEngine.ts` + `aiProviderAdapter.ts`):** ruteo por tarea (`FAST: gemini-3.1-flash-lite` / `CAPABLE: gemini-3-flash-preview`), pipeline `Analista → Revisor → Verificador determinístico` con `FactLedger` (`metric + matchKey -> exact value`) que rechaza swaps cruzados, números chicos inventados (`1..5`) y `knowledgeId` no autorizados. Tests adversariales dedicados.
   - **5.5 Harness de evaluación (`coachEvalHarness.ts` + `kayn-eval-suite-40.json` + `scripts/evalCoach.ts`):** 40 casos anonimizados con gate de regresión (`npm run eval:coach`), feedback 👍/👎 con motivo (`/api/personal-coach/feedback`, enviando rechazos a `data/personal-coach/eval-cases.json`) y comparación a ciegas A/B contra otra app (`/api/personal-coach/blind-compare`).
+- **Fase 6 — 6 funciones nuevas de coaching:**
+  - **6.1 Misión de partida (`matchMissionEngine.ts` + `matchMissionStore.ts` + `/api/personal-coach/mission`):** 1 objetivo medible antes de jugar y evaluación automática al detectar una nueva SoloQ (`COMPLETED` / `FAILED` / `NO_DATA`), con racha y % de cumplimiento.
+  - **6.2 Debrief de 60 segundos (`debriefEngine.ts`):** las 3 muertes o decisiones más caras de la partida con minuto exacto para revisar en replay.
+  - **6.3 Entrenador de decisiones (`decisionTrainerEngine.ts`):** preguntas «¿qué hacés acá?» armadas con situaciones reales de tus partidas y respuestas salidas exclusivamente de entradas aprobadas (`verifiedByUser === true`).
+  - **6.4 Fichas de matchup automáticas (`matchupDossierEngine.ts`):** historial propio, referencia OTP, nota propia editable y plan de la base de conocimiento por jungla rival.
+  - **6.5 Asistente de pool y bans (`banAssistantEngine.ts`):** peores matchups ponderados por volumen con aviso de muestra chica y desglose de WR por estilo (`BLUE` / `PURPLE` / `RED`).
+  - **6.6 Análisis de sesión (`sessionAnalysisEngine.ts`):** rendimiento descriptivo por franja horaria (AR) y por partidas seguidas (`#1`, `#2`, `#3`, `#4+`, hueco ≤ 90 min), sin afirmar causas.
+  - Endpoint unificado `GET /api/personal-coach/insights` y 4 paneles integrados en las 5 subpestañas de `PersonalCoachDashboard.tsx`.
 
 ## [2.0.0] — 2026-12-31
 
