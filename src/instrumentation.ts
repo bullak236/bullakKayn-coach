@@ -9,5 +9,8 @@ export async function register() {
       '@/lib/personalAutoCapture'
     );
     await ensureAutoCaptureInitialized();
+
+    const { createAutomaticBackup } = await import('@/lib/autoBackupManager');
+    void createAutomaticBackup().catch(() => undefined);
   }
 }

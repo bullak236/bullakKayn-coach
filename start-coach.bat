@@ -1,10 +1,13 @@
 @echo off
 setlocal
-title BullakKayn Coach v1.5.0 (Local Server)
+title BullakKayn Coach v2.0.0 (Local Server)
 cd /d "%~dp0"
 
+set "MINIMIZED=0"
+if "%~1"=="--minimized" set "MINIMIZED=1"
+
 echo ============================================================
-echo   BULLAKKAYN COACH v1.5.0 - Asistente Local para Windows
+echo   BULLAKKAYN COACH v2.0.0 - Asistente Local para Windows
 echo ============================================================
 echo.
 
@@ -65,8 +68,12 @@ if not exist "%USERPROFILE%\Desktop\BullakKayn Coach.lnk" if not exist "%USERPRO
 )
 echo.
 
-REM Espera en segundo plano a que 127.0.0.1:3000 responda y abre ventana limpia estilo App
-start "" /b powershell.exe -NoProfile -WindowStyle Hidden -Command "for ($i=0; $i -lt 40; $i++) { try { $r = Invoke-WebRequest -Uri 'http://127.0.0.1:3000/api/patch-data' -UseBasicParsing -TimeoutSec 1; if ($r.StatusCode -eq 200) { break } } catch {}; Start-Sleep -Milliseconds 300 }; if (Get-Command msedge -ErrorAction SilentlyContinue) { Start-Process msedge '--app=http://127.0.0.1:3000' } elseif (Get-Command chrome -ErrorAction SilentlyContinue) { Start-Process chrome '--app=http://127.0.0.1:3000' } else { Start-Process 'http://127.0.0.1:3000' }"
+REM Espera en segundo plano a que 127.0.0.1:3000 responda y abre ventana limpia estilo App (salvo --minimized)
+if "%MINIMIZED%"=="0" (
+  start "" /b powershell.exe -NoProfile -WindowStyle Hidden -Command "for ($i=0; $i -lt 40; $i++) { try { $r = Invoke-WebRequest -Uri 'http://127.0.0.1:3000/api/patch-data' -UseBasicParsing -TimeoutSec 1; if ($r.StatusCode -eq 200) { break } } catch {}; Start-Sleep -Milliseconds 300 }; if (Get-Command msedge -ErrorAction SilentlyContinue) { Start-Process msedge '--app=http://127.0.0.1:3000' } elseif (Get-Command chrome -ErrorAction SilentlyContinue) { Start-Process chrome '--app=http://127.0.0.1:3000' } else { Start-Process 'http://127.0.0.1:3000' }"
+) else (
+  echo Modo minimizado activo: servidor listo para captura automatica sin abrir ventana.
+)
 
 REM Corre el servidor standalone en primer plano para liberar RAM al cerrar la consola
 node ".next\standalone\server.js"

@@ -1,8 +1,11 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { CeilingToolsPanel } from '@/components/CeilingToolsPanel';
 import { CoachChatPanel } from '@/components/CoachChatPanel';
+import { DeathReviewQueue } from '@/components/DeathReviewQueue';
 import { MatchMapTelemetry } from '@/components/MatchMapTelemetry';
+import { MetricTrendChart } from '@/components/MetricTrendChart';
 import { OtpComparisonPanel } from '@/components/OtpComparisonPanel';
 import { RankEvolutionChart } from '@/components/RankEvolutionChart';
 import type { OtpMinutePoint } from '@/engine/otpComparisonEngine';
@@ -824,6 +827,26 @@ export function PersonalCoachDashboard({
 
       {/* Phase 6 Conversational AI Coach */}
       <CoachChatPanel />
+
+      {/* Phase 7 Ceiling tools: Trends, Death Review Queue, Weekly Report, Experiments, Practice Diary */}
+      {diagnosis ? (
+        <>
+          <MetricTrendChart
+            matches={matches}
+            routineHistory={diagnosis.routine.history}
+            completedItemIds={new Set([6699, 6692, 6697, 3071, 3036, 3033, 6695, 3179, 6333, 3065, 3814, 2517, 2520, 2525])}
+          />
+          <DeathReviewQueue
+            deaths={diagnosis.deathAnalysis.deaths}
+            onTagDeath={async (matchKey, timestampSec, tag) => {
+              await handleSaveReview(matchKey, {
+                deathTags: { [String(timestampSec)]: tag },
+              });
+            }}
+          />
+        </>
+      ) : null}
+      <CeilingToolsPanel />
 
       {/* Phase 4 Map Telemetry */}
       <MatchMapTelemetry
