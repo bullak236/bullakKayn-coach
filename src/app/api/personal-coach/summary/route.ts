@@ -22,6 +22,7 @@ export async function GET(request: Request) {
     rawQueue === 'ALL'
       ? rawQueue
       : 'SOLOQ';
+  const seasonFilter = url.searchParams.get('season')?.trim() || 'ALL';
   const patchFilter = url.searchParams.get('patch')?.trim() || null;
 
   const [matches, benchmarks, matchupNotes, existingRoutine, settings, patch] =
@@ -48,6 +49,7 @@ export async function GET(request: Request) {
     benchmarks,
     completedItemIds,
     queueFilter,
+    seasonFilter,
     patchFilter,
     championNamesById,
     matchupNotes,

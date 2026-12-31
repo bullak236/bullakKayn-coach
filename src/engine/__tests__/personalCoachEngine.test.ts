@@ -406,4 +406,90 @@ describe('personalCoachEngine', () => {
     expect(riotDiag.metricsAvailability.find((m) => m.key === 'skillOrder1To4')?.status).toBe('AVAILABLE');
     expect(riotDiag.metricsAvailability.find((m) => m.key === 'transformTiming')?.status).toBe('AVAILABLE');
   });
+
+  it('isolates personal statistics strictly by seasonFilter (S16 vs S27)', async () => {
+    const benchmarks = await loadCoachBenchmarks();
+    const s16Matches = Array.from({ length: 10 }, (_, i) =>
+      makeMatch({
+        gameId: 500 + i,
+        gameVersion: '16.24.846.9498',
+        stats: {
+          kills: 5,
+          deaths: 6,
+          assists: 4,
+          laneMinionsKilled: 20,
+          jungleMinionsKilled: 160,
+          totalCs: 180,
+          totalDamageToChampions: 20000,
+          visionScore: 20,
+          controlWardsBought: 1,
+          wardsKilled: 2,
+          teamKills: 20,
+          items: [6699],
+          keystoneRuneId: 8021,
+          perkVars: null,
+          totalTimeSpentDeadSec: null,
+          challenges: null,
+        },
+      })
+    );
+    const s27Matches = Array.from({ length: 3 }, (_, i) =>
+      makeMatch({
+        gameId: 700 + i,
+        gameVersion: '27.1.100.1',
+        stats: {
+          kills: 9,
+          deaths: 1,
+          assists: 7,
+          laneMinionsKilled: 30,
+          jungleMinionsKilled: 200,
+          totalCs: 230,
+          totalDamageToChampions: 30000,
+          visionScore: 30,
+          controlWardsBought: 3,
+          wardsKilled: 6,
+          teamKills: 22,
+          items: [6699],
+          keystoneRuneId: 8021,
+          perkVars: null,
+          totalTimeSpentDeadSec: null,
+          challenges: null,
+        },
+      })
+    );
+
+    const all = [...s16Matches, ...s27Matches];
+    const s16Diag = buildPersonalCoachDiagnosis({
+      matches: all,
+      benchmarks,
+      completedItemIds: new Set([6699]),
+      queueFilter: 'SOLOQ',
+      seasonFilter: 'S16',
+      patchFilter: null,
+      championNamesById: new Map([[64, 'Lee Sin']]),
+      matchupNotes: {},
+      existingRoutine: null,
+      tiltAlertEnabled: false,
+      tiltLossStreakThreshold: 3,
+    });
+    expect(s16Diag.availableSeasons).toEqual(['S27', 'S16']);
+    expect(s16Diag.comparableMatchCount).toBe(10);
+    expect(s16Diag.lpLeaksStatus).toBe('READY');
+
+    const s27Diag = buildPersonalCoachDiagnosis({
+      matches: all,
+      benchmarks,
+      completedItemIds: new Set([6699]),
+      queueFilter: 'SOLOQ',
+      seasonFilter: 'S27',
+      patchFilter: null,
+      championNamesById: new Map([[64, 'Lee Sin']]),
+      matchupNotes: {},
+      existingRoutine: null,
+      tiltAlertEnabled: false,
+      tiltLossStreakThreshold: 3,
+    });
+    expect(s27Diag.comparableMatchCount).toBe(3);
+    expect(s27Diag.lpLeaksStatus).toBe('INSUFFICIENT_DATA');
+  });
 });

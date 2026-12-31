@@ -1,3 +1,4 @@
+import { extractSeasonKey } from '@/engine/patchDiffDetector';
 import type { KaynForm, SpellSlot } from '@/engine/types';
 import type {
   CoachBenchmarksFile,
@@ -107,6 +108,7 @@ export interface MetricAvailabilityEntry {
 
 export interface PersonalCoachDiagnosis {
   queueFilter: QueueBucket | 'ALL';
+  seasonFilter: string | 'ALL';
   patchFilter: string | null;
   totalMatchesStored: number;
   comparableMatchCount: number;
@@ -127,6 +129,7 @@ export interface PersonalCoachDiagnosis {
   matchupNotebook: MatchupNotebookRow[];
   recommenderAudit: RecommenderAuditSummary;
   sessionTiltAlert: SessionTiltAlert;
+  availableSeasons: string[];
   availablePatches: string[];
 }
 
@@ -651,6 +654,7 @@ export function buildPersonalCoachDiagnosis(params: {
   benchmarks: CoachBenchmarksFile;
   completedItemIds: ReadonlySet<number>;
   queueFilter: QueueBucket | 'ALL';
+  seasonFilter?: string | 'ALL';
   patchFilter: string | null;
   championNamesById: ReadonlyMap<number, string>;
   matchupNotes: Record<string, MatchupNoteEntry>;
@@ -658,13 +662,22 @@ export function buildPersonalCoachDiagnosis(params: {
   tiltAlertEnabled: boolean;
   tiltLossStreakThreshold: number;
 }): PersonalCoachDiagnosis {
+  const seasonFilter = params.seasonFilter ?? 'ALL';
   const nonRemakes = params.matches.filter((m) => !m.isRemake && m.mapId === 11);
+  const availableSeasons = Array.from(
+    new Set(nonRemakes.map((m) => extractSeasonKey(m.gameVersion)))
+  ).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
   const availablePatches = Array.from(
     new Set(nonRemakes.map((m) => majorMinorOf(m.gameVersion)))
   ).sort((a, b) => b.localeCompare(a, undefined, { numeric: true }));
 
   const filtered = nonRemakes
     .filter((m) => params.queueFilter === 'ALL' || m.queueBucket === params.queueFilter)
+    .filter(
+      (m) =>
+        seasonFilter === 'ALL' ||
+        extractSeasonKey(m.gameVersion) === seasonFilter
+    )
     .filter(
       (m) =>
         !params.patchFilter ||
@@ -944,6 +957,7 @@ export function buildPersonalCoachDiagnosis(params: {
 
   return {
     queueFilter: params.queueFilter,
+    seasonFilter,
     patchFilter: params.patchFilter,
     totalMatchesStored: nonRemakes.length,
     comparableMatchCount: filtered.length,
@@ -987,6 +1001,7 @@ export function buildPersonalCoachDiagnosis(params: {
         ? `Llevás ${lossStreak} derrotas seguidas en SoloQ. Tomate una pausa corta antes de volver a encolar.`
         : null,
     },
+    availableSeasons,
     availablePatches,
   };
 }

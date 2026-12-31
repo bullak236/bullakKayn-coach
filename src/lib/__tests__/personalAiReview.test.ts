@@ -7,6 +7,7 @@ import type { PersonalCoachDiagnosis } from '@/engine/personalCoachEngine';
 
 const SAMPLE_DIAGNOSIS: PersonalCoachDiagnosis = {
   queueFilter: 'SOLOQ',
+  seasonFilter: 'S16',
   patchFilter: '16.24',
   totalMatchesStored: 12,
   comparableMatchCount: 12,
@@ -76,6 +77,7 @@ const SAMPLE_DIAGNOSIS: PersonalCoachDiagnosis = {
     note: 'Informativo.',
   },
   sessionTiltAlert: { active: false, lossStreak: 0, threshold: 3, message: null },
+  availableSeasons: ['S16'],
   availablePatches: ['16.24'],
 };
 

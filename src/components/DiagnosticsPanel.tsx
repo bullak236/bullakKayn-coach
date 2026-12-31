@@ -1,7 +1,16 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import type { PatchDiffReport } from '@/engine/patchDiffDetector';
 import type { DiagnosticsSnapshot } from '@/lib/connectionVerifier';
+
+interface PatchDiffResponse {
+  available: boolean;
+  cachedVersions?: string[];
+  comparedAgainstPrevious?: boolean;
+  message: string | null;
+  diff: PatchDiffReport | null;
+}
 
 function StatusDot({ level }: { level: 'green' | 'amber' | 'red' }) {
   const cls =
@@ -15,14 +24,21 @@ function StatusDot({ level }: { level: 'green' | 'amber' | 'red' }) {
 
 export function DiagnosticsPanel() {
   const [diag, setDiag] = useState<DiagnosticsSnapshot | null>(null);
+  const [patchDiff, setPatchDiff] = useState<PatchDiffResponse | null>(null);
   const [loading, setLoading] = useState(false);
 
   const refresh = useCallback(async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/diagnostics');
-      if (res.ok) {
-        setDiag((await res.json()) as DiagnosticsSnapshot);
+      const [diagRes, diffRes] = await Promise.all([
+        fetch('/api/diagnostics'),
+        fetch('/api/patch-diff'),
+      ]);
+      if (diagRes.ok) {
+        setDiag((await diagRes.json()) as DiagnosticsSnapshot);
+      }
+      if (diffRes.ok) {
+        setPatchDiff((await diffRes.json()) as PatchDiffResponse);
       }
     } finally {
       setLoading(false);
@@ -179,6 +195,57 @@ export function DiagnosticsPanel() {
                 : ' · Rutas fuera de .next/standalone (correcto).'}
             </p>
           </div>
+
+          {/* Patch 27.1 Diff Detector */}
+          {patchDiff ? (
+            <div
+              data-testid="patch-diff-card"
+              className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3 text-xs md:col-span-2 lg:col-span-3"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 font-semibold text-[var(--text-primary)]">
+                <div className="flex items-center gap-2">
+                  <StatusDot
+                    level={
+                      patchDiff.diff?.severity === 'MAJOR_SEASON_RESET'
+                        ? 'red'
+                        : patchDiff.diff?.severity === 'MINOR'
+                          ? 'amber'
+                          : 'green'
+                    }
+                  />
+                  Detector de Cambios de Parche (preparado para 27.1)
+                </div>
+                {patchDiff.cachedVersions?.length ? (
+                  <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                    Cacheados: {patchDiff.cachedVersions.join(', ')}
+                  </span>
+                ) : null}
+              </div>
+              {patchDiff.message ? (
+                <p className="mt-1 text-[11px] text-[var(--text-secondary)]">
+                  {patchDiff.message}
+                </p>
+              ) : patchDiff.diff ? (
+                <div className="mt-1.5 space-y-1 text-[11px] text-[var(--text-secondary)]">
+                  <p>
+                    Comparación: <strong>{patchDiff.diff.previousPatch}</strong> →{' '}
+                    <strong>{patchDiff.diff.nextPatch}</strong> · Severidad:{' '}
+                    <strong>{patchDiff.diff.severity}</strong> · Ítems:{' '}
+                    {patchDiff.diff.itemsChanged.length} · Habilidades Kayn:{' '}
+                    {patchDiff.diff.kaynSpellsChanged.length} · Runas:{' '}
+                    {patchDiff.diff.runesChanged.length}
+                  </p>
+                  {patchDiff.diff.checklistFor27_1.length > 0 ? (
+                    <ul className="list-disc pl-4 text-amber-200">
+                      {patchDiff.diff.checklistFor27_1.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       )}
     </section>
