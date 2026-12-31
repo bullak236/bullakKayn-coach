@@ -1,0 +1,72 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('BullakKayn Coach E2E (standalone)', () => {
+  test('navigates all 4 tabs with zero console errors, broken images, or leaked secrets', async ({
+    page,
+  }) => {
+    const consoleErrors: string[] = [];
+    const pageErrors: string[] = [];
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') {
+        const text = msg.text();
+        // EventSource disconnects gracefully when testing offline/no-LCU
+        if (!text.includes('/api/lcu-stream')) {
+          consoleErrors.push(text);
+        }
+      }
+    });
+    page.on('pageerror', (err) => {
+      pageErrors.push(err.message);
+    });
+
+    await page.goto('/', { waitUntil: 'networkidle' });
+
+    // Header and Champ Select presets
+    await expect(page.getByRole('heading', { name: 'BullakKayn Coach' })).toBeVisible();
+    await page.getByRole('button', { name: 'vs Rango/Escudos' }).click();
+    await expect(page.getByText('Asesino Sombrío').first()).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator('svg[aria-label^="Ruta en minimapa:"]')).toBeVisible();
+
+    // Wait for freshly mounted DDragon images to finish loading
+    await expect
+      .poll(
+        async () => {
+          return page.evaluate(() =>
+            Array.from(document.querySelectorAll('img'))
+              .filter((img) => !img.complete || img.naturalWidth === 0)
+              .map((img) => img.getAttribute('src'))
+          );
+        },
+        { timeout: 15_000 }
+      )
+      .toEqual([]);
+
+    // Switch to PURPLE_OTP mode
+    await page.getByRole('button', { name: 'Build Kayn Morado (OTP)' }).click();
+    await expect(page.getByText(/Pool cerrado OTP|Rhaast Letalidad|Morado/i).first()).toBeVisible({
+      timeout: 10_000,
+    });
+    await page.getByRole('button', { name: 'Modo Automático' }).click();
+
+    // Coach Personal tab
+    await page.getByRole('tab', { name: 'Coach Personal' }).click();
+    await expect(page.getByTestId('personal-coach-dashboard')).toBeVisible();
+    await expect(page.getByTestId('rank-evolution-chart')).toBeVisible();
+    await expect(page.getByTestId('match-map-telemetry')).toBeVisible();
+
+    // Connections tab — verify NO plaintext secrets leaked
+    await page.getByRole('tab', { name: 'Conexiones' }).click();
+    await expect(page.getByText('Conexiones y Claves Locales')).toBeVisible();
+    const connectionsText = await page.locator('body').innerText();
+    expect(connectionsText).not.toMatch(/RGAPI-[A-Za-z0-9_-]{10,}/);
+    expect(connectionsText).not.toMatch(/AIza[A-Za-z0-9_-]{20,}/);
+    expect(connectionsText).not.toMatch(/AQ\.[A-Za-z0-9_-]{20,}/);
+
+    // Diagnostics tab
+    await page.getByRole('tab', { name: 'Diagnóstico' }).click();
+    await expect(page.getByRole('heading', { name: /Diagnóstico/i }).first()).toBeVisible({ timeout: 10_000 });
+
+    expect(pageErrors).toEqual([]);
+    expect(consoleErrors).toEqual([]);
+  });
+});

@@ -1,28 +1,24 @@
-import { defineConfig, devices } from '@playwright/test';
+import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
-  testDir: './e2e',
-  fullyParallel: false,
-  forbidOnly: !!process.env.CI,
+  testDir: './tests/e2e',
+  timeout: 45_000,
   retries: 0,
-  workers: 1,
-  reporter: 'list',
   use: {
-    baseURL: 'http://127.0.0.1:3143',
-    trace: 'off',
-    viewport: { width: 1440, height: 920 },
+    baseURL: 'http://127.0.0.1:3000',
+    channel: 'msedge',
+    headless: true,
+    viewport: { width: 1440, height: 900 },
   },
-  projects: [
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 920 } },
-    },
-  ],
   webServer: {
     command: 'node .next/standalone/server.js',
-    env: { PORT: '3143', HOSTNAME: '127.0.0.1' },
-    url: 'http://127.0.0.1:3143',
-    reuseExistingServer: false,
-    timeout: 60_000,
+    url: 'http://127.0.0.1:3000',
+    reuseExistingServer: true,
+    timeout: 30_000,
+    env: {
+      PORT: '3000',
+      HOSTNAME: '127.0.0.1',
+      KAYN_PROJECT_ROOT: process.cwd(),
+    },
   },
 });
