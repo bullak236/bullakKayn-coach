@@ -1,14 +1,15 @@
 import { z } from 'zod';
+import {
+  DEFAULT_GEMINI_MODEL,
+  GeminiProviderAdapter,
+  resolveGeminiModelChain,
+} from '@/lib/aiProviderAdapter';
 import { getRuntimeSecret } from '@/lib/localEnvStore';
 import type {
   CoachBriefingResponse,
   DraftAnalysisResult,
   KaynForm,
 } from '@/engine/types';
-
-const DEFAULT_GEMINI_MODEL = 'gemini-3.8-flash';
-const GEMINI_INTERACTIONS_ENDPOINT =
-  'https://generativelanguage.googleapis.com/v1beta/interactions';
 
 const FORM_SPANISH_NAMES: Readonly<Record<KaynForm, string>> = {
   BLUE: 'Asesino Sombrío (Azul)',
@@ -21,13 +22,7 @@ const StructuredBulletsSchema = z.object({
 });
 
 export function resolveActiveGeminiModel(requestedModel?: string): string {
-  const clean = (requestedModel ?? getRuntimeSecret('GEMINI_MODEL')).trim();
-  if (!clean) return DEFAULT_GEMINI_MODEL;
-  // Upgrade deprecated 1.5 / 2.0 / 2.5 model IDs to current gemini-3.8-flash
-  if (/^gemini-(1\.5|2\.0|2\.5)-/i.test(clean)) {
-    return DEFAULT_GEMINI_MODEL;
-  }
-  return clean;
+  return resolveGeminiModelChain(requestedModel)[0] ?? DEFAULT_GEMINI_MODEL;
 }
 
 export function buildDeterministicBriefingFallback(
@@ -156,44 +151,20 @@ export async function generateCoachBriefing(
     `Duelo jungla: vs ${analysis.macroPlan.jungleMatchup.enemyJunglerName} (${analysis.macroPlan.jungleMatchup.summary})`,
   ].join('\n');
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-
   try {
-    const res = await fetchFn(GEMINI_INTERACTIONS_ENDPOINT, {
-      method: 'POST',
-      headers: {
-        'x-goog-api-key': apiKey,
-        'Content-Type': 'application/json',
-        'Api-Revision': '2026-05-20',
-      },
-      body: JSON.stringify({
-        model,
-        store: false,
-        system_instruction: systemInstruction,
-        input: promptInput,
-        generation_config: {
-          thinking_level: 'minimal',
-        },
-        response_format: {
-          type: 'text',
-          mime_type: 'application/json',
-          schema: {
-            type: 'object',
-            properties: {
-              bullets: {
-                type: 'array',
-                items: { type: 'string' },
-              },
-            },
-            required: ['bullets'],
-          },
-        },
-      }),
-      signal: controller.signal,
+    const adapter = new GeminiProviderAdapter({
+      apiKey,
+      requestedModel: model,
+      fetchFn,
     });
-
-    if (!res.ok) {
+    const generated = await adapter.generateText({
+      systemInstruction,
+      prompt: promptInput,
+      jsonMode: true,
+      timeoutMs,
+      maxOutputTokens: 500,
+    });
+    if (!generated) {
       return {
         source: 'DETERMINISTIC_FALLBACK',
         model: null,
@@ -201,17 +172,7 @@ export async function generateCoachBriefing(
       };
     }
 
-    const rawPayload = await res.json();
-    const outputText = extractInteractionOutputText(rawPayload);
-    if (!outputText) {
-      return {
-        source: 'DETERMINISTIC_FALLBACK',
-        model: null,
-        bullets: fallbackBullets,
-      };
-    }
-
-    const parsedJson = StructuredBulletsSchema.parse(JSON.parse(outputText));
+    const parsedJson = StructuredBulletsSchema.parse(JSON.parse(generated.text));
     const fourBullets = parsedJson.bullets.slice(0, 4) as [
       string,
       string,
@@ -234,7 +195,7 @@ export async function generateCoachBriefing(
 
     return {
       source: 'GEMINI',
-      model,
+      model: generated.modelUsed,
       bullets: fourBullets,
     };
   } catch {
@@ -243,7 +204,5 @@ export async function generateCoachBriefing(
       model: null,
       bullets: fallbackBullets,
     };
-  } finally {
-    clearTimeout(timer);
   }
 }

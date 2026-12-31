@@ -66,37 +66,48 @@ describe('coachBriefing optional Gemini layer & deterministic fallback', () => {
     expect(parsed.bullets.join(' ')).toContain('Hubris');
   });
 
-  it('upgrades deprecated gemini-2.5-flash to gemini-3.8-flash, calls Interactions API, and validates 4 non-contradictory bullets', async () => {
+  it('upgrades deprecated gemini-2.5-flash to gemini-3.1-flash-lite, calls generateContent with x-goog-api-key, and validates 4 non-contradictory bullets', async () => {
     const analysis = await buildGoldenDraftAnalysis();
-    let capturedModel = '';
+    let capturedUrl = '';
+    let capturedHeader = '';
 
     const result = await generateCoachBriefing(analysis, {
       apiKey: 'AIza-fake-key',
       requestedModel: 'gemini-2.5-flash',
-      fetchFn: async (_input, init) => {
-        const bodyObj = JSON.parse(String(init?.body ?? '{}')) as {
-          model?: string;
-        };
-        capturedModel = bodyObj.model ?? '';
+      fetchFn: async (input, init) => {
+        capturedUrl = String(input);
+        const h = init?.headers as Record<string, string> | undefined;
+        capturedHeader = h?.['x-goog-api-key'] ?? '';
         return new Response(
           JSON.stringify({
-            output_text: JSON.stringify({
-              bullets: [
-                'Jugá Asesino Sombrío (Azul) entrando con E desde muro lateral tras gastar Polimorfia de Lulu.',
-                'Con Hubris + Serpent\'s Fang en 2.º slot rompés en seco el combo de escudos de Lulu y Orianna sobre Jinx.',
-                'Evitá pelear cangrejo temprano 1v1 contra Lee Sin; asegurá full clear hacia BOT.',
-                'Guardá R (Invasión Umbría) para esquivar la Onda de Choque de Orianna o la patada de Lee Sin.',
-              ],
-            }),
+            candidates: [
+              {
+                content: {
+                  parts: [
+                    {
+                      text: JSON.stringify({
+                        bullets: [
+                          'Jugá Asesino Sombrío (Azul) entrando con E desde muro lateral tras gastar Polimorfia de Lulu.',
+                          "Con Hubris + Serpent's Fang en 2.º slot rompés en seco el combo de escudos de Lulu y Orianna sobre Jinx.",
+                          'Evitá pelear cangrejo temprano 1v1 contra Lee Sin; asegurá full clear hacia BOT.',
+                          'Guardá R (Invasión Umbría) para esquivar la Onda de Choque de Orianna o la patada de Lee Sin.',
+                        ],
+                      }),
+                    },
+                  ],
+                },
+              },
+            ],
           }),
           { status: 200 }
         );
       },
     });
 
-    expect(capturedModel).toBe('gemini-3.8-flash');
+    expect(capturedUrl).toContain('gemini-3.1-flash-lite:generateContent');
+    expect(capturedHeader).toBe('AIza-fake-key');
     expect(result.source).toBe('GEMINI');
-    expect(result.model).toBe('gemini-3.8-flash');
+    expect(result.model).toBe('gemini-3.1-flash-lite');
     expect(result.bullets).toHaveLength(4);
   });
 

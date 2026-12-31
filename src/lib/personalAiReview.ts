@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { GeminiProviderAdapter } from '@/lib/aiProviderAdapter';
 import { getRuntimeSecret } from '@/lib/localEnvStore';
 import type { PersonalCoachDiagnosis } from '@/engine/personalCoachEngine';
 
@@ -128,10 +129,6 @@ export async function generatePersonalAiReview(
   const sanitized = buildSanitizedDiagnosisPayload(diag);
   const allowedNumbers = extractAllowedNumbers(sanitized);
   const fetchFn = options.fetchFn ?? fetch;
-  const model =
-    options.requestedModel?.trim() ||
-    getRuntimeSecret('GEMINI_MODEL') ||
-    'gemini-3.8-flash';
 
   try {
     const prompt = [
@@ -140,24 +137,20 @@ export async function generatePersonalAiReview(
       JSON.stringify(sanitized),
     ].join('\n');
 
-    const res = await fetchFn(
-      'https://generativelanguage.googleapis.com/v1beta/interactions',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey,
-        },
-        body: JSON.stringify({ model, input: prompt }),
-        signal: AbortSignal.timeout(4_500),
-      }
-    );
+    const adapter = new GeminiProviderAdapter({
+      apiKey,
+      requestedModel: options.requestedModel,
+      fetchFn,
+    });
+    const generated = await adapter.generateText({
+      prompt,
+      jsonMode: true,
+      timeoutMs: 4_500,
+      maxOutputTokens: 500,
+    });
+    if (!generated) return fallback;
 
-    if (!res.ok) return fallback;
-    const body = (await res.json()) as { output_text?: string };
-    if (!body.output_text) return fallback;
-
-    const parsedJson = JSON.parse(body.output_text) as {
+    const parsedJson = JSON.parse(generated.text) as {
       summary?: string;
       bullets?: string[];
     };

@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
+import { CoachChatPanel } from '@/components/CoachChatPanel';
 import { MatchMapTelemetry } from '@/components/MatchMapTelemetry';
 import { OtpComparisonPanel } from '@/components/OtpComparisonPanel';
 import { RankEvolutionChart } from '@/components/RankEvolutionChart';
@@ -820,6 +821,9 @@ export function PersonalCoachDashboard({
         hasRiotApiKey={hasRiotApiKey}
         onOtpPointsChange={setOtpMinutePoints}
       />
+
+      {/* Phase 6 Conversational AI Coach */}
+      <CoachChatPanel />
 
       {/* Phase 4 Map Telemetry */}
       <MatchMapTelemetry

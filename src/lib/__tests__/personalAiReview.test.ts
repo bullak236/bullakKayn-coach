@@ -100,14 +100,24 @@ describe('personalAiReview', () => {
       fetchFn: async () =>
         new Response(
           JSON.stringify({
-            output_text: JSON.stringify({
-              summary: 'Tu winrate global fue de 94% en 999 partidas.',
-              bullets: [
-                'Bajá muertes de 6.5 a 6.',
-                'Revisá invades sin info (3).',
-                'Sostené tu foco principal.',
-              ],
-            }),
+            candidates: [
+              {
+                content: {
+                  parts: [
+                    {
+                      text: JSON.stringify({
+                        summary: 'Tu winrate global fue de 94% en 999 partidas.',
+                        bullets: [
+                          'Bajá muertes de 6.5 a 6.',
+                          'Revisá invades sin info (3).',
+                          'Sostené tu foco principal.',
+                        ],
+                      }),
+                    },
+                  ],
+                },
+              },
+            ],
           }),
           { status: 200 }
         ),
