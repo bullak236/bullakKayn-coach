@@ -378,6 +378,124 @@ export async function handleRiotKeyChanged(params: {
   }
 }
 
+/**
+ * Resolves the user's encrypted Riot PUUID from `data/personal-coach/riot-puuid-cache.json`
+ * when it matches the configured Riot ID + region, otherwise fetches `account-v1` and persists it.
+ * Never logs or returns the raw API key.
+ */
+export async function resolvePersonalPuuid(params: {
+  apiKey: string;
+  gameName: string;
+  tagLine: string;
+  region?: 'americas' | 'europe' | 'asia';
+  dataDir?: string;
+  fetchFn?: typeof fetch;
+}): Promise<{ puuid: string | null; warning: string | null }> {
+  const apiKey = params.apiKey.trim();
+  const gameName = params.gameName.trim();
+  const tagLine = params.tagLine.trim();
+  const region = params.region ?? 'americas';
+  const dataDir = params.dataDir ?? resolveProjectDataDir();
+
+  if (!apiKey || !gameName || !tagLine) {
+    return {
+      puuid: null,
+      warning: 'Falta RIOT_API_KEY o Riot ID configurado para resolver tu cuenta.',
+    };
+  }
+
+  const cachePath = path.join(dataDir, 'personal-coach', 'riot-puuid-cache.json');
+  try {
+    const raw = await fs.readFile(cachePath, 'utf-8');
+    const cached = JSON.parse(raw) as {
+      puuid?: string;
+      gameName?: string;
+      tagLine?: string;
+      region?: string;
+    };
+    if (
+      cached.puuid &&
+      cached.gameName?.toLowerCase() === gameName.toLowerCase() &&
+      cached.tagLine?.toLowerCase() === tagLine.toLowerCase() &&
+      cached.region === region
+    ) {
+      return { puuid: cached.puuid, warning: null };
+    }
+  } catch {
+    // Cache miss; fetch from account-v1 below
+  }
+
+  const fetchFn = params.fetchFn ?? fetch;
+  try {
+    const url = `https://${region}.api.riotgames.com/riot/account/v1/accounts/by-riot-id/${encodeURIComponent(
+      gameName
+    )}/${encodeURIComponent(tagLine)}`;
+    const res = await fetchFn(url, {
+      method: 'GET',
+      headers: {
+        'X-Riot-Token': apiKey,
+        Accept: 'application/json',
+      },
+      signal: AbortSignal.timeout(8_000),
+    });
+
+    if (!res.ok) {
+      return {
+        puuid: null,
+        warning: `No se pudo resolver el Riot ID ${gameName}#${tagLine} (HTTP ${res.status}).`,
+      };
+    }
+
+    const account = (await res.json()) as {
+      puuid?: string;
+      gameName?: string;
+      tagLine?: string;
+    };
+    if (!account.puuid) {
+      return { puuid: null, warning: 'account-v1 no devolvió puuid.' };
+    }
+
+    const resolvedAt = new Date().toISOString();
+    await fs.mkdir(path.dirname(cachePath), { recursive: true });
+    await fs.writeFile(
+      cachePath,
+      JSON.stringify(
+        {
+          puuid: account.puuid,
+          gameName: account.gameName ?? gameName,
+          tagLine: account.tagLine ?? tagLine,
+          region,
+          resolvedAt,
+        },
+        null,
+        2
+      ),
+      'utf-8'
+    );
+    await writePersonalCoachSettings(
+      {
+        resolvedRiotAccount: {
+          gameName: account.gameName ?? gameName,
+          tagLine: account.tagLine ?? tagLine,
+          region,
+          puuidResolvedAt: resolvedAt,
+        },
+      },
+      dataDir
+    );
+
+    return { puuid: account.puuid, warning: null };
+  } catch (err) {
+    return {
+      puuid: null,
+      warning:
+        err instanceof Error
+          ? `Error al consultar account-v1: ${err.message}`
+          : 'Error al consultar account-v1.',
+    };
+  }
+}
+
 export interface DiagnosticsSnapshot {
   checkedAt: string;
   paths: {

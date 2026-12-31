@@ -114,7 +114,8 @@ export function normalizeTimeline(
   rawTimeline: unknown,
   localParticipantId: number,
   enemyJgParticipantId: number | null,
-  localTeamId: number | null
+  localTeamId: number | null,
+  participantChampionsById?: ReadonlyMap<number, number>
 ): NormalizedTimeline | null {
   const tlObj = asRecord(rawTimeline);
   const infoObj = asRecord(tlObj?.info) ?? tlObj;
@@ -213,19 +214,27 @@ export function normalizeTimeline(
 
       if (ev.type === 'CHAMPION_KILL') {
         if (ev.victimId === localParticipantId) {
+          const killerId = asIntOrNull(ev.killerId);
           deaths.push({
             timestampSec: evSec,
             x: px,
             y: py,
-            killerChampionId: null,
+            killerChampionId:
+              killerId !== null && participantChampionsById
+                ? (participantChampionsById.get(killerId) ?? null)
+                : null,
             causeTag: null,
           });
         } else if (ev.killerId === localParticipantId) {
+          const victimId = asIntOrNull(ev.victimId);
           kills.push({
             timestampSec: evSec,
             x: px,
             y: py,
-            victimChampionId: null,
+            victimChampionId:
+              victimId !== null && participantChampionsById
+                ? (participantChampionsById.get(victimId) ?? null)
+                : null,
           });
         }
       }
@@ -361,12 +370,22 @@ export function normalizeLcuPersonalMatch(params: {
     ? suggestStyleFromItems(transform, items, params.itemsById)
     : null;
 
+  const participantChampionsById = new Map<number, number>();
+  for (const p of participants) {
+    const pid = asIntOrNull(p.participantId);
+    const cid = asIntOrNull(p.championId);
+    if (pid !== null && cid !== null && cid > 0) {
+      participantChampionsById.set(pid, cid);
+    }
+  }
+
   const timeline = params.timeline
     ? normalizeTimeline(
         params.timeline,
         localParticipantId,
         enemyJg ? Number(enemyJg.participantId) : null,
-        localTeamId
+        localTeamId,
+        participantChampionsById
       )
     : null;
 
@@ -493,12 +512,22 @@ export function normalizeRiotApiPersonalMatch(params: {
   const primarySelection = asRecord(asArray(primaryStyle?.selections)[0]);
   const keystoneRuneId = asIntOrNull(primarySelection?.perk);
 
+  const participantChampionsById = new Map<number, number>();
+  for (const p of participants) {
+    const pid = asIntOrNull(p.participantId);
+    const cid = asIntOrNull(p.championId);
+    if (pid !== null && cid !== null && cid > 0) {
+      participantChampionsById.set(pid, cid);
+    }
+  }
+
   const timeline = params.timeline
     ? normalizeTimeline(
         params.timeline,
         localParticipantId,
         enemyJg ? Number(enemyJg.participantId) : null,
-        localTeamId
+        localTeamId,
+        participantChampionsById
       )
     : null;
 
@@ -567,6 +596,67 @@ export function normalizeRiotApiPersonalMatch(params: {
 }
 
 /**
+ * Merges two normalized timelines preferring the richer source (e.g. Riot API
+ * provides `itemEvents`, `skillEvents` and `transformMinuteSec` that LCU lacks).
+ */
+export function mergeTimelines(
+  existing: NormalizedTimeline | null,
+  incoming: NormalizedTimeline | null
+): { timeline: NormalizedTimeline | null; upgradedFromIncoming: boolean } {
+  if (!existing && !incoming) {
+    return { timeline: null, upgradedFromIncoming: false };
+  }
+  if (!existing && incoming) {
+    return { timeline: incoming, upgradedFromIncoming: true };
+  }
+  if (existing && !incoming) {
+    return { timeline: existing, upgradedFromIncoming: false };
+  }
+
+  const ex = existing!;
+  const inc = incoming!;
+  const exRichness =
+    ex.itemEvents.length + ex.skillEvents.length + (ex.transformMinuteSec !== null ? 5 : 0);
+  const incRichness =
+    inc.itemEvents.length + inc.skillEvents.length + (inc.transformMinuteSec !== null ? 5 : 0);
+
+  const upgraded =
+    incRichness > exRichness ||
+    (ex.itemEvents.length === 0 && inc.itemEvents.length > 0) ||
+    (ex.skillEvents.length === 0 && inc.skillEvents.length > 0) ||
+    (ex.transformMinuteSec === null && inc.transformMinuteSec !== null);
+
+  const mergedDeaths = (inc.deaths.length >= ex.deaths.length ? inc.deaths : ex.deaths).map(
+    (d, idx) => ({
+      ...d,
+      causeTag: ex.deaths[idx]?.causeTag ?? d.causeTag ?? null,
+      killerChampionId: d.killerChampionId ?? ex.deaths[idx]?.killerChampionId ?? null,
+    })
+  );
+
+  const mergedKills = (inc.kills.length >= ex.kills.length ? inc.kills : ex.kills).map(
+    (k, idx) => ({
+      ...k,
+      victimChampionId: k.victimChampionId ?? ex.kills[idx]?.victimChampionId ?? null,
+    })
+  );
+
+  return {
+    timeline: {
+      frames: inc.frames.length >= ex.frames.length ? inc.frames : ex.frames,
+      itemEvents: inc.itemEvents.length > ex.itemEvents.length ? inc.itemEvents : ex.itemEvents,
+      skillEvents: inc.skillEvents.length > ex.skillEvents.length ? inc.skillEvents : ex.skillEvents,
+      deaths: mergedDeaths,
+      kills: mergedKills,
+      objectives:
+        inc.objectives.length >= ex.objectives.length ? inc.objectives : ex.objectives,
+      transformMinuteSec: ex.transformMinuteSec ?? inc.transformMinuteSec,
+    },
+    upgradedFromIncoming: upgraded,
+  };
+}
+
+/**
  * Merges two records sharing the same `platformId + gameId` matchKey.
  * Missing (`null`) fields are filled from the incoming record, recording `fieldProvenance`.
  */
@@ -591,6 +681,11 @@ export function mergePersonalMatches(
     }
     return prevVal;
   };
+
+  const mergedTl = mergeTimelines(existing.timeline, incoming.timeline);
+  if (mergedTl.upgradedFromIncoming) {
+    provenance.timeline = incomingSource;
+  }
 
   return NormalizedPersonalMatchSchema.parse({
     ...existing,
@@ -672,7 +767,7 @@ export function mergePersonalMatches(
         incoming.stats.challenges
       ),
     },
-    timeline: pickField('timeline', existing.timeline, incoming.timeline),
+    timeline: mergedTl.timeline,
     postGameReview: existing.postGameReview ?? incoming.postGameReview,
   });
 }

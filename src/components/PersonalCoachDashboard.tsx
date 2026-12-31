@@ -2,16 +2,19 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { MatchMapTelemetry } from '@/components/MatchMapTelemetry';
+import { RankEvolutionChart } from '@/components/RankEvolutionChart';
 import type { PersonalCoachDiagnosis } from '@/engine/personalCoachEngine';
 import type { JungleMapNodesFile, KaynForm } from '@/engine/types';
 import type { PersonalAiReviewResponse } from '@/lib/personalAiReview';
 import type {
   CoachBenchmarksFile,
   DeathCauseTag,
+  HistoricalImportJobState,
   NormalizedPersonalMatch,
   PersonalCoachSettings,
   PersonalTransform,
   QueueBucket,
+  RankSnapshot,
 } from '@/lib/personalCoachSchemas';
 
 interface PersonalCoachDashboardProps {
@@ -49,6 +52,33 @@ export function PersonalCoachDashboard({
   const [editingNoteId, setEditingNoteId] = useState<number | null>(null);
   const [noteDraft, setNoteDraft] = useState('');
   const [showPostGame, setShowPostGame] = useState(true);
+  const [soloqSnapshots, setSoloqSnapshots] = useState<RankSnapshot[]>([]);
+  const [flexSnapshots, setFlexSnapshots] = useState<RankSnapshot[]>([]);
+  const [importJob, setImportJob] = useState<
+    (HistoricalImportJobState & { isRunningInMemory?: boolean }) | null
+  >(null);
+
+  const loadRankAndImport = useCallback(async () => {
+    const [rankRes, importRes] = await Promise.all([
+      fetch('/api/personal-coach/rank-history'),
+      fetch('/api/personal-coach/import'),
+    ]);
+    if (rankRes.ok) {
+      const rData = (await rankRes.json()) as {
+        soloq: RankSnapshot[];
+        flex: RankSnapshot[];
+      };
+      setSoloqSnapshots(rData.soloq ?? []);
+      setFlexSnapshots(rData.flex ?? []);
+    }
+    if (importRes.ok) {
+      setImportJob(
+        (await importRes.json()) as HistoricalImportJobState & {
+          isRunningInMemory?: boolean;
+        }
+      );
+    }
+  }, []);
 
   const loadAll = useCallback(async () => {
     const query = new URLSearchParams({ queue: queueFilter });
@@ -81,7 +111,79 @@ export function PersonalCoachDashboard({
 
   useEffect(() => {
     void loadAll();
-  }, [loadAll]);
+    void loadRankAndImport();
+  }, [loadAll, loadRankAndImport]);
+
+  // Poll historical import progress only while actively running
+  useEffect(() => {
+    if (importJob?.status !== 'RUNNING' && !importJob?.isRunningInMemory) {
+      return;
+    }
+    const timer = setInterval(() => {
+      void fetch('/api/personal-coach/import')
+        .then((res) => (res.ok ? res.json() : null))
+        .then(
+          (
+            data: (HistoricalImportJobState & { isRunningInMemory?: boolean }) | null
+          ) => {
+            if (!data) return;
+            setImportJob(data);
+            if (data.status !== 'RUNNING' && !data.isRunningInMemory) {
+              void loadAll();
+            }
+          }
+        )
+        .catch(() => undefined);
+    }, 2000);
+    return () => clearInterval(timer);
+  }, [importJob?.status, importJob?.isRunningInMemory, loadAll]);
+
+  const handleStartHistoricalImport = async (reset = false) => {
+    const res = await fetch('/api/personal-coach/import', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ reset }),
+    });
+    const body = (await res.json()) as {
+      state?: HistoricalImportJobState;
+      error?: string;
+    };
+    if (!res.ok) {
+      setSyncMessage(body.error ?? 'No se pudo iniciar la importación histórica.');
+      return;
+    }
+    if (body.state) {
+      setImportJob({ ...body.state, isRunningInMemory: true });
+    }
+  };
+
+  const handlePauseHistoricalImport = async () => {
+    await fetch('/api/personal-coach/import', { method: 'DELETE' });
+    await loadRankAndImport();
+  };
+
+  const handleCaptureRankNow = async () => {
+    const res = await fetch('/api/personal-coach/rank-history', {
+      method: 'POST',
+    });
+    if (res.ok) {
+      const data = (await res.json()) as {
+        soloq: RankSnapshot[];
+        flex: RankSnapshot[];
+        added: number;
+        warning?: string | null;
+      };
+      setSoloqSnapshots(data.soloq ?? []);
+      setFlexSnapshots(data.flex ?? []);
+      setSyncMessage(
+        data.warning
+          ? data.warning
+          : data.added > 0
+            ? `Foto de rango guardada (+${data.added} actualización).`
+            : 'Tu rango y LP no cambiaron desde la última foto.'
+      );
+    }
+  };
 
   const handleSync = async (sources: Array<'LCU' | 'RIOT_API'>) => {
     setIsSyncing(true);
@@ -290,7 +392,64 @@ export function PersonalCoachDashboard({
             {syncMessage}
           </p>
         ) : null}
+
+        {/* Paginated resumable historical import */}
+        {hasRiotApiKey ? (
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-subtle)] pt-3 text-xs">
+            <div className="text-[var(--text-secondary)] tabular-nums">
+              <strong className="text-[var(--text-primary)]">Importación histórica (match-v5):</strong>{' '}
+              {importJob ? (
+                <>
+                  Estado <span className="font-semibold">{importJob.status}</span> ·{' '}
+                  {importJob.totalIdsScanned} revisadas · {importJob.kaynFound} Kayn ·{' '}
+                  +{importJob.added} nuevas · {importJob.merged} enriquecidas ·{' '}
+                  {importJob.skippedAlreadyRich} ya completas
+                  {importJob.lastError ? ` · Error: ${importJob.lastError}` : ''}
+                </>
+              ) : (
+                'Listo para traer todas tus partidas históricas de Kayn.'
+              )}
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {importJob?.status === 'RUNNING' || importJob?.isRunningInMemory ? (
+                <button
+                  type="button"
+                  onClick={() => void handlePauseHistoricalImport()}
+                  className="rounded-md border border-amber-400/50 bg-amber-500/20 px-2.5 py-1 text-[11px] font-semibold text-amber-100"
+                >
+                  Pausar
+                </button>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => void handleStartHistoricalImport(false)}
+                    className="rounded-md border border-emerald-400/50 bg-emerald-500/20 px-2.5 py-1 text-[11px] font-semibold text-emerald-100 hover:bg-emerald-500/30"
+                  >
+                    {importJob?.status === 'PAUSED' ? 'Reanudar importación' : 'Importar historial'}
+                  </button>
+                  {importJob && importJob.pageStart > 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => void handleStartHistoricalImport(true)}
+                      className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-1 text-[11px] text-[var(--text-secondary)]"
+                    >
+                      Reiniciar
+                    </button>
+                  ) : null}
+                </>
+              )}
+            </div>
+          </div>
+        ) : null}
       </section>
+
+      <RankEvolutionChart
+        soloq={soloqSnapshots}
+        flex={flexSnapshots}
+        hasRiotApiKey={hasRiotApiKey}
+        onCaptureNow={handleCaptureRankNow}
+      />
 
       {/* Quick 10s Post-Game Review (skippable) */}
       {showPostGame && unreviewedLatest ? (

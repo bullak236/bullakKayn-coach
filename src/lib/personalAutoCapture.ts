@@ -1,5 +1,7 @@
+import { resolvePersonalPuuid } from '@/lib/connectionVerifier';
 import { defaultLcuAdapter } from '@/lib/lcuAdapter';
 import { getLcuWatcher } from '@/lib/lcuWatcher';
+import { getRuntimeSecret } from '@/lib/localEnvStore';
 import { syncPatchData } from '@/lib/patchSync';
 import type { PersonalCoachSettings } from '@/lib/personalCoachSchemas';
 import {
@@ -7,6 +9,7 @@ import {
   saveRawAndUpsertMatches,
 } from '@/lib/personalCoachStore';
 import { fetchPersonalMatchesFromLcu } from '@/lib/personalMatchIngest';
+import { captureRankSnapshot } from '@/lib/rankTracker';
 
 const RETRY_DELAYS_MS = [5_000, 15_000, 30_000] as const;
 
@@ -52,6 +55,28 @@ async function runSingleLcuCaptureAttempt(): Promise<number> {
   });
   if (records.length === 0) return 0;
   const summary = await saveRawAndUpsertMatches(records);
+  if (summary.added > 0) {
+    const apiKey = getRuntimeSecret('RIOT_API_KEY');
+    if (apiKey) {
+      const settings = await readPersonalCoachSettings().catch(() => null);
+      if (settings?.riotIdGameName && settings.riotIdTagLine) {
+        const resolved = await resolvePersonalPuuid({
+          apiKey,
+          gameName: settings.riotIdGameName,
+          tagLine: settings.riotIdTagLine,
+          region: settings.riotRegion,
+        }).catch(() => ({ puuid: null }));
+        if (resolved.puuid) {
+          await captureRankSnapshot({
+            apiKey,
+            puuid: resolved.puuid,
+            platform: settings.riotPlatform,
+            afterMatchKey: records[0]?.match.matchKey ?? null,
+          }).catch(() => undefined);
+        }
+      }
+    }
+  }
   return summary.added;
 }
 

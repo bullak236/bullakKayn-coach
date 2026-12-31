@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { resolvePersonalPuuid } from '@/lib/connectionVerifier';
 import { defaultLcuAdapter } from '@/lib/lcuAdapter';
 import { getRuntimeSecret } from '@/lib/localEnvStore';
 import { syncPatchData } from '@/lib/patchSync';
@@ -13,6 +14,7 @@ import {
   fetchPersonalMatchesFromLcu,
   fetchPersonalMatchesFromRiotApi,
 } from '@/lib/personalMatchIngest';
+import { captureRankSnapshot } from '@/lib/rankTracker';
 
 export const dynamic = 'force-dynamic';
 
@@ -105,6 +107,27 @@ export async function POST(request: Request) {
 
   const summary = await saveRawAndUpsertMatches(allRecords);
   const matches = await listPersonalMatches();
+
+  // Best-effort rank/LP snapshot whenever Riot API is configured
+  const rankKey = getRuntimeSecret('RIOT_API_KEY');
+  const rankGameName = (parsed.data.gameName ?? settings.riotIdGameName).trim();
+  const rankTagLine = (parsed.data.tagLine ?? settings.riotIdTagLine).trim();
+  if (rankKey && rankGameName && rankTagLine && requestedSources.includes('RIOT_API')) {
+    const resolved = await resolvePersonalPuuid({
+      apiKey: rankKey,
+      gameName: rankGameName,
+      tagLine: rankTagLine,
+      region: settings.riotRegion,
+    }).catch(() => ({ puuid: null, warning: null }));
+    if (resolved.puuid) {
+      await captureRankSnapshot({
+        apiKey: rankKey,
+        puuid: resolved.puuid,
+        platform: settings.riotPlatform,
+        afterMatchKey: matches[0]?.matchKey ?? null,
+      }).catch(() => undefined);
+    }
+  }
 
   return NextResponse.json({
     ...summary,

@@ -272,3 +272,49 @@ export const PersonalCoachBackupBundleSchema = z.object({
   settings: PersonalCoachSettingsSchema.nullable(),
 });
 export type PersonalCoachBackupBundle = z.infer<typeof PersonalCoachBackupBundleSchema>;
+
+export const RankedQueueTypeSchema = z.enum([
+  'RANKED_SOLO_5x5',
+  'RANKED_FLEX_SR',
+]);
+export type RankedQueueType = z.infer<typeof RankedQueueTypeSchema>;
+
+export const RankSnapshotSchema = z.object({
+  id: z.string().min(1),
+  capturedAt: z.string().min(1),
+  queueType: RankedQueueTypeSchema,
+  tier: z.string().min(1),
+  rank: z.string().min(1),
+  leaguePoints: z.number().int().min(0),
+  wins: z.number().int().min(0),
+  losses: z.number().int().min(0),
+  totalLpIndex: z.number().int().min(0),
+  afterMatchKey: z.string().nullable().default(null),
+});
+export type RankSnapshot = z.infer<typeof RankSnapshotSchema>;
+
+export const HistoricalImportStatusSchema = z.enum([
+  'IDLE',
+  'RUNNING',
+  'PAUSED',
+  'COMPLETED',
+  'ERROR',
+]);
+export type HistoricalImportStatus = z.infer<typeof HistoricalImportStatusSchema>;
+
+export const HistoricalImportJobStateSchema = z.object({
+  schemaVersion: z.literal(1),
+  status: HistoricalImportStatusSchema,
+  pageStart: z.number().int().min(0),
+  pageSize: z.number().int().min(1).max(100),
+  totalIdsScanned: z.number().int().min(0),
+  kaynFound: z.number().int().min(0),
+  added: z.number().int().min(0),
+  merged: z.number().int().min(0),
+  skippedAlreadyRich: z.number().int().min(0),
+  exhausted: z.boolean(),
+  startedAt: z.string().nullable(),
+  updatedAt: z.string().nullable(),
+  lastError: z.string().nullable(),
+});
+export type HistoricalImportJobState = z.infer<typeof HistoricalImportJobStateSchema>;

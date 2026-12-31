@@ -166,4 +166,133 @@ describe('personalMatchIngest', () => {
     expect(suggestStyleFromItems('RHAAST', [6699, 6692, 3036], itemsById)).toBe('PURPLE');
     expect(suggestStyleFromItems('RHAAST', [3071, 6333, 3065], itemsById)).toBe('RED');
   });
+
+  it('enriches existing LCU timeline with Riot API itemEvents, skillEvents, transformMinuteSec and killer/victim champion IDs', () => {
+    const lcu = normalizeLcuPersonalMatch({
+      gameDetail: {
+        gameId: 1555000099,
+        platformId: 'LA2',
+        queueId: 420,
+        mapId: 11,
+        gameVersion: '16.24.846.9498',
+        gameCreation: 1735600000000,
+        gameDuration: 1800,
+        participantIdentities: [
+          { participantId: 1, player: { summonerId: 800001 } },
+          { participantId: 6, player: { summonerId: 800006 } },
+        ],
+        participants: [
+          {
+            participantId: 1,
+            teamId: 100,
+            championId: 141,
+            timeline: { lane: 'JUNGLE' },
+            stats: { win: true, kills: 5, deaths: 1, assists: 4, item0: 6699 },
+          },
+          {
+            participantId: 6,
+            teamId: 200,
+            championId: 64,
+            timeline: { lane: 'JUNGLE' },
+            stats: { win: false, kills: 1, deaths: 5, assists: 2 },
+          },
+        ],
+      },
+      timeline: {
+        frames: [
+          {
+            timestamp: 600_000,
+            participantFrames: {
+              '1': { totalGold: 3200, currentGold: 450, xp: 4100, level: 7, minionsKilled: 8, jungleMinionsKilled: 64, position: { x: 5000, y: 5000 } },
+              '6': { totalGold: 2900, currentGold: 200, xp: 3800, level: 6, minionsKilled: 4, jungleMinionsKilled: 58, position: { x: 9000, y: 9000 } },
+            },
+            events: [
+              { type: 'CHAMPION_KILL', timestamp: 480_000, killerId: 6, victimId: 1, position: { x: 6000, y: 6000 } },
+            ],
+          },
+        ],
+      },
+      localSummonerId: 800001,
+    })!;
+
+    expect(lcu.timeline?.itemEvents).toEqual([]);
+    expect(lcu.timeline?.skillEvents).toEqual([]);
+    expect(lcu.timeline?.transformMinuteSec).toBeNull();
+    expect(lcu.timeline?.deaths[0]?.killerChampionId).toBe(64);
+
+    const riot = normalizeRiotApiPersonalMatch({
+      match: {
+        metadata: { matchId: 'LA2_1555000099' },
+        info: {
+          platformId: 'LA2',
+          gameId: 1555000099,
+          queueId: 420,
+          mapId: 11,
+          gameVersion: '16.24.846.9498',
+          gameCreation: 1735600000000,
+          gameDuration: 1800,
+          participants: [
+            {
+              participantId: 1,
+              puuid: 'puuid-me',
+              teamId: 100,
+              championId: 141,
+              championTransform: 1,
+              teamPosition: 'JUNGLE',
+              win: true,
+              kills: 5,
+              deaths: 1,
+              assists: 4,
+              totalMinionsKilled: 20,
+              neutralMinionsKilled: 170,
+              totalTimeSpentDead: 30,
+              item0: 6699,
+            },
+            {
+              participantId: 6,
+              puuid: 'puuid-enemy',
+              teamId: 200,
+              championId: 64,
+              teamPosition: 'JUNGLE',
+              win: false,
+              kills: 1,
+              deaths: 5,
+              assists: 2,
+            },
+          ],
+        },
+      },
+      timeline: {
+        info: {
+          frames: [
+            {
+              timestamp: 600_000,
+              participantFrames: {
+                '1': { totalGold: 3250, currentGold: 450, xp: 4150, level: 7, minionsKilled: 8, jungleMinionsKilled: 64, position: { x: 5000, y: 5000 } },
+                '6': { totalGold: 2900, currentGold: 200, xp: 3800, level: 6, minionsKilled: 4, jungleMinionsKilled: 58, position: { x: 9000, y: 9000 } },
+              },
+              events: [
+                { type: 'SKILL_LEVEL_UP', timestamp: 60_000, participantId: 1, skillSlot: 1 },
+                { type: 'SKILL_LEVEL_UP', timestamp: 120_000, participantId: 1, skillSlot: 3 },
+                { type: 'ITEM_PURCHASED', timestamp: 215_000, participantId: 1, itemId: 1036 },
+                { type: 'ITEM_PURCHASED', timestamp: 216_000, participantId: 1, itemId: 3134 },
+                { type: 'ITEM_UNDO', timestamp: 217_000, participantId: 1, beforeId: 3134, afterId: 0 },
+                { type: 'CHAMPION_TRANSFORM', timestamp: 685_000, participantId: 1, transformType: 'SLAYER' },
+                { type: 'CHAMPION_KILL', timestamp: 480_000, killerId: 6, victimId: 1, position: { x: 6000, y: 6000 } },
+              ],
+            },
+          ],
+        },
+      },
+      trackedPuuid: 'puuid-me',
+    })!;
+
+    const merged = mergePersonalMatches(lcu, riot);
+    expect(merged.sources).toEqual(['LCU', 'RIOT_API']);
+    expect(merged.fieldProvenance.timeline).toBe('RIOT_API');
+    expect(merged.timeline?.itemEvents.length).toBe(3);
+    expect(merged.timeline?.skillEvents.map((s) => s.skillSlot)).toEqual(['Q', 'E']);
+    expect(merged.timeline?.transformMinuteSec).toBe(685);
+    expect(merged.timeline?.deaths[0]?.killerChampionId).toBe(64);
+  });
 });
