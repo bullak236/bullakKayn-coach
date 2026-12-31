@@ -22,9 +22,11 @@ test.describe('BullakKayn Coach E2E (standalone)', () => {
     await page.goto('/', { waitUntil: 'networkidle' });
 
     // Header and Champ Select presets
-    await expect(page.getByRole('heading', { name: 'BullakKayn Coach' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'BullakKayn Coach', exact: true })).toBeVisible();
+    await expect(page.getByTestId('first-use-guide')).toBeVisible();
     await page.getByRole('button', { name: 'vs Rango/Escudos' }).click();
     await expect(page.getByText('Asesino Sombrío').first()).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByTestId('pregame-match-plan')).toBeVisible();
     await expect(page.locator('svg[aria-label^="Ruta en minimapa:"]')).toBeVisible();
 
     // Wait for freshly mounted DDragon images to finish loading
@@ -52,6 +54,10 @@ test.describe('BullakKayn Coach E2E (standalone)', () => {
     await page.getByRole('tab', { name: 'Coach Personal' }).click();
     await expect(page.getByTestId('personal-coach-dashboard')).toBeVisible();
     await expect(page.getByTestId('rank-evolution-chart')).toBeVisible();
+    await expect(page.getByTestId('otp-comparison-panel')).toBeVisible();
+    await expect(page.getByTestId('coach-chat-panel')).toBeVisible();
+    await expect(page.getByTestId('metric-trend-chart')).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByTestId('death-review-queue')).toBeVisible();
     await expect(page.getByTestId('match-map-telemetry')).toBeVisible();
 
     // Connections tab — verify NO plaintext secrets leaked
@@ -65,6 +71,7 @@ test.describe('BullakKayn Coach E2E (standalone)', () => {
     // Diagnostics tab
     await page.getByRole('tab', { name: 'Diagnóstico' }).click();
     await expect(page.getByRole('heading', { name: /Diagnóstico/i }).first()).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByTestId('patch-diff-card')).toBeVisible({ timeout: 10_000 });
 
     expect(pageErrors).toEqual([]);
     expect(consoleErrors).toEqual([]);

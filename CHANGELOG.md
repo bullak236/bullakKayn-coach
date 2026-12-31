@@ -2,6 +2,19 @@
 
 Todos los cambios relevantes de **BullakKayn Coach** se documentan en este archivo siguiendo [Semantic Versioning](https://semver.org/).
 
+## [2.0.0] — 2026-12-31
+
+### Agregado
+- **Fase 0 — Cierre y disponibilidad real:** timeouts LCU ampliados (`15 s` historial), detección explícita de métricas que requieren Riot API (`itemTimings`, `skillOrder1To4`, `transformTiming`), guardas de evaluabilidad en rutina/fugas y chequeo ampliado de filtraciones (`tagLine`/`riotIdTagline`).
+- **Fase 1 — Claves locales y diagnóstico:** resolución segura de `.env.local` desde la raíz real en standalone (`KAYN_PROJECT_ROOT`), pantalla **Conexiones** (Riot Personal/Dev Key + Gemini `AQ.`/`AIza` vía header `x-goog-api-key`), re-resolución automática de PUUID, pantalla **Diagnóstico** y `secretSafety.test.ts`.
+- **Fase 2 — Todos mis datos:** `PersonalCoachRepository` (`JsonFilePersonalCoachRepository`, evaluación JSON vs SQLite documentada en `ARCHITECTURE.md`), `mergeTimelines` + `killerChampionId`/`victimChampionId`, importación histórica paginada y reanudable (`historicalImportJob.ts` + `/api/personal-coach/import`) y evolución de rango/LP por cola (`rankTracker.ts` + `/api/personal-coach/rank-history` + `RankEvolutionChart.tsx`).
+- **Fase 3 — Verificación real + Playwright E2E:** validación con 34 partidas reales y timelines completas de `match-v5`, suite E2E `tests/e2e/app.spec.ts` (`channel: 'msedge'`).
+- **Fase 4 — Parche 27.1 y temporadas:** `patchDiffDetector.ts` + `/api/patch-diff` en **Diagnóstico**, y separación estricta por temporada (`seasonFilter` / `availableSeasons`).
+- **Fase 5 — Comparación contra OTPs (`Cesaroxx` y `Void`):** `otpTimelineSync.ts`, `otpComparisonEngine.ts`, `/api/otp-timelines`, `OtpComparisonPanel.tsx` y overlay discreto `O1–O6` (sin línea falsa) en `MatchMapTelemetry.tsx`.
+- **Fase 6 — Coach IA Conversacional:** `aiProviderAdapter.ts` (`gemini-3.1-flash-lite` + fallback `gemini-3-flash-preview` vía `:generateContent` y header `x-goog-api-key`, límite local de uso), `coachMemoryStore.ts`, `coachChatTools.ts`, `coachChatEngine.ts` con verificador anti-alucinación, `CoachChatPanel.tsx` y `coachChatHallucination.test.ts`.
+- **Fase 7 — Herramientas para subir el techo:** `DeathReviewQueue.tsx`, `PreGameMatchPlanCard.tsx`, `trendEngine.ts` + `MetricTrendChart.tsx`, `experimentsEngine.ts` + `experimentsStore.ts`, `weeklyReportEngine.ts`, `practiceDiaryStore.ts`, `CeilingToolsPanel.tsx`, scripts opt-in `instalar-arranque-windows.bat` / `desinstalar-arranque-windows.bat` (`start-coach.bat --minimized`) y `autoBackupManager.ts` con restauración probada.
+- **Fase 8 — Calidad y escala:** `.github/workflows/ci.yml` (`typecheck`, `test`, `build` 100 % offline) y `FirstUseGuide.tsx`.
+
 ## [1.5.0] — 2026-12-30
 
 ### Agregado

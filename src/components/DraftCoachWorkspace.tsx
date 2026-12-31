@@ -25,7 +25,9 @@ import {
   type EditableAllySlot,
   type EditableEnemySlot,
 } from '@/components/DraftInputPanel';
+import { FirstUseGuide } from '@/components/FirstUseGuide';
 import { FormRecommendationCard } from '@/components/FormRecommendationCard';
+import { PreGameMatchPlanCard } from '@/components/PreGameMatchPlanCard';
 import { JunglePathingMap } from '@/components/JunglePathingMap';
 import { MacroBriefingPanel } from '@/components/MacroBriefingPanel';
 import type { PersonalCoachDiagnosis } from '@/engine/personalCoachEngine';
@@ -702,6 +704,7 @@ export function DraftCoachWorkspace({
           />
         ) : (
         <>
+        <FirstUseGuide />
         {missingSmiteWarning && lcuStatus === 'CHAMP_SELECT' ? (
           <div
             role="alert"
@@ -812,6 +815,10 @@ export function DraftCoachWorkspace({
               {/* Row 1: Hero Form Recommendation + Runes */}
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
                 <div className="lg:col-span-7">
+                  <PreGameMatchPlanCard
+                    analysis={analysis}
+                    diagnosis={personalDiagnosis}
+                  />
                   <FormRecommendationCard
                     recommendation={analysis.formRecommendation}
                     championNamesToHighlight={highlightNames}

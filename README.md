@@ -3,12 +3,12 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-v1.5.0-38BDF8?style=flat-square" alt="v1.5.0" />
+  <img src="https://img.shields.io/badge/Version-v2.0.0-38BDF8?style=flat-square" alt="v2.0.0" />
   <img src="https://img.shields.io/badge/Next.js-15-000000?style=flat-square&logo=nextdotjs&logoColor=white" alt="Next.js 15" />
   <img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript Strict" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
   <img src="https://img.shields.io/badge/Zod-Validated-3E67B1?style=flat-square" alt="Zod" />
-  <img src="https://img.shields.io/badge/Vitest-113_Tests_Offline-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest 113 Offline Tests" />
+  <img src="https://img.shields.io/badge/Vitest-147+_Tests_Offline-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest Offline Tests" />
   <img src="https://img.shields.io/badge/Riot_LCU_API-Read--Only-D32936?style=flat-square" alt="Riot LCU API Read-Only" />
   <img src="https://img.shields.io/badge/Platform-Windows_Local-0078D6?style=flat-square" alt="Windows Local" />
   <img src="https://img.shields.io/badge/License-MIT-22C55E?style=flat-square" alt="MIT License" />
@@ -16,7 +16,9 @@
 
 ## Qué resuelve
 
-Kayn es el único campeón que cambia su identidad completa, sus ítems y su ruta de jungla según los orbes (*Melee* vs *Ranged*) del equipo rival. **BullakKayn Coach v1.5.0** analiza el draft desde **Champ Select** en menos de 1 ms —en modo **Automático** o modo dedicado **Build Kayn Morado (OTP)**— y suma un **Coach Personal 100 % local** con historial deduplicado, fugas de LP, rutina `1+2`, playbook de runas y telemetría de mapa sobre `map11.png`.
+Kayn es el único campeón que cambia su identidad completa, sus ítems y su ruta de jungla según los orbes (*Melee* vs *Ranged*) del equipo rival. **BullakKayn Coach v2.0.0** analiza el draft desde **Champ Select** en menos de 1 ms —en modo **Automático** o modo dedicado **Build Kayn Morado (OTP)**— y suma un **Coach Personal 100 % local** con timelines reales de Riot API, importación histórica reanudable, evolución de LP, comparación contra **Cesaroxx & Void**, **Coach IA conversacional verificado**, tendencias, experimentos, informe semanal, diario de práctica y pantalla de **Diagnóstico**.
+
+> **Nota de escala:** esta app es de uso personal/local. Publicarla para múltiples usuarios en la web requiere registrar el producto en Riot Developer Portal y obtener una **Production API Key**.
 
 ---
 
