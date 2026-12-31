@@ -565,4 +565,71 @@ describe('syncPatchData', () => {
     const hubris = second.items.find((i) => i.id === 6697);
     expect(hubris?.passiveDescription).toContain('15 (+ 2 per statue) bonus AD');
   });
+
+  it('uses official Data Dragon es_AR names for items and runes while keeping en_US stats and canonical rune trees', async () => {
+    const mock = buildCompleteMockPayloads('16.24.1');
+    const esArItems = {
+      type: 'item',
+      version: '16.24.1',
+      data: {
+        '6697': { ...mock.ddragonItems.data['6697'], name: 'Arrogancia' },
+      },
+    };
+    const esArRunes = mock.ddragonRunes.map((tree) => ({
+      ...tree,
+      name: 'Dominación',
+      slots: tree.slots.map((slot, idx) => ({
+        runes: slot.runes.map((r) => ({
+          ...r,
+          name: idx === 0 ? 'Cosecha Oscura' : r.name,
+        })),
+      })),
+    }));
+
+    const fakeFetch: typeof fetch = async (input) => {
+      const url = String(input);
+      if (url.endsWith('/api/versions.json')) {
+        return new Response(JSON.stringify(['16.24.1']), { status: 200 });
+      }
+      if (url.includes('/data/es_AR/item.json')) {
+        return new Response(JSON.stringify(esArItems), { status: 200 });
+      }
+      if (url.includes('/data/es_AR/runesReforged.json')) {
+        return new Response(JSON.stringify(esArRunes), { status: 200 });
+      }
+      if (url.endsWith('/championFull.json')) {
+        return new Response(JSON.stringify(mock.ddragonChampions), { status: 200 });
+      }
+      if (url.endsWith('/item.json')) {
+        return new Response(JSON.stringify(mock.ddragonItems), { status: 200 });
+      }
+      if (url.endsWith('/runesReforged.json')) {
+        return new Response(JSON.stringify(mock.ddragonRunes), { status: 200 });
+      }
+      if (url.endsWith('/champion-summary.json')) {
+        return new Response(JSON.stringify(mock.cdragonSummary), { status: 200 });
+      }
+      if (url.endsWith('/perks.json')) {
+        return new Response(JSON.stringify(mock.cdragonPerks), { status: 200 });
+      }
+      if (url.includes('merakianalytics')) {
+        if (url.endsWith('/champions.json')) {
+          return new Response(JSON.stringify(mock.merakiChampions), { status: 200 });
+        }
+        return new Response(JSON.stringify(mock.merakiItems), { status: 200 });
+      }
+      return new Response('Not Found', { status: 404 });
+    };
+
+    const synced = await syncPatchData({
+      cacheRootDir: tempCacheDir,
+      fetchImpl: fakeFetch,
+    });
+    const hubris = synced.items.find((i) => i.id === 6697);
+    expect(hubris?.name).toBe('Arrogancia');
+    expect(hubris?.stats.lethality).toBeGreaterThan(0);
+    const keystone = synced.runes.find((r) => r.isKeystone);
+    expect(keystone?.name).toBe('Cosecha Oscura');
+    expect(keystone?.tree).toBe('Precision');
+  });
 });

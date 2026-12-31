@@ -45,12 +45,9 @@ export function PurpleOtpAuditCard({
     >
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
         <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-purple-300">
-            Modo Build Kayn Morado (OTP · Cesaroxx#TNBHD / Void#steeI)
-          </p>
           <h2
             id="purple-otp-audit-heading"
-            className="mt-0.5 text-sm font-bold text-[var(--text-primary)]"
+            className="text-sm font-bold text-[var(--text-primary)]"
           >
             {verdict.headline}
           </h2>

@@ -170,6 +170,26 @@ test.describe('Multi-viewport layout overlap & overflow audit (v2.1 Fase 1)', ()
 
           expect(result.overlaps, `Overlaps detected: ${JSON.stringify(result.overlaps)}`).toEqual([]);
           expect(result.overflows, `Overflows detected: ${JSON.stringify(result.overflows)}`).toEqual([]);
+
+          if (vp.width === 1366 && vp.height === 768 && mode.key === 'AUTO' && enemyCount === 5) {
+            // Phase 3 rule: no computeTimeMs/technical text on main view + first screen fits without scroll
+            const bodyText = await page.locator('body').innerText();
+            expect(bodyText).not.toContain('Calculado en');
+            const firstScreen = page.getByTestId('champ-select-first-screen');
+            const box = await firstScreen.boundingBox();
+            expect(box, 'first screen boundingBox missing').not.toBeNull();
+            expect(
+              (box?.y ?? 9999) + (box?.height ?? 9999),
+              `First screen exceeds 1366x768 fold (bottom=${Math.round((box?.y ?? 0) + (box?.height ?? 0))}px)`
+            ).toBeLessThanOrEqual(776);
+          }
+
+          if (mode.key === 'PURPLE_OTP' && enemyCount === 0) {
+            // Phase 3 rule: without enemies, do NOT show "100% confianza"
+            const badge = await page.getByTestId('form-confidence-badge').innerText();
+            expect(badge).not.toContain('100%');
+            expect(badge.toLowerCase()).toContain('preset otp');
+          }
         });
       }
     }

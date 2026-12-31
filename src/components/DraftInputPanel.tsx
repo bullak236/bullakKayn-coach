@@ -248,9 +248,9 @@ export function DraftInputPanel({
   return (
     <section
       aria-labelledby="draft-panel-heading"
-      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4"
+      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-3"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-2">
         <div className="flex flex-wrap items-center gap-3">
           <h2
             id="draft-panel-heading"

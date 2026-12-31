@@ -4,64 +4,72 @@ interface RunePagePanelProps {
   runes: RunePageRecommendation;
 }
 
+const TREE_LABELS_ES: Readonly<Record<string, string>> = {
+  Precision: 'Precisión',
+  Domination: 'Dominación',
+  Sorcery: 'Brujería',
+  Resolve: 'Valor',
+  Inspiration: 'Inspiración',
+};
+
+function treeEs(tree: string): string {
+  return TREE_LABELS_ES[tree] ?? tree;
+}
+
 export function RunePagePanel({ runes }: RunePagePanelProps) {
   return (
     <section
       data-testid="rune-page-panel"
       aria-labelledby="runes-panel-heading"
-      className="flex h-full flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4"
+      className="flex h-full flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
         <h2
           id="runes-panel-heading"
-          className="text-base font-semibold tracking-[-0.02em] text-[var(--text-primary)]"
+          className="text-sm font-semibold tracking-[-0.01em] text-[var(--text-primary)]"
         >
-          Página de Runas Recomendada
+          Runas
         </h2>
-        <span className="text-xs font-medium text-[var(--text-muted)]" translate="no">
-          {runes.primaryTree} + {runes.secondaryTree}
+        <span className="text-xs font-medium text-[var(--text-muted)]">
+          {treeEs(runes.primaryTree)} + {treeEs(runes.secondaryTree)}
         </span>
       </div>
 
-      <div className="mt-3.5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="mt-3 grid flex-1 grid-cols-1 gap-3 sm:grid-cols-2">
         {/* Primary Tree */}
         <div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <img
               src={runes.keystone.iconUrl}
               alt=""
-              width={48}
-              height={48}
-              className="h-12 w-12 shrink-0 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-1 object-contain"
+              width={40}
+              height={40}
+              className="h-10 w-10 shrink-0 rounded-full border border-[var(--border-strong)] bg-[var(--bg-canvas)] p-0.5 object-contain"
             />
-            <div>
+            <div className="min-w-0">
               <p
-                translate="no"
                 data-testid="keystone-rune-name"
-                className="text-sm font-bold text-[var(--text-primary)]"
+                className="truncate text-sm font-bold text-[var(--text-primary)]"
               >
                 {runes.keystone.name}
               </p>
-              <p className="text-xs text-[var(--text-muted)]" translate="no">
-                Rama Primaria · {runes.primaryTree}
+              <p className="text-[11px] text-[var(--text-muted)]">
+                {treeEs(runes.primaryTree)}
               </p>
             </div>
           </div>
 
-          <ul className="mt-3 space-y-2">
+          <ul className="mt-2.5 space-y-1.5">
             {runes.primaryPerks.map((perk) => (
-              <li key={perk.id} className="flex items-center gap-2.5">
+              <li key={perk.id} className="flex items-center gap-2">
                 <img
                   src={perk.iconUrl}
                   alt=""
-                  width={28}
-                  height={28}
-                  className="h-7 w-7 shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-0.5 object-contain"
+                  width={24}
+                  height={24}
+                  className="h-6 w-6 shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-0.5 object-contain"
                 />
-                <span
-                  translate="no"
-                  className="text-xs font-medium text-[var(--text-secondary)]"
-                >
+                <span className="truncate text-xs font-medium text-[var(--text-secondary)]">
                   {perk.name}
                 </span>
               </li>
@@ -70,25 +78,22 @@ export function RunePagePanel({ runes }: RunePagePanelProps) {
         </div>
 
         {/* Secondary Tree + Stat Shards */}
-        <div className="flex flex-col justify-between gap-3 sm:border-l sm:border-[var(--border-subtle)] sm:pl-4">
+        <div className="flex flex-col justify-between gap-2.5 sm:border-l sm:border-[var(--border-subtle)] sm:pl-3">
           <div>
-            <p className="text-xs font-semibold text-[var(--text-primary)]" translate="no">
-              Rama Secundaria · {runes.secondaryTree}
+            <p className="text-[11px] font-semibold text-[var(--text-muted)]">
+              {treeEs(runes.secondaryTree)}
             </p>
-            <ul className="mt-2.5 space-y-2">
+            <ul className="mt-2 space-y-1.5">
               {runes.secondaryPerks.map((perk) => (
-                <li key={perk.id} className="flex items-center gap-2.5">
+                <li key={perk.id} className="flex items-center gap-2">
                   <img
                     src={perk.iconUrl}
                     alt=""
-                    width={28}
-                    height={28}
-                    className="h-7 w-7 shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-0.5 object-contain"
+                    width={24}
+                    height={24}
+                    className="h-6 w-6 shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-0.5 object-contain"
                   />
-                  <span
-                    translate="no"
-                    className="text-xs font-medium text-[var(--text-secondary)]"
-                  >
+                  <span className="truncate text-xs font-medium text-[var(--text-secondary)]">
                     {perk.name}
                   </span>
                 </li>
@@ -97,14 +102,14 @@ export function RunePagePanel({ runes }: RunePagePanelProps) {
           </div>
 
           <div>
-            <p className="text-xs font-semibold text-[var(--text-primary)]">
-              Fragmentos de Estadísticas
+            <p className="text-[11px] font-semibold text-[var(--text-muted)]">
+              Fragmentos
             </p>
-            <div className="mt-1.5 flex flex-wrap gap-1.5">
+            <div className="mt-1 flex flex-wrap gap-1">
               {runes.statShards.map((shard, idx) => (
                 <span
                   key={idx}
-                  className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-1 text-[11px] font-medium text-[var(--text-secondary)]"
+                  className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]"
                 >
                   {shard}
                 </span>
@@ -113,10 +118,6 @@ export function RunePagePanel({ runes }: RunePagePanelProps) {
           </div>
         </div>
       </div>
-
-      <p className="mt-3.5 border-t border-[var(--border-subtle)] pt-3 text-xs leading-relaxed text-[var(--text-secondary)]">
-        {runes.note}
-      </p>
     </section>
   );
 }

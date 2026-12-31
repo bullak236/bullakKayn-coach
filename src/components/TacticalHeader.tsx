@@ -60,7 +60,7 @@ export function TacticalHeader({
 
   return (
     <header className="border-b border-[var(--border-subtle)] bg-[var(--bg-panel)]">
-      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6">
         <div className="flex flex-wrap items-center gap-2.5">
           <h1
             translate="no"

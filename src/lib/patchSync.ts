@@ -110,11 +110,13 @@ async function executeSyncPatchData(
 
   const overrides = await tryLoadOverrides(overridesFilePath);
 
-  // Parallel upstream fetch (async-parallel)
+  // Parallel upstream fetch (async-parallel) — en_US drives stat parsing while es_AR supplies Spanish display names
   const [
     ddChampionsRaw,
     ddItemsRaw,
     ddRunesRaw,
+    ddItemsEsRaw,
+    ddRunesEsRaw,
     cdSummaryRaw,
     cdPerksRaw,
     merakiResult,
@@ -129,6 +131,14 @@ async function executeSyncPatchData(
       `${DDRAGON_BASE}/cdn/${version}/data/en_US/runesReforged.json`,
       fetchFn
     ),
+    fetchJson(
+      `${DDRAGON_BASE}/cdn/${version}/data/es_AR/item.json`,
+      fetchFn
+    ).catch(() => null),
+    fetchJson(
+      `${DDRAGON_BASE}/cdn/${version}/data/es_AR/runesReforged.json`,
+      fetchFn
+    ).catch(() => null),
     fetchJson(`${CDRAGON_V1_BASE}/champion-summary.json`, fetchFn),
     fetchJson(`${CDRAGON_V1_BASE}/perks.json`, fetchFn),
     fetchMerakiWithFallback(fetchFn, cacheRootDir, merakiTimeoutMs),
@@ -137,6 +147,28 @@ async function executeSyncPatchData(
   const ddChampions = DDragonChampionsResponseSchema.parse(ddChampionsRaw);
   const ddItems = DDragonItemsResponseSchema.parse(ddItemsRaw);
   const ddRunes = DDragonRunesResponseSchema.parse(ddRunesRaw);
+  const esItemNames = new Map<string, string>();
+  if (ddItemsEsRaw) {
+    const parsedEsItems = DDragonItemsResponseSchema.safeParse(ddItemsEsRaw);
+    if (parsedEsItems.success) {
+      for (const [id, entry] of Object.entries(parsedEsItems.data.data)) {
+        if (entry.name.trim()) esItemNames.set(id, entry.name.trim());
+      }
+    }
+  }
+  const esRuneNames = new Map<number, string>();
+  if (ddRunesEsRaw) {
+    const parsedEsRunes = DDragonRunesResponseSchema.safeParse(ddRunesEsRaw);
+    if (parsedEsRunes.success) {
+      for (const tree of parsedEsRunes.data) {
+        for (const slot of tree.slots) {
+          for (const rune of slot.runes) {
+            if (rune.name.trim()) esRuneNames.set(rune.id, rune.name.trim());
+          }
+        }
+      }
+    }
+  }
   const cdSummary = CDragonChampionSummarySchema.parse(cdSummaryRaw);
   const cdPerks = CDragonPerksSchema.parse(cdPerksRaw);
 
@@ -253,7 +285,7 @@ async function executeSyncPatchData(
     items.push(
       ItemStaticDataSchema.parse({
         id,
-        name: ddItem.name,
+        name: esItemNames.get(rawId) ?? ddItem.name,
         iconUrl: `${DDRAGON_BASE}/cdn/${version}/img/item/${ddItem.image.full}`,
         totalGold: ddItem.gold.total,
         stats,
@@ -313,7 +345,7 @@ async function executeSyncPatchData(
     itemComponents.push(
       ItemComponentStaticDataSchema.parse({
         id,
-        name: ddItem.name,
+        name: esItemNames.get(rawId) ?? ddItem.name,
         iconUrl: `${DDRAGON_BASE}/cdn/${version}/img/item/${ddItem.image.full}`,
         totalGold: ddItem.gold.total,
         tags: ddItem.tags,
@@ -331,7 +363,7 @@ async function executeSyncPatchData(
         runes.push(
           RuneStaticDataSchema.parse({
             id: rune.id,
-            name: cdPerk?.name || rune.name,
+            name: esRuneNames.get(rune.id) ?? cdPerk?.name ?? rune.name,
             tree: tree.name,
             isKeystone: slotIndex === 0,
             iconUrl: `${DDRAGON_BASE}/cdn/img/${rune.icon}`,

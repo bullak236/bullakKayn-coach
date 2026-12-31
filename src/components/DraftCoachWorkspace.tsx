@@ -27,7 +27,6 @@ import {
 } from '@/components/DraftInputPanel';
 import { FirstUseGuide } from '@/components/FirstUseGuide';
 import { FormRecommendationCard } from '@/components/FormRecommendationCard';
-import { PreGameMatchPlanCard } from '@/components/PreGameMatchPlanCard';
 import { JunglePathingMap } from '@/components/JunglePathingMap';
 import { MacroBriefingPanel } from '@/components/MacroBriefingPanel';
 import type { PersonalCoachDiagnosis } from '@/engine/personalCoachEngine';
@@ -135,6 +134,9 @@ export function DraftCoachWorkspace({
   const [activeView, setActiveView] = useState<
     'CHAMP_SELECT' | 'PERSONAL_COACH' | 'CONNECTIONS' | 'DIAGNOSTICS'
   >('CHAMP_SELECT');
+  const [detailTab, setDetailTab] = useState<
+    'BUILD' | 'MAP' | 'SKILLS' | 'PLAYBOOK'
+  >('BUILD');
   const [hasRiotKey, setHasRiotKey] = useState(initialOtpStatus.hasRiotApiKey);
   const [hasGeminiKey, setHasGeminiKey] = useState(initialOtpStatus.hasGeminiApiKey);
   const [personalDiagnosis, setPersonalDiagnosis] = useState<PersonalCoachDiagnosis | null>(null);
@@ -586,7 +588,7 @@ export function DraftCoachWorkspace({
 
       <main
         id="main-cockpit"
-        className="mx-auto max-w-[1440px] space-y-4 px-4 pt-4 sm:px-6"
+        className="mx-auto max-w-[1440px] space-y-3 px-4 pt-3 sm:px-6"
       >
         {/* View Switcher + Discrete Routine Strip */}
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -652,26 +654,6 @@ export function DraftCoachWorkspace({
               Diagnóstico
             </button>
           </div>
-
-          {personalDiagnosis?.routine && activeView === 'CHAMP_SELECT' ? (
-            <div
-              data-testid="champ-select-routine-strip"
-              className="flex flex-wrap items-center gap-1.5 text-[11px]"
-            >
-              <span className="text-[var(--text-muted)]">Rutina:</span>
-              <span className="rounded border border-sky-400/45 bg-sky-500/15 px-2 py-0.5 font-semibold text-sky-200">
-                ★ {personalDiagnosis.routine.primary.label}
-              </span>
-              {personalDiagnosis.routine.secondaries.map((sec) => (
-                <span
-                  key={sec.metric}
-                  className="rounded border border-[var(--border-subtle)] bg-[var(--bg-panel)] px-2 py-0.5 text-[var(--text-secondary)]"
-                >
-                  {sec.label}
-                </span>
-              ))}
-            </div>
-          ) : null}
         </div>
 
         {personalDiagnosis?.sessionTiltAlert.active ? (
@@ -801,28 +783,24 @@ export function DraftCoachWorkspace({
 
           {analysis ? (
             <div
-              className={`space-y-4 transition-opacity ${
+              className={`space-y-3 transition-opacity ${
                 isAnalyzing ? 'opacity-80' : 'opacity-100'
               }`}
             >
-              {analysis.otpBuildVerdict ? (
-                <PurpleOtpAuditCard
-                  verdict={analysis.otpBuildVerdict}
-                  enemyCount={analysis.resolvedEnemies.length}
-                />
-              ) : null}
-
-              {/* Row 1: Hero Form Recommendation + Runes */}
-              <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-                <div className="flex flex-col gap-4 lg:col-span-7">
-                  <PreGameMatchPlanCard
-                    analysis={analysis}
-                    diagnosis={personalDiagnosis}
-                  />
+              {/* First screen (10-second read, fits in 1366x768 without scrolling) */}
+              <div
+                data-testid="champ-select-first-screen"
+                className="grid grid-cols-1 gap-3 lg:grid-cols-12"
+              >
+                <div className="flex flex-col lg:col-span-7">
                   <FormRecommendationCard
                     recommendation={analysis.formRecommendation}
                     championNamesToHighlight={highlightNames}
-                    computeTimeMs={analysis.computeTimeMs}
+                    enemyCount={analysis.resolvedEnemies.length}
+                    firstCore={analysis.orderedBuild.firstCore}
+                    boots={analysis.orderedBuild.boots}
+                    firstClearRoute={analysis.pathingPlan.routeName}
+                    singleFocusLabel={personalDiagnosis?.routine.primary.label ?? null}
                   />
                 </div>
                 <div className="lg:col-span-5">
@@ -830,88 +808,125 @@ export function DraftCoachWorkspace({
                 </div>
               </div>
 
-              {analysis.runePlaybook ? (
+              {/* Detail sub-tabs so secondary depth stays clean and scannable */}
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div
+                  role="tablist"
+                  aria-label="Detalles de Champ Select"
+                  data-testid="champ-select-detail-tabs"
+                  className="inline-flex flex-wrap rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-0.5"
+                >
+                  {(
+                    [
+                      { key: 'BUILD', label: 'Build completa' },
+                      { key: 'MAP', label: 'Mapa y Clear' },
+                      { key: 'SKILLS', label: 'Habilidades' },
+                      { key: 'PLAYBOOK', label: 'Playbook de Runas' },
+                    ] as const
+                  ).map((tab) => (
+                    <button
+                      key={tab.key}
+                      type="button"
+                      role="tab"
+                      aria-selected={detailTab === tab.key}
+                      data-testid={`detail-tab-${tab.key.toLowerCase()}`}
+                      onClick={() => setDetailTab(tab.key)}
+                      className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] ${
+                        detailTab === tab.key
+                          ? 'bg-sky-500/20 text-sky-100'
+                          : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+
+                {(() => {
+                  const enemyJg = analysis.resolvedEnemies.find(
+                    (e) => e.role === 'JUNGLE'
+                  );
+                  if (!enemyJg || !personalDiagnosis) return null;
+                  const row = personalDiagnosis.matchupNotebook.find(
+                    (r) => r.enemyJunglerId === enemyJg.championId
+                  );
+                  if (!row) return null;
+                  return (
+                    <div
+                      data-testid="champ-select-matchup-note"
+                      className="rounded-lg border border-purple-500/35 bg-purple-950/15 px-3 py-1 text-xs text-[var(--text-secondary)]"
+                    >
+                      <span className="font-semibold text-purple-200">
+                        vs {row.enemyJunglerName}:
+                      </span>{' '}
+                      {row.games}p · {row.winrate}% WR · GD@10:{' '}
+                      {row.avgGoldDiffAt10 ?? '—'}
+                      {row.note ? ` · "${row.note}"` : ''}
+                    </div>
+                  );
+                })()}
+              </div>
+
+              {detailTab === 'BUILD' ? (
+                <div className="space-y-3">
+                  {analysis.otpBuildVerdict ? (
+                    <PurpleOtpAuditCard
+                      verdict={analysis.otpBuildVerdict}
+                      enemyCount={analysis.resolvedEnemies.length}
+                    />
+                  ) : null}
+                  <OrderedBuildTrack
+                    orderedBuild={analysis.orderedBuild}
+                    otpTopCoreItemIds={otpTopCoreItemIds}
+                    firstBackPlan={analysis.firstBackPlan}
+                  />
+                  <OtpMetaPanel
+                    patchVersion={patchVersion}
+                    hasRiotApiKey={hasRiotKey}
+                    otpStats={otpStats}
+                    recommendedForm={analysis.formRecommendation.recommendedForm}
+                    onOtpStatsSynced={setOtpStats}
+                  />
+                </div>
+              ) : detailTab === 'MAP' ? (
+                <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+                  <div className="lg:col-span-7">
+                    <JunglePathingMap
+                      minimapUrl={minimapUrl}
+                      mapNodes={mapNodes}
+                      pathingPlan={analysis.pathingPlan}
+                      recommendedForm={analysis.formRecommendation.recommendedForm}
+                      clearGuide={analysis.clearGuide}
+                    />
+                  </div>
+                  <div className="lg:col-span-5">
+                    <MacroBriefingPanel
+                      macroPlan={analysis.macroPlan}
+                      recommendedForm={analysis.formRecommendation.recommendedForm}
+                      analysis={analysis}
+                      hasGeminiApiKey={hasGeminiKey}
+                    />
+                  </div>
+                </div>
+              ) : detailTab === 'SKILLS' ? (
+                <SkillOrderPanel
+                  skillOrder={analysis.skillOrder}
+                  recommendedForm={analysis.formRecommendation.recommendedForm}
+                />
+              ) : analysis.runePlaybook ? (
                 <RunePlaybookPanel
                   playbook={analysis.runePlaybook}
                   patchGuardian={analysis.patchGuardian}
                 />
               ) : null}
-
-              {/* Quick Enemy Jungler Matchup Note from Personal Coach */}
-              {(() => {
-                const enemyJg = analysis.resolvedEnemies.find(
-                  (e) => e.role === 'JUNGLE'
-                );
-                if (!enemyJg || !personalDiagnosis) return null;
-                const row = personalDiagnosis.matchupNotebook.find(
-                  (r) => r.enemyJunglerId === enemyJg.championId
-                );
-                if (!row) return null;
-                return (
-                  <div
-                    data-testid="champ-select-matchup-note"
-                    className="rounded-lg border border-purple-500/35 bg-purple-950/15 px-3.5 py-2 text-xs text-[var(--text-secondary)]"
-                  >
-                    <span className="font-semibold text-purple-200">
-                      Tu historial vs {row.enemyJunglerName}:
-                    </span>{' '}
-                    {row.games}p · {row.winrate}% WR · GD@10:{' '}
-                    {row.avgGoldDiffAt10 ?? '—'}
-                    {row.note ? ` · Nota: "${row.note}"` : ''}
-                  </div>
-                );
-              })()}
-
-              {/* Row 2: Skill Order (1-18) */}
-              <SkillOrderPanel
-                skillOrder={analysis.skillOrder}
-                recommendedForm={analysis.formRecommendation.recommendedForm}
-              />
-
-              {/* Row 3: Strictly Ordered 7-Slot Build Track + First Back Breakpoints */}
-              <OrderedBuildTrack
-                orderedBuild={analysis.orderedBuild}
-                otpTopCoreItemIds={otpTopCoreItemIds}
-                firstBackPlan={analysis.firstBackPlan}
-              />
-
-              {/* Row 4: Interactive Minimap SVG + Clear Timers + Macro Briefing */}
-              <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-                <div className="lg:col-span-7">
-                  <JunglePathingMap
-                    minimapUrl={minimapUrl}
-                    mapNodes={mapNodes}
-                    pathingPlan={analysis.pathingPlan}
-                    recommendedForm={analysis.formRecommendation.recommendedForm}
-                    clearGuide={analysis.clearGuide}
-                  />
-                </div>
-                <div className="lg:col-span-5">
-                  <MacroBriefingPanel
-                    macroPlan={analysis.macroPlan}
-                    recommendedForm={analysis.formRecommendation.recommendedForm}
-                    analysis={analysis}
-                    hasGeminiApiKey={hasGeminiKey}
-                  />
-                </div>
-              </div>
             </div>
           ) : null}
         </div>
-
-        {/* Discrete Offline High-Elo OTP Meta Reference Bar */}
-        <OtpMetaPanel
-          patchVersion={patchVersion}
-          hasRiotApiKey={hasRiotKey}
-          otpStats={otpStats}
-          recommendedForm={analysis?.formRecommendation.recommendedForm ?? null}
-          onOtpStatsSynced={setOtpStats}
-        />
         </>
         )}
       </main>
 
-      <BrandFooter currentVersion="1.5.0" />
+      <BrandFooter currentVersion="2.0.0" />
     </div>
   );
 }
