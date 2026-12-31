@@ -10,6 +10,9 @@ import {
   sanitizeLcuPayload,
 } from '@/lib/lcuFixtureSanitizer';
 
+const LCU_SUMMONER_TIMEOUT_MS = 5_000;
+const LCU_HISTORY_TIMEOUT_MS = 15_000;
+
 async function main() {
   const creds = await discoverLcuCredentials();
   if (!creds) {
@@ -23,7 +26,8 @@ async function main() {
 
   const summoner = await lcuGetJson<Record<string, unknown>>(
     creds,
-    '/lol-summoner/v1/current-summoner'
+    '/lol-summoner/v1/current-summoner',
+    LCU_SUMMONER_TIMEOUT_MS
   );
   const puuid = typeof summoner.puuid === 'string' ? summoner.puuid : '';
   if (!puuid) {
@@ -32,7 +36,8 @@ async function main() {
 
   const matchList = await lcuGetJson<unknown>(
     creds,
-    `/lol-match-history/v1/products/lol/${encodeURIComponent(puuid)}/matches`
+    `/lol-match-history/v1/products/lol/${encodeURIComponent(puuid)}/matches`,
+    LCU_HISTORY_TIMEOUT_MS
   );
   const games = extractGamesFromMatchList(matchList);
   const firstGame = (games[0] ?? null) as Record<string, unknown> | null;
@@ -44,11 +49,13 @@ async function main() {
   if (gameId !== null) {
     gameDetail = await lcuGetJson<unknown>(
       creds,
-      `/lol-match-history/v1/games/${gameId}`
+      `/lol-match-history/v1/games/${gameId}`,
+      LCU_HISTORY_TIMEOUT_MS
     );
     timeline = await lcuGetJson<unknown>(
       creds,
-      `/lol-match-history/v1/game-timelines/${gameId}`
+      `/lol-match-history/v1/game-timelines/${gameId}`,
+      LCU_HISTORY_TIMEOUT_MS
     ).catch((err: unknown) => {
       console.warn(
         `No se pudo leer game-timeline para ${gameId}:`,

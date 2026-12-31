@@ -683,6 +683,9 @@ export interface IngestedMatchRecord {
   source: PersonalMatchSource;
 }
 
+const LCU_SUMMONER_TIMEOUT_MS = 5_000;
+const LCU_HISTORY_TIMEOUT_MS = 15_000;
+
 export async function fetchPersonalMatchesFromLcu(params: {
   adapter: LcuClientAdapter;
   itemsById?: ReadonlyMap<number, ItemStaticData>;
@@ -698,7 +701,8 @@ export async function fetchPersonalMatchesFromLcu(params: {
 
   const summoner = await params.adapter.getJson<Record<string, unknown>>(
     creds,
-    '/lol-summoner/v1/current-summoner'
+    '/lol-summoner/v1/current-summoner',
+    LCU_SUMMONER_TIMEOUT_MS
   );
   const puuid = typeof summoner.puuid === 'string' ? summoner.puuid : '';
   const summonerId = Number(summoner.summonerId);
@@ -712,7 +716,8 @@ export async function fetchPersonalMatchesFromLcu(params: {
 
   const matchList = await params.adapter.getJson<unknown>(
     creds,
-    `/lol-match-history/v1/products/lol/${encodeURIComponent(puuid)}/matches`
+    `/lol-match-history/v1/products/lol/${encodeURIComponent(puuid)}/matches`,
+    LCU_HISTORY_TIMEOUT_MS
   );
   const games = extractGamesFromMatchList(matchList);
   const records: IngestedMatchRecord[] = [];
@@ -722,12 +727,16 @@ export async function fetchPersonalMatchesFromLcu(params: {
     const gameId = Number(gameSummary?.gameId);
     if (!Number.isInteger(gameId) || gameId <= 0) continue;
     const gameDetail = await params.adapter
-      .getJson<unknown>(creds, `/lol-match-history/v1/games/${gameId}`)
+      .getJson<unknown>(creds, `/lol-match-history/v1/games/${gameId}`, LCU_HISTORY_TIMEOUT_MS)
       .catch(() => null);
     if (!gameDetail) continue;
 
     const timeline = await params.adapter
-      .getJson<unknown>(creds, `/lol-match-history/v1/game-timelines/${gameId}`)
+      .getJson<unknown>(
+        creds,
+        `/lol-match-history/v1/game-timelines/${gameId}`,
+        LCU_HISTORY_TIMEOUT_MS
+      )
       .catch(() => null);
 
     const normalized = normalizeLcuPersonalMatch({
