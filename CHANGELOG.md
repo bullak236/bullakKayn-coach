@@ -2,7 +2,7 @@
 
 Todos los cambios relevantes de **BullakKayn Coach** se documentan en este archivo siguiendo [Semantic Versioning](https://semver.org/).
 
-## [2.1.0 — en curso] — 2026-12-31
+## [2.1.0] — 2026-12-31
 
 ### Agregado
 - **Fase 1–3 — Layout y navegación:** fix de superposición de `FormRecommendationCard`, tests E2E de layout multi-resolución, instalación y pin de 3 skills de diseño, rediseño de primera pantalla de Champ Select (`1366×768` sin scroll), nombres de ítems/runas en español (`es_AR`) desde Data Dragon y reorganización de Coach Personal en 5 subpestañas (`Resumen`, `Partidas`, `Mapa`, `Coach IA`, `Herramientas`).
