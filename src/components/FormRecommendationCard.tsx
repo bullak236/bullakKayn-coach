@@ -123,7 +123,7 @@ export function FormRecommendationCard({
       data-recommended-form={recommendation.recommendedForm}
       aria-labelledby="form-card-heading"
       style={meta.panelStyle}
-      className="flex h-full flex-col justify-between rounded-xl border p-5"
+      className="flex flex-1 flex-col rounded-xl border p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
