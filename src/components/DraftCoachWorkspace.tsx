@@ -45,6 +45,7 @@ import {
   type PresetDraftKey,
 } from '@/components/TacticalHeader';
 import { getAllySlotRoles } from '@/lib/lcuMapper';
+import { subscribeLcuStream } from '@/lib/useLcuStream';
 import type { LcuConnectionStatus, LcuWatcherSnapshot } from '@/lib/lcuWatcher';
 
 interface DraftCoachWorkspaceProps {
@@ -298,17 +299,14 @@ export function DraftCoachWorkspace({
     return () => controller.abort();
   }, [mapSide, analysisMode, canRunAnalysis, filledEnemyPayload, activeAlliesPayload]);
 
-  // Live SSE subscription to local League Client (LCU) when Auto-Sync is active
+  // Live SSE subscription to local League Client (LCU) via shared singleton when Auto-Sync is active
   useEffect(() => {
     if (!lcuAutoSync) {
       return;
     }
 
-    const source = new EventSource('/api/lcu-stream');
-
-    source.onmessage = (event) => {
-      try {
-        const snapshot = JSON.parse(event.data) as LcuWatcherSnapshot;
+    return subscribeLcuStream(
+      (snapshot: LcuWatcherSnapshot) => {
         setLcuStatus(snapshot.status);
 
         if (snapshot.status === 'CHAMP_SELECT' && snapshot.draft) {
@@ -404,18 +402,11 @@ export function DraftCoachWorkspace({
         } else {
           setMissingSmiteWarning(false);
         }
-      } catch {
-        // Ignore malformed SSE payload
+      },
+      () => {
+        setLcuStatus('DISCONNECTED');
       }
-    };
-
-    source.onerror = () => {
-      setLcuStatus('DISCONNECTED');
-    };
-
-    return () => {
-      source.close();
-    };
+    );
   }, [lcuAutoSync, buildOrderedEnemySlots, champById, clientRoleWeightsMap]);
 
   const handleLoadPreset = useCallback(
