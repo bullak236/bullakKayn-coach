@@ -9,6 +9,7 @@ import {
 } from '@/engine/warmup/geometry';
 import {
   computeAdaptiveDifficulty,
+  computeThiefChance,
   createSeededRng,
   createSmiteRaceSpec,
   generatePatternWave,
@@ -569,7 +570,13 @@ export function stepWarmupEngine(
 
   // Smite Race lifecycle (Phase 3 & 4)
   if (!state.smiteRace && state.elapsedMs >= state.nextSmiteRaceAtMs) {
-    state.smiteRace = createSmiteRaceSpec(rng, state.nextEntityId++, state.elapsedMs);
+    const thiefChance = computeThiefChance(state.telemetry.smiteAttempts);
+    state.smiteRace = createSmiteRaceSpec(
+      rng,
+      state.nextEntityId++,
+      state.elapsedMs,
+      thiefChance
+    );
     state.nextSmiteRaceAtMs = state.elapsedMs + 18_000;
   }
   if (state.smiteRace && !state.smiteRace.resolved) {

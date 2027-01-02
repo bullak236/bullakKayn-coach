@@ -6,6 +6,10 @@ import {
   ARENA_HEIGHT,
   ARENA_WIDTH,
   SMITE_LETHAL_HP,
+  THIEF_CHANCE_BASE,
+  THIEF_CHANCE_MAX,
+  THIEF_CHANCE_MIN,
+  type SmiteAttemptRecord,
   type SmiteRaceState,
   type Threat,
   type WarmupPhase,
@@ -280,18 +284,40 @@ export function generatePatternWave(params: {
 }
 
 /**
- * Creates a deterministic Smite Race spec. Roughly 60% of races include a
- * simulated "thief" jungler that fires early above lethal HP, forcing a
- * real decision between waiting for exact tick vs preemptive Smite.
+ * Modulates simulated Smite thief probability deterministically from the
+ * player's last 3 Smite Race outcomes (bounded to [0.30, 0.78]).
+ */
+export function computeThiefChance(
+  recentAttempts: readonly SmiteAttemptRecord[]
+): number {
+  let chance = THIEF_CHANCE_BASE;
+  for (const attempt of recentAttempts.slice(-3)) {
+    if (
+      attempt.outcome === 'EXACT_KILL' ||
+      attempt.outcome === 'PREEMPTIVE_BEAT_THIEF'
+    ) {
+      chance += 0.08;
+    } else {
+      chance -= 0.1;
+    }
+  }
+  return Math.round(clamp(chance, THIEF_CHANCE_MIN, THIEF_CHANCE_MAX) * 100) / 100;
+}
+
+/**
+ * Creates a deterministic Smite Race spec with an adaptive thief probability
+ * bounded inside [THIEF_CHANCE_MIN, THIEF_CHANCE_MAX] so streaks stay fair.
  */
 export function createSmiteRaceSpec(
   rng: SeededRng,
   id = 1,
-  spawnedAtMs = 0
+  spawnedAtMs = 0,
+  thiefChance = THIEF_CHANCE_BASE
 ): SmiteRaceState {
   const maxHp = 2_400 + Math.round(rng.next() * 600);
   const drainPerSec = 420 + Math.round(rng.next() * 240);
-  const thiefActive = rng.next() < 0.6;
+  const boundedChance = clamp(thiefChance, THIEF_CHANCE_MIN, THIEF_CHANCE_MAX);
+  const thiefActive = rng.next() < boundedChance;
   const thiefAttemptHp = thiefActive
     ? SMITE_LETHAL_HP + 70 + Math.round(rng.next() * 140)
     : null;

@@ -45,10 +45,13 @@ export const ADAPTIVE_MAX_MULT = 1.45;
 export const ADAPTIVE_WINDOW_MS = 10_000;
 export const ADAPTIVE_MIN_SAMPLE = 4;
 
-export const MAX_GHOST_FRAMES = 600;
+export const MAX_GHOST_FRAMES = 1_800; // 180 s at 100 ms intervals (covers full Phase 4 runs)
 export const GHOST_SAMPLE_INTERVAL_MS = 100;
 
 export const SMITE_LETHAL_HP = 1200;
+export const THIEF_CHANCE_BASE = 0.55;
+export const THIEF_CHANCE_MIN = 0.3;
+export const THIEF_CHANCE_MAX = 0.78;
 export const NEAR_MISS_MARGIN_PX = 22;
 
 export const Q_DASH_DISTANCE = 148;

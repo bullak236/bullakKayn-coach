@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   computeAdaptiveDifficulty,
+  computeThiefChance,
   createSeededRng,
   createSmiteRaceSpec,
   deriveDailySeed,
@@ -9,6 +10,10 @@ import {
 import {
   ADAPTIVE_MAX_MULT,
   ADAPTIVE_MIN_MULT,
+  GHOST_SAMPLE_INTERVAL_MS,
+  MAX_GHOST_FRAMES,
+  THIEF_CHANCE_MAX,
+  THIEF_CHANCE_MIN,
   type WarmupPhase,
 } from '@/engine/warmup/types';
 
@@ -97,5 +102,32 @@ describe('warmup patterns & determinism', () => {
         expect(s.thiefAttemptHp).toBeGreaterThanOrEqual(s.lethalHp);
       }
     }
+  });
+
+  it('modulates Smite thief chance deterministically within strict bounds based on recent attempts', () => {
+    const perfectStreak = [
+      { raceId: 1, playerHpOnCast: 1180, lethalHp: 1200, deltaHp: -20, thiefActive: false, thiefAttemptHp: null, outcome: 'EXACT_KILL' as const, elapsedMs: 2500 },
+      { raceId: 2, playerHpOnCast: 1190, lethalHp: 1200, deltaHp: -10, thiefActive: true, thiefAttemptHp: 1290, outcome: 'EXACT_KILL' as const, elapsedMs: 2400 },
+      { raceId: 3, playerHpOnCast: 1260, lethalHp: 1200, deltaHp: 60, thiefActive: true, thiefAttemptHp: 1280, outcome: 'PREEMPTIVE_BEAT_THIEF' as const, elapsedMs: 2300 },
+    ];
+    const missStreak = [
+      { raceId: 1, playerHpOnCast: 1500, lethalHp: 1200, deltaHp: 300, thiefActive: false, thiefAttemptHp: null, outcome: 'EARLY_LEFT_ALIVE' as const, elapsedMs: 2000 },
+      { raceId: 2, playerHpOnCast: null, lethalHp: 1200, deltaHp: null, thiefActive: true, thiefAttemptHp: 1320, outcome: 'LATE_STOLEN_BY_THIEF' as const, elapsedMs: 3100 },
+      { raceId: 3, playerHpOnCast: 1480, lethalHp: 1200, deltaHp: 280, thiefActive: false, thiefAttemptHp: null, outcome: 'EARLY_LEFT_ALIVE' as const, elapsedMs: 2100 },
+    ];
+
+    const baseChance = computeThiefChance([]);
+    const harderChance = computeThiefChance(perfectStreak);
+    const easierChance = computeThiefChance(missStreak);
+
+    expect(harderChance).toBeGreaterThan(baseChance);
+    expect(easierChance).toBeLessThan(baseChance);
+    expect(harderChance).toBeLessThanOrEqual(THIEF_CHANCE_MAX);
+    expect(easierChance).toBeGreaterThanOrEqual(THIEF_CHANCE_MIN);
+  });
+
+  it('caps ghost replay buffer to cover at least a full 180s Phase 4 run', () => {
+    const coverageSec = (MAX_GHOST_FRAMES * GHOST_SAMPLE_INTERVAL_MS) / 1000;
+    expect(coverageSec).toBeGreaterThanOrEqual(180);
   });
 });
