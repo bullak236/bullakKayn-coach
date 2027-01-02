@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { useCallback, useEffect, useState } from 'react';
 import type { KaynKnowledgeEntry } from '@/engine/kaynKnowledgeBase';
 import type { AiUsageStatus } from '@/lib/aiProviderAdapter';
@@ -21,12 +22,38 @@ interface ChatMessage {
   feedbackSent?: 'UP' | 'DOWN';
 }
 
+interface CoachChatPanelProps {
+  extraLabContent?: ReactNode;
+}
+
 const MODE_LABELS: Readonly<Record<CoachChatMode, string>> = {
   POST_MATCH: 'Post-partida',
-  PRE_MATCH_MATCHUP: 'Plan matchup',
-  WEEKLY_REVIEW: 'Revisión semanal',
-  FREE_QUESTION: 'Pregunta libre',
+  PRE_MATCH_MATCHUP: 'Matchup',
+  WEEKLY_REVIEW: 'Semanal',
+  FREE_QUESTION: 'Libre',
 };
+
+const QUICK_CHIPS: ReadonlyArray<{
+  label: string;
+  mode: CoachChatMode;
+  question: string;
+}> = [
+  {
+    label: '¿Cuál es mi mayor fuga de LP?',
+    mode: 'WEEKLY_REVIEW',
+    question: '¿Cuál es mi mayor fuga de LP en mis últimas partidas?',
+  },
+  {
+    label: '¿Qué corregir de mi última partida?',
+    mode: 'POST_MATCH',
+    question: '¿Qué es lo principal que tengo que corregir de mi última partida?',
+  },
+  {
+    label: 'Resumen de esta semana',
+    mode: 'WEEKLY_REVIEW',
+    question: 'Dame un resumen concreto de cómo jugué esta semana.',
+  },
+];
 
 const DOWN_REASONS: ReadonlyArray<{ key: FeedbackReason; label: string }> = [
   { key: 'INCORRECT_METRIC', label: 'Métrica incorrecta' },
@@ -36,7 +63,7 @@ const DOWN_REASONS: ReadonlyArray<{ key: FeedbackReason; label: string }> = [
   { key: 'OTHER', label: 'Otro' },
 ];
 
-export function CoachChatPanel() {
+export function CoachChatPanel({ extraLabContent }: CoachChatPanelProps) {
   const [mode, setMode] = useState<CoachChatMode>('WEEKLY_REVIEW');
   const [question, setQuestion] = useState('');
   const [enemyJg, setEnemyJg] = useState('');
@@ -56,13 +83,11 @@ export function CoachChatPanel() {
     improvedCount: number;
   }>({ total: 0, upCount: 0, downCount: 0, improvedCount: 0 });
 
-  // Knowledge Base UI
+  // Knowledge Base UI (inside Laboratorio drawer)
   const [kbEntries, setKbEntries] = useState<KaynKnowledgeEntry[]>([]);
   const [kbFilter, setKbFilter] = useState<'ALL' | 'UNVERIFIED' | 'VERIFIED'>('ALL');
-  const [kbOpen, setKbOpen] = useState(false);
 
-  // Blind Comparison UI
-  const [blindOpen, setBlindOpen] = useState(false);
+  // Blind Comparison UI (inside Laboratorio drawer)
   const [blindEntries, setBlindEntries] = useState<BlindComparisonEntry[]>([]);
   const [scoreboard, setScoreboard] = useState({
     totalResolved: 0,
@@ -122,13 +147,17 @@ export function CoachChatPanel() {
     void loadMeta();
   }, [loadMeta]);
 
-  const handleAsk = async () => {
-    const q = question.trim();
+  const submitQuestion = async (targetMode: CoachChatMode, rawQuestion: string) => {
+    const q = rawQuestion.trim();
     if (!q || loading) return;
     setLoading(true);
     setFeedbackNotice(null);
+    setMode(targetMode);
     const userId = `u_${Date.now()}`;
-    setMessages((prev) => [...prev, { id: userId, role: 'user', mode, text: q }]);
+    setMessages((prev) => [
+      ...prev,
+      { id: userId, role: 'user', mode: targetMode, text: q },
+    ]);
     setQuestion('');
 
     try {
@@ -136,9 +165,9 @@ export function CoachChatPanel() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          mode,
+          mode: targetMode,
           question: q,
-          ...(mode === 'PRE_MATCH_MATCHUP' && enemyJg.trim()
+          ...(targetMode === 'PRE_MATCH_MATCHUP' && enemyJg.trim()
             ? { enemyJunglerQuery: enemyJg.trim() }
             : {}),
         }),
@@ -156,7 +185,7 @@ export function CoachChatPanel() {
           {
             id: `a_${Date.now()}`,
             role: 'assistant',
-            mode,
+            mode: targetMode,
             questionRef: q,
             text: data.turn.answer,
             result: data.turn,
@@ -216,8 +245,8 @@ export function CoachChatPanel() {
       setPendingDownId(null);
       setFeedbackNotice(
         rating === 'DOWN'
-          ? 'Feedback guardado y sumado a tu set local de evaluación.'
-          : 'Gracias por confirmar que la respuesta sirvió.'
+          ? 'Feedback guardado para seguir afinando al coach.'
+          : '¡Gracias! Quedó guardado que esta respuesta te sirvió.'
       );
       void loadMeta();
     }
@@ -293,90 +322,107 @@ export function CoachChatPanel() {
     <div className="space-y-4">
       <section
         data-testid="coach-chat-panel"
-        className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4"
+        className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
           <div>
-            <h3 className="text-sm font-semibold text-[var(--text-primary)]">
-              Coach IA (Analista → Revisor → Verificador determinístico)
+            <h3 className="text-base font-semibold text-[var(--text-primary)]">
+              Preguntale al Coach
             </h3>
-            <p className="text-[11px] text-[var(--text-muted)]">
-              Máximo 3 puntos por respuesta, con evidencia verificada por métrica y partida.
+            <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+              Respuestas cortas verificadas contra tus partidas reales de SoloQ.
             </p>
           </div>
-          {usage ? (
-            <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-1 text-[11px] tabular-nums text-[var(--text-secondary)]">
-              Cuota: {usage.usedLastHour}/{usage.maxPerHour} h · {usage.usedLastDay}/{usage.maxPerDay} día
-            </span>
-          ) : null}
+          <div className="flex flex-wrap gap-1.5">
+            {(Object.keys(MODE_LABELS) as CoachChatMode[]).map((m) => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setMode(m)}
+                className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition ${
+                  mode === m
+                    ? 'border-sky-400/60 bg-sky-500/20 text-sky-100'
+                    : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                {MODE_LABELS[m]}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-12">
-          <div className="space-y-3 lg:col-span-8">
-            <div className="flex flex-wrap gap-1.5">
-              {(Object.keys(MODE_LABELS) as CoachChatMode[]).map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  onClick={() => setMode(m)}
-                  className={`rounded-md border px-2.5 py-1 text-[11px] font-medium ${
-                    mode === m
-                      ? 'border-sky-400/60 bg-sky-500/20 text-sky-100'
-                      : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]'
+        <div className="mt-3 space-y-3">
+          {/* 1-click quick question chips */}
+          <div className="flex flex-wrap gap-2">
+            {QUICK_CHIPS.map((chip) => (
+              <button
+                key={chip.label}
+                type="button"
+                disabled={loading}
+                onClick={() => void submitQuestion(chip.mode, chip.question)}
+                className="rounded-full border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-3 py-1 text-[11px] text-[var(--text-secondary)] transition hover:border-sky-400/50 hover:text-[var(--text-primary)] disabled:opacity-40"
+              >
+                {chip.label}
+              </button>
+            ))}
+          </div>
+
+          {mode === 'PRE_MATCH_MATCHUP' ? (
+            <input
+              type="text"
+              value={enemyJg}
+              onChange={(e) => setEnemyJg(e.target.value)}
+              placeholder="Jungla enemigo (ej. Lee Sin, Rengar, Sejuani)"
+              className="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs text-[var(--text-primary)]"
+            />
+          ) : null}
+
+          <div className="max-h-96 space-y-2.5 overflow-y-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3.5 text-xs">
+            {messages.length === 0 ? (
+              <p className="text-[var(--text-muted)]">
+                Tocá una pregunta rápida de arriba o escribí tu duda sobre un matchup, tu semana o tu última partida.
+              </p>
+            ) : (
+              messages.map((msg) => (
+                <div
+                  key={msg.id}
+                  className={`rounded-lg p-3 ${
+                    msg.role === 'user'
+                      ? 'ml-10 bg-sky-950/40 text-sky-100'
+                      : 'mr-2 border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)]'
                   }`}
                 >
-                  {MODE_LABELS[m]}
-                </button>
-              ))}
-            </div>
-
-            {mode === 'PRE_MATCH_MATCHUP' ? (
-              <input
-                type="text"
-                value={enemyJg}
-                onChange={(e) => setEnemyJg(e.target.value)}
-                placeholder="Jungla enemigo (ej. Lee Sin, Rengar, Sejuani)"
-                className="w-full rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs text-[var(--text-primary)]"
-              />
-            ) : null}
-
-            <div className="max-h-80 space-y-2 overflow-y-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-3 text-xs">
-              {messages.length === 0 ? (
-                <p className="text-[var(--text-muted)]">
-                  Preguntale sobre tus partidas, un matchup o tu revisión semanal. Cada afirmación se verifica contra tus datos reales.
-                </p>
-              ) : (
-                messages.map((msg) => (
-                  <div
-                    key={msg.id}
-                    className={`rounded-md p-2.5 ${
-                      msg.role === 'user'
-                        ? 'ml-8 bg-sky-950/40 text-sky-100'
-                        : 'mr-2 border border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-primary)]'
-                    }`}
-                  >
-                    {msg.result?.assertions?.length ? (
-                      <ol className="space-y-1.5">
+                  {msg.result?.assertions?.length ? (
+                    <div className="space-y-2.5">
+                      <ol className="space-y-2">
                         {msg.result.assertions.slice(0, 3).map((a, i) => (
-                          <li
-                            key={i}
-                            className="rounded border border-[var(--border-subtle)]/70 bg-[var(--bg-canvas)] px-2 py-1.5"
-                          >
-                            <p className="font-medium text-[var(--text-primary)]">
-                              {i + 1}. {a.claim}
+                          <li key={i} className="space-y-0.5 text-[13px] leading-relaxed">
+                            <p className="text-[var(--text-primary)]">
+                              <strong className="mr-1.5 text-sky-300">{i + 1}.</strong>
+                              {a.claim}
                             </p>
-                            <p className="mt-0.5 text-[11px] text-sky-200">
-                              Acción: {a.action}
+                            <p className="pl-4 text-xs text-sky-200/90">
+                              Qué hacer: {a.action}
                             </p>
-                            <div className="mt-1 flex flex-wrap gap-1.5 text-[10px] text-[var(--text-muted)]">
-                              <span className="font-mono">
+                          </li>
+                        ))}
+                      </ol>
+
+                      <details className="text-[11px] text-[var(--text-muted)]">
+                        <summary className="cursor-pointer select-none hover:text-[var(--text-secondary)]">
+                          Ver evidencia técnica
+                        </summary>
+                        <ul className="mt-1.5 space-y-1 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2 font-mono text-[10px]">
+                          {msg.result.assertions.slice(0, 3).map((a, i) => (
+                            <li key={i} className="flex flex-wrap items-center gap-1.5">
+                              <span>
                                 {a.metric}
                                 {a.value !== null ? ` = ${a.value}` : ''}
                                 {a.matchKey ? ` (${a.matchKey})` : ''}
                               </span>
                               {a.knowledgeTitle ? (
                                 <span
-                                  className={`rounded px-1 ${
+                                  className={`rounded px-1 font-sans ${
                                     a.knowledgeVerifiedByUser
                                       ? 'bg-emerald-500/20 text-emerald-200'
                                       : 'bg-amber-500/20 text-amber-200'
@@ -387,217 +433,238 @@ export function CoachChatPanel() {
                                     : `Sin verificar: ${a.knowledgeTitle}`}
                                 </span>
                               ) : null}
-                            </div>
-                          </li>
-                        ))}
-                      </ol>
-                    ) : (
-                      <p className="whitespace-pre-wrap">{msg.text}</p>
-                    )}
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    </div>
+                  ) : (
+                    <p className="whitespace-pre-wrap text-[13px] leading-relaxed">
+                      {msg.text}
+                    </p>
+                  )}
 
-                    {msg.result ? (
-                      <div className="mt-2 flex flex-wrap items-center gap-2 text-[10px] text-[var(--text-muted)]">
-                        <span>
-                          {msg.result.source === 'GEMINI'
-                            ? `IA verificada (${msg.result.pipelineStages.analystModel ?? 'gemini'}${
-                                msg.result.pipelineStages.reviewerApplied ? ' + revisor' : ''
-                              })`
-                            : 'Fallback determinístico verificado'}
-                          {msg.result.pipelineStages.droppedByVerifier > 0
-                            ? ` · ${msg.result.pipelineStages.droppedByVerifier} descartada(s)`
-                            : ''}
-                        </span>
-                        {msg.result.suggestedRecommendation ? (
+                  {msg.result ? (
+                    <div className="mt-2.5 flex flex-wrap items-center gap-2 border-t border-[var(--border-subtle)]/60 pt-2 text-[10px] text-[var(--text-muted)]">
+                      <span>
+                        {msg.result.source === 'GEMINI'
+                          ? 'IA verificada con tus datos'
+                          : 'Resumen verificado'}
+                      </span>
+                      {msg.result.suggestedRecommendation ? (
+                        <button
+                          type="button"
+                          onClick={() => void handleSaveRec(msg)}
+                          className="rounded border border-emerald-400/50 bg-emerald-500/15 px-1.5 py-0.5 text-emerald-200 hover:bg-emerald-500/25"
+                        >
+                          + Guardar meta
+                        </button>
+                      ) : null}
+                      {!msg.feedbackSent ? (
+                        <div className="ml-auto inline-flex items-center gap-1">
                           <button
                             type="button"
-                            onClick={() => void handleSaveRec(msg)}
-                            className="rounded border border-emerald-400/50 bg-emerald-500/15 px-1.5 py-0.5 text-emerald-200 hover:bg-emerald-500/25"
+                            aria-label="Respuesta útil"
+                            onClick={() =>
+                              void handleSendFeedback(msg, 'UP', 'HELPFUL')
+                            }
+                            className="rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-[11px] hover:border-emerald-400"
                           >
-                            + Guardar en memoria
+                            👍
                           </button>
-                        ) : null}
-                        {!msg.feedbackSent ? (
-                          <div className="ml-auto inline-flex items-center gap-1">
-                            <button
-                              type="button"
-                              aria-label="Respuesta útil"
-                              onClick={() =>
-                                void handleSendFeedback(msg, 'UP', 'HELPFUL')
-                              }
-                              className="rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-[11px] hover:border-emerald-400"
-                            >
-                              👍
-                            </button>
-                            <button
-                              type="button"
-                              aria-label="Respuesta incorrecta o poco útil"
-                              onClick={() => setPendingDownId(msg.id)}
-                              className="rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-[11px] hover:border-rose-400"
-                            >
-                              👎
-                            </button>
-                          </div>
-                        ) : (
-                          <span className="ml-auto text-emerald-300">
-                            {msg.feedbackSent === 'UP' ? '👍 Enviado' : '👎 En eval'}
-                          </span>
-                        )}
-                      </div>
-                    ) : null}
+                          <button
+                            type="button"
+                            aria-label="Respuesta incorrecta o poco útil"
+                            onClick={() => setPendingDownId(msg.id)}
+                            className="rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-[11px] hover:border-rose-400"
+                          >
+                            👎
+                          </button>
+                        </div>
+                      ) : (
+                        <span className="ml-auto text-emerald-300">
+                          {msg.feedbackSent === 'UP' ? '👍 Útil' : '👎 Anotado'}
+                        </span>
+                      )}
+                    </div>
+                  ) : null}
 
-                    {pendingDownId === msg.id ? (
-                      <div className="mt-2 flex flex-wrap items-center gap-1.5 rounded border border-rose-500/30 bg-rose-950/20 p-2 text-[11px]">
-                        <select
-                          aria-label="Motivo del pulgar abajo"
-                          value={downReason}
-                          onChange={(e) => setDownReason(e.target.value as FeedbackReason)}
-                          className="rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-[11px] text-[var(--text-primary)]"
-                        >
-                          {DOWN_REASONS.map((r) => (
-                            <option key={r.key} value={r.key}>
-                              {r.label}
-                            </option>
-                          ))}
-                        </select>
-                        <button
-                          type="button"
-                          onClick={() => void handleSendFeedback(msg, 'DOWN', downReason)}
-                          className="rounded bg-rose-500/25 px-2 py-0.5 font-semibold text-rose-100"
-                        >
-                          Enviar rechazo
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setPendingDownId(null)}
-                          className="text-[var(--text-muted)]"
-                        >
-                          Cancelar
-                        </button>
-                      </div>
-                    ) : null}
-                  </div>
-                ))
-              )}
-            </div>
-
-            {feedbackNotice ? (
-              <p className="text-[11px] text-emerald-300">{feedbackNotice}</p>
-            ) : null}
-
-            <div className="flex gap-2">
-              <input
-                type="text"
-                value={question}
-                onChange={(e) => setQuestion(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') void handleAsk();
-                }}
-                placeholder="Ej: ¿Cuál es mi principal fuga de LP ahora?"
-                className="flex-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs text-[var(--text-primary)]"
-              />
-              <button
-                type="button"
-                disabled={loading || !question.trim()}
-                onClick={() => void handleAsk()}
-                className="rounded-md border border-sky-400/50 bg-sky-500/20 px-3 py-1.5 text-xs font-semibold text-sky-100 hover:bg-sky-500/30 disabled:opacity-40"
-              >
-                {loading ? 'Analizando...' : 'Preguntar'}
-              </button>
-            </div>
+                  {pendingDownId === msg.id ? (
+                    <div className="mt-2 flex flex-wrap items-center gap-1.5 rounded border border-rose-500/30 bg-rose-950/20 p-2 text-[11px]">
+                      <select
+                        aria-label="Motivo del pulgar abajo"
+                        value={downReason}
+                        onChange={(e) => setDownReason(e.target.value as FeedbackReason)}
+                        className="rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-1.5 py-0.5 text-[11px] text-[var(--text-primary)]"
+                      >
+                        {DOWN_REASONS.map((r) => (
+                          <option key={r.key} value={r.key}>
+                            {r.label}
+                          </option>
+                        ))}
+                      </select>
+                      <button
+                        type="button"
+                        onClick={() => void handleSendFeedback(msg, 'DOWN', downReason)}
+                        className="rounded bg-rose-500/25 px-2 py-0.5 font-semibold text-rose-100"
+                      >
+                        Enviar rechazo
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPendingDownId(null)}
+                        className="text-[var(--text-muted)]"
+                      >
+                        Cancelar
+                      </button>
+                    </div>
+                  ) : null}
+                </div>
+              ))
+            )}
           </div>
 
-          <aside className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3 text-xs lg:col-span-4">
-            <h4 className="font-semibold text-[var(--text-primary)]">
-              Memoria local de objetivos
-            </h4>
-            {feedbackSummary.total > 0 ? (
-              <p className="mt-1.5 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-1 text-[11px] tabular-nums text-[var(--text-secondary)]">
-                Feedback: 👍 {feedbackSummary.upCount} · 👎 {feedbackSummary.downCount} ·{' '}
-                <strong className="text-emerald-300">
-                  {feedbackSummary.improvedCount} mejoraron luego
-                </strong>
-              </p>
-            ) : null}
-            {memory && memory.recommendations.length > 0 ? (
-              <ul className="mt-2 space-y-2">
-                {memory.recommendations.slice(0, 5).map((rec) => (
-                  <li
-                    key={rec.id}
-                    className="rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2 text-[11px]"
-                  >
-                    <p className="text-[var(--text-primary)]">{rec.text}</p>
-                    <p className="mt-1 text-[10px] text-[var(--text-muted)]">
-                      Estado:{' '}
-                      <strong
-                        className={
-                          rec.status === 'IMPROVED'
-                            ? 'text-emerald-300'
-                            : rec.status === 'ACTIVE'
-                              ? 'text-sky-300'
-                              : 'text-amber-300'
-                        }
-                      >
-                        {rec.status}
-                      </strong>
-                      {rec.baselineMedian !== null
-                        ? ` · Base: ${rec.baselineMedian}`
-                        : ''}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-2 text-[11px] text-[var(--text-muted)]">
-                Sin recomendaciones guardadas todavía. Guardá una desde el chat para medir si mejora tu mediana.
-              </p>
-            )}
-          </aside>
+          {feedbackNotice ? (
+            <p className="text-[11px] text-emerald-300">{feedbackNotice}</p>
+          ) : null}
+
+          <div className="flex gap-2">
+            <input
+              type="text"
+              value={question}
+              onChange={(e) => setQuestion(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') void submitQuestion(mode, question);
+              }}
+              placeholder="Escribí tu pregunta (ej. ¿Cómo juego contra Lee Sin?)"
+              className="flex-1 rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-2 text-xs text-[var(--text-primary)]"
+            />
+            <button
+              type="button"
+              disabled={loading || !question.trim()}
+              onClick={() => void submitQuestion(mode, question)}
+              className="rounded-md border border-sky-400/50 bg-sky-500/20 px-4 py-2 text-xs font-semibold text-sky-100 hover:bg-sky-500/30 disabled:opacity-40"
+            >
+              {loading ? 'Pensando...' : 'Preguntar'}
+            </button>
+          </div>
         </div>
       </section>
 
-      {/* Collapsible Knowledge Base approval panel */}
-      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
-        <button
-          type="button"
-          onClick={() => setKbOpen((v) => !v)}
-          className="flex w-full items-center justify-between text-left"
-        >
-          <span className="text-sm font-semibold text-[var(--text-primary)]">
-            Base de conocimiento de Kayn ({verifiedCount}/{kbEntries.length} aprobadas)
+      {/* Single collapsed Laboratorio drawer consolidating all technical/advanced tools */}
+      <details
+        data-testid="coach-lab-drawer"
+        className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)]"
+      >
+        <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-3.5 text-sm font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+          <span>Herramientas avanzadas (Laboratorio)</span>
+          <span className="text-[11px] font-normal text-[var(--text-muted)]">
+            Memoria · Base de conocimiento · Entrenador · Comparación A/B · Cuota
           </span>
-          <span className="text-xs text-[var(--text-muted)]">
-            {kbOpen ? 'Ocultar' : 'Revisar y aprobar'}
-          </span>
-        </button>
+        </summary>
 
-        {kbOpen ? (
-          <div className="mt-3 space-y-2 text-xs">
-            <div className="flex flex-wrap gap-1.5">
-              {(['ALL', 'UNVERIFIED', 'VERIFIED'] as const).map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  onClick={() => setKbFilter(f)}
-                  className={`rounded border px-2 py-0.5 text-[11px] ${
-                    kbFilter === f
-                      ? 'border-sky-400/60 bg-sky-500/20 text-sky-100'
-                      : 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]'
-                  }`}
-                >
-                  {f === 'ALL' ? 'Todas' : f === 'VERIFIED' ? 'Aprobadas' : 'Sin verificar'}
-                </button>
-              ))}
+        <div className="space-y-4 border-t border-[var(--border-subtle)] p-4 text-xs">
+          {/* AI Usage & Local Memory */}
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+            <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 lg:col-span-5">
+              <h4 className="font-semibold text-[var(--text-primary)]">
+                Cuota local de IA y feedback
+              </h4>
+              {usage ? (
+                <p className="mt-1.5 tabular-nums text-[var(--text-secondary)]">
+                  Uso: <strong>{usage.usedLastHour}/{usage.maxPerHour}</strong> última hora ·{' '}
+                  <strong>{usage.usedLastDay}/{usage.maxPerDay}</strong> hoy
+                </p>
+              ) : (
+                <p className="mt-1.5 text-[var(--text-muted)]">Cargando cuota...</p>
+              )}
+              {feedbackSummary.total > 0 ? (
+                <p className="mt-2 rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-[11px] tabular-nums text-[var(--text-secondary)]">
+                  Feedback: 👍 {feedbackSummary.upCount} · 👎 {feedbackSummary.downCount} ·{' '}
+                  <strong className="text-emerald-300">
+                    {feedbackSummary.improvedCount} mejoraron luego
+                  </strong>
+                </p>
+              ) : (
+                <p className="mt-2 text-[11px] text-[var(--text-muted)]">
+                  Sin feedback registrado todavía.
+                </p>
+              )}
             </div>
-            <div className="max-h-72 space-y-2 overflow-y-auto pr-1">
+
+            <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5 lg:col-span-7">
+              <h4 className="font-semibold text-[var(--text-primary)]">
+                Memoria local de objetivos
+              </h4>
+              {memory && memory.recommendations.length > 0 ? (
+                <ul className="mt-2 space-y-2">
+                  {memory.recommendations.slice(0, 5).map((rec) => (
+                    <li
+                      key={rec.id}
+                      className="rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2 text-[11px]"
+                    >
+                      <p className="text-[var(--text-primary)]">{rec.text}</p>
+                      <p className="mt-1 text-[10px] text-[var(--text-muted)]">
+                        Estado:{' '}
+                        <strong
+                          className={
+                            rec.status === 'IMPROVED'
+                              ? 'text-emerald-300'
+                              : rec.status === 'ACTIVE'
+                                ? 'text-sky-300'
+                                : 'text-amber-300'
+                          }
+                        >
+                          {rec.status}
+                        </strong>
+                        {rec.baselineMedian !== null
+                          ? ` · Base: ${rec.baselineMedian}`
+                          : ''}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-2 text-[11px] text-[var(--text-muted)]">
+                  Sin recomendaciones guardadas todavía. Guardá una desde el chat para medir si mejora tu mediana.
+                </p>
+              )}
+            </div>
+          </div>
+
+          {/* Knowledge Base approval panel */}
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h4 className="font-semibold text-[var(--text-primary)]">
+                Base de conocimiento de Kayn ({verifiedCount}/{kbEntries.length} aprobadas)
+              </h4>
+              <div className="flex flex-wrap gap-1.5">
+                {(['ALL', 'UNVERIFIED', 'VERIFIED'] as const).map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    onClick={() => setKbFilter(f)}
+                    className={`rounded border px-2 py-0.5 text-[11px] ${
+                      kbFilter === f
+                        ? 'border-sky-400/60 bg-sky-500/20 text-sky-100'
+                        : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    {f === 'ALL' ? 'Todas' : f === 'VERIFIED' ? 'Aprobadas' : 'Sin verificar'}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className="mt-2.5 max-h-64 space-y-2 overflow-y-auto pr-1">
               {filteredKb.map((entry) => (
                 <div
                   key={entry.id}
-                  className="flex flex-wrap items-start justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2.5"
+                  className="flex flex-wrap items-start justify-between gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <strong className="text-[var(--text-primary)]">{entry.title}</strong>
-                      <span className="rounded bg-[var(--bg-canvas)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)]">
+                      <span className="rounded bg-[var(--bg-elevated)] px-1.5 py-0.5 text-[10px] text-[var(--text-muted)]">
                         {entry.category} · v{entry.patch}
                       </span>
                       <span
@@ -622,7 +689,7 @@ export function CoachChatPanel() {
                     onClick={() => void handleToggleKnowledge(entry)}
                     className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold ${
                       entry.verifiedByUser
-                        ? 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-secondary)]'
+                        ? 'border-[var(--border-subtle)] bg-[var(--bg-elevated)] text-[var(--text-secondary)]'
                         : 'border-emerald-400/50 bg-emerald-500/20 text-emerald-100 hover:bg-emerald-500/30'
                     }`}
                   >
@@ -632,127 +699,118 @@ export function CoachChatPanel() {
               ))}
             </div>
           </div>
-        ) : null}
-      </section>
 
-      {/* Collapsible Blind A/B Comparison */}
-      <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
-        <button
-          type="button"
-          onClick={() => setBlindOpen((v) => !v)}
-          className="flex w-full items-center justify-between text-left"
-        >
-          <span className="text-sm font-semibold text-[var(--text-primary)]">
-            Comparación a ciegas vs otra app ({scoreboard.bullakWins} Bullak · {scoreboard.externalWins} externa · {scoreboard.ties} empate)
-          </span>
-          <span className="text-xs text-[var(--text-muted)]">
-            {blindOpen ? 'Ocultar' : 'Abrir'}
-          </span>
-        </button>
+          {/* Blind A/B Comparison */}
+          <div className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5">
+            <h4 className="font-semibold text-[var(--text-primary)]">
+              Comparación a ciegas vs otra app ({scoreboard.bullakWins} Bullak ·{' '}
+              {scoreboard.externalWins} externa · {scoreboard.ties} empate)
+            </h4>
+            <div className="mt-2.5 space-y-3">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <input
+                  type="text"
+                  value={bcMatchKey}
+                  onChange={(e) => setBcMatchKey(e.target.value)}
+                  placeholder="MatchKey (ej. LA2_123456)"
+                  className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]"
+                />
+                <input
+                  type="text"
+                  value={bcApp}
+                  onChange={(e) => setBcApp(e.target.value)}
+                  placeholder="App externa (ej. iTero)"
+                  className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]"
+                />
+                <textarea
+                  rows={2}
+                  value={bcBullak}
+                  onChange={(e) => setBcBullak(e.target.value)}
+                  placeholder="Consejo de BullakKayn Coach"
+                  className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]"
+                />
+                <textarea
+                  rows={2}
+                  value={bcExternal}
+                  onChange={(e) => setBcExternal(e.target.value)}
+                  placeholder="Consejo pegado de la otra app"
+                  className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => void handleCreateBlind()}
+                className="rounded-md border border-purple-400/50 bg-purple-500/20 px-3 py-1 text-xs font-semibold text-purple-100 hover:bg-purple-500/30"
+              >
+                Crear duelo a ciegas
+              </button>
 
-        {blindOpen ? (
-          <div className="mt-3 space-y-3 text-xs">
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <input
-                type="text"
-                value={bcMatchKey}
-                onChange={(e) => setBcMatchKey(e.target.value)}
-                placeholder="MatchKey (ej. LA2_123456)"
-                className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]"
-              />
-              <input
-                type="text"
-                value={bcApp}
-                onChange={(e) => setBcApp(e.target.value)}
-                placeholder="App externa (ej. iTero)"
-                className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]"
-              />
-              <textarea
-                rows={2}
-                value={bcBullak}
-                onChange={(e) => setBcBullak(e.target.value)}
-                placeholder="Consejo de BullakKayn Coach"
-                className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]"
-              />
-              <textarea
-                rows={2}
-                value={bcExternal}
-                onChange={(e) => setBcExternal(e.target.value)}
-                placeholder="Consejo pegado de la otra app"
-                className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-xs text-[var(--text-primary)]"
-              />
-            </div>
-            <button
-              type="button"
-              onClick={() => void handleCreateBlind()}
-              className="rounded-md border border-purple-400/50 bg-purple-500/20 px-3 py-1 text-xs font-semibold text-purple-100 hover:bg-purple-500/30"
-            >
-              Crear duelo a ciegas
-            </button>
-
-            <div className="space-y-2">
-              {blindEntries.slice(0, 5).map((entry) => {
-                const textA = entry.optionAIsBullak ? entry.bullakText : entry.externalText;
-                const textB = entry.optionAIsBullak ? entry.externalText : entry.bullakText;
-                return (
-                  <div
-                    key={entry.id}
-                    className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-2.5"
-                  >
-                    <p className="text-[11px] font-semibold text-[var(--text-muted)]">
-                      {entry.matchKey}
-                      {entry.winner
-                        ? ` · Ganador revelado: ${
-                            entry.winner === 'BULLAK'
-                              ? 'BullakKayn'
-                              : entry.winner === 'EXTERNAL'
-                                ? entry.externalAppLabel
-                                : 'Empate'
-                          }`
-                        : ' · Elegí cuál consejo es mejor sin saber cuál es cuál'}
-                    </p>
-                    <div className="mt-1.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                      <div className="rounded bg-[var(--bg-canvas)] p-2">
-                        <strong className="text-[11px] text-sky-200">Opción A</strong>
-                        <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">{textA}</p>
+              <div className="space-y-2">
+                {blindEntries.slice(0, 5).map((entry) => {
+                  const textA = entry.optionAIsBullak ? entry.bullakText : entry.externalText;
+                  const textB = entry.optionAIsBullak ? entry.externalText : entry.bullakText;
+                  return (
+                    <div
+                      key={entry.id}
+                      className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] p-2.5"
+                    >
+                      <p className="text-[11px] font-semibold text-[var(--text-muted)]">
+                        {entry.matchKey}
+                        {entry.winner
+                          ? ` · Ganador revelado: ${
+                              entry.winner === 'BULLAK'
+                                ? 'BullakKayn'
+                                : entry.winner === 'EXTERNAL'
+                                  ? entry.externalAppLabel
+                                  : 'Empate'
+                            }`
+                          : ' · Elegí cuál consejo es mejor sin saber cuál es cuál'}
+                      </p>
+                      <div className="mt-1.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                        <div className="rounded bg-[var(--bg-elevated)] p-2">
+                          <strong className="text-[11px] text-sky-200">Opción A</strong>
+                          <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">{textA}</p>
+                        </div>
+                        <div className="rounded bg-[var(--bg-elevated)] p-2">
+                          <strong className="text-[11px] text-purple-200">Opción B</strong>
+                          <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">{textB}</p>
+                        </div>
                       </div>
-                      <div className="rounded bg-[var(--bg-canvas)] p-2">
-                        <strong className="text-[11px] text-purple-200">Opción B</strong>
-                        <p className="mt-0.5 text-[11px] text-[var(--text-secondary)]">{textB}</p>
-                      </div>
+                      {!entry.winner ? (
+                        <div className="mt-2 flex flex-wrap gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => void handleResolveBlind(entry.id, 'A')}
+                            className="rounded border border-sky-400/50 bg-sky-500/15 px-2 py-0.5 text-[11px] text-sky-100"
+                          >
+                            Gana A
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => void handleResolveBlind(entry.id, 'B')}
+                            className="rounded border border-purple-400/50 bg-purple-500/15 px-2 py-0.5 text-[11px] text-purple-100"
+                          >
+                            Gana B
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => void handleResolveBlind(entry.id, 'TIE')}
+                            className="rounded border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]"
+                          >
+                            Empate
+                          </button>
+                        </div>
+                      ) : null}
                     </div>
-                    {!entry.winner ? (
-                      <div className="mt-2 flex flex-wrap gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => void handleResolveBlind(entry.id, 'A')}
-                          className="rounded border border-sky-400/50 bg-sky-500/15 px-2 py-0.5 text-[11px] text-sky-100"
-                        >
-                          Gana A
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => void handleResolveBlind(entry.id, 'B')}
-                          className="rounded border border-purple-400/50 bg-purple-500/15 px-2 py-0.5 text-[11px] text-purple-100"
-                        >
-                          Gana B
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => void handleResolveBlind(entry.id, 'TIE')}
-                          className="rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2 py-0.5 text-[11px] text-[var(--text-secondary)]"
-                        >
-                          Empate
-                        </button>
-                      </div>
-                    ) : null}
-                  </div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
           </div>
-        ) : null}
-      </section>
+
+          {extraLabContent}
+        </div>
+      </details>
     </div>
   );
 }

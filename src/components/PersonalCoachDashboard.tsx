@@ -7,6 +7,7 @@ import { CoachChatPanel } from '@/components/CoachChatPanel';
 import { DeathReviewQueue } from '@/components/DeathReviewQueue';
 import { DecisionTrainerPanel } from '@/components/DecisionTrainerPanel';
 import { MatchMapTelemetry } from '@/components/MatchMapTelemetry';
+import { MatchNarrativeCard } from '@/components/MatchNarrativeCard';
 import { MatchMissionAndDebrief } from '@/components/MatchMissionAndDebrief';
 import { MatchupDossiersPanel } from '@/components/MatchupDossiersPanel';
 import { MetricTrendChart } from '@/components/MetricTrendChart';
@@ -831,34 +832,51 @@ export function PersonalCoachDashboard({
       {/* SUBTAB 4: COACH IA */}
       {subTab === 'COACH_IA' ? (
         <div data-testid="coach-view-coach_ia" className="space-y-4">
-          <CoachChatPanel />
-          <DecisionTrainerPanel trainer={insights?.decisionTrainer ?? null} />
-          <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-panel)] p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-sm font-semibold text-[var(--text-primary)]">
-                Revisión ejecutiva rápida
-              </h3>
-              <button
-                type="button"
-                onClick={() => void handleRequestAiReview()}
-                className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              >
-                {hasGeminiApiKey ? 'Redactar con IA' : 'Generar resumen'}
-              </button>
-            </div>
-            {aiReview ? (
-              <div className="mt-2.5 space-y-1.5 text-xs text-[var(--text-secondary)]">
-                <p className="font-semibold text-[var(--text-primary)]">
-                  {aiReview.summary}
-                </p>
-                <ul className="space-y-1">
-                  {aiReview.bullets.map((b, i) => (
-                    <li key={i}>• {b}</li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
-          </section>
+          <MatchNarrativeCard
+            matches={matches}
+            enemyNamesByMatchKey={
+              new Map(
+                (insights?.availableDebriefMatches ?? []).map((item) => [
+                  item.matchKey,
+                  item.enemyJunglerName,
+                ])
+              )
+            }
+            hasGeminiApiKey={hasGeminiApiKey}
+          />
+          <CoachChatPanel
+            extraLabContent={
+              <>
+                <DecisionTrainerPanel trainer={insights?.decisionTrainer ?? null} />
+                <section className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-elevated)] p-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h4 className="font-semibold text-[var(--text-primary)]">
+                      Revisión ejecutiva global
+                    </h4>
+                    <button
+                      type="button"
+                      onClick={() => void handleRequestAiReview()}
+                      className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                    >
+                      {hasGeminiApiKey ? 'Redactar con IA' : 'Generar resumen'}
+                    </button>
+                  </div>
+                  {aiReview ? (
+                    <div className="mt-2.5 space-y-1.5 text-xs text-[var(--text-secondary)]">
+                      <p className="font-semibold text-[var(--text-primary)]">
+                        {aiReview.summary}
+                      </p>
+                      <ul className="space-y-1">
+                        {aiReview.bullets.map((b, i) => (
+                          <li key={i}>• {b}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+                </section>
+              </>
+            }
+          />
         </div>
       ) : null}
 
