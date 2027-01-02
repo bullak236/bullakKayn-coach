@@ -35,6 +35,7 @@ import { DiagnosticsPanel } from '@/components/DiagnosticsPanel';
 import { OrderedBuildTrack } from '@/components/OrderedBuildTrack';
 import { OtpMetaPanel } from '@/components/OtpMetaPanel';
 import { PersonalCoachDashboard } from '@/components/PersonalCoachDashboard';
+import { WarmupArenaView } from '@/components/warmup/WarmupArenaView';
 import { PurpleOtpAuditCard } from '@/components/PurpleOtpAuditCard';
 import { RunePagePanel } from '@/components/RunePagePanel';
 import { RunePlaybookPanel } from '@/components/RunePlaybookPanel';
@@ -133,7 +134,7 @@ export function DraftCoachWorkspace({
   const [lcuAutoSync, setLcuAutoSync] = useState(true);
   const [missingSmiteWarning, setMissingSmiteWarning] = useState(false);
   const [activeView, setActiveView] = useState<
-    'CHAMP_SELECT' | 'PERSONAL_COACH' | 'CONNECTIONS' | 'DIAGNOSTICS'
+    'CHAMP_SELECT' | 'PERSONAL_COACH' | 'WARMUP' | 'CONNECTIONS' | 'DIAGNOSTICS'
   >('CHAMP_SELECT');
   const [detailTab, setDetailTab] = useState<
     'BUILD' | 'MAP' | 'SKILLS' | 'PLAYBOOK'
@@ -608,13 +609,27 @@ export function DraftCoachWorkspace({
               aria-selected={activeView === 'PERSONAL_COACH'}
               data-testid="tab-personal-coach"
               onClick={() => setActiveView('PERSONAL_COACH')}
-              className={`rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+              className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
                 activeView === 'PERSONAL_COACH'
                   ? 'bg-purple-500/25 text-purple-100'
                   : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               }`}
             >
               Coach Personal
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeView === 'WARMUP'}
+              data-testid="tab-warmup"
+              onClick={() => setActiveView('WARMUP')}
+              className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-semibold transition-colors ${
+                activeView === 'WARMUP'
+                  ? 'border-[var(--form-blue-border)] bg-[var(--form-blue-surface)] text-[var(--form-blue-text)]'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              Calentamiento
             </button>
             <button
               type="button"
@@ -667,6 +682,8 @@ export function DraftCoachWorkspace({
           />
         ) : activeView === 'DIAGNOSTICS' ? (
           <DiagnosticsPanel />
+        ) : activeView === 'WARMUP' ? (
+          <WarmupArenaView />
         ) : activeView === 'PERSONAL_COACH' ? (
           <PersonalCoachDashboard
             minimapUrl={minimapUrl}

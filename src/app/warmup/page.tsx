@@ -12,7 +12,7 @@ export default function WarmupPage() {
             Arena de Calentamiento
           </h1>
           <p className="text-xs text-[var(--text-muted)]">
-            Vista de prueba (Fase 2) · en Fase 3 se integra como pestaña principal en el header.
+            Entrenamiento local de reacción, esquive, movilidad de Kayn y Smite Race.
           </p>
         </div>
         <Link

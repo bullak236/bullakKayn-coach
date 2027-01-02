@@ -4,6 +4,11 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ArenaCanvas } from '@/components/warmup/ArenaCanvas';
 import { WarmupAbilityBar, WarmupTopBar } from '@/components/warmup/WarmupHud';
 import { WarmupSummaryCard } from '@/components/warmup/WarmupSummaryCard';
+import {
+  buildDailyDuelComparison,
+  formatLocalDateKey,
+} from '@/engine/warmup/dailyDuel';
+import { deriveDailySeed } from '@/engine/warmup/patterns';
 import type {
   WarmupCooldowns,
   WarmupEngineState,
@@ -49,6 +54,7 @@ export function WarmupArenaView({
   );
 
   const [phase, setPhase] = useState<WarmupPhase>('PHASE_1');
+  const [dailyMode, setDailyMode] = useState(false);
   const [form, setForm] = useState<WarmupForm>('SHADOW_ASSASSIN');
   const [runNonce, setRunNonce] = useState(1);
   const [manualPaused, setManualPaused] = useState(false);
@@ -96,10 +102,26 @@ export function WarmupArenaView({
     void loadStats();
   }, [loadStats]);
 
+  const todayDateKey = useMemo(
+    () => dailyDateKey ?? formatLocalDateKey(),
+    [dailyDateKey]
+  );
+
+  const activeDailyDateKey = dailyMode ? todayDateKey : dailyDateKey;
+
   const activeSeed = useMemo(() => {
+    if (dailyMode) return deriveDailySeed(todayDateKey);
     if (typeof overrideSeed === 'number') return overrideSeed;
     return 10_000 + runNonce * 97 + (phase === 'PHASE_2' ? 11 : phase === 'PHASE_3' ? 23 : phase === 'PHASE_4' ? 37 : 0);
-  }, [overrideSeed, runNonce, phase]);
+  }, [dailyMode, todayDateKey, overrideSeed, runNonce, phase]);
+
+  const dailyComparison = useMemo(
+    () =>
+      dailyMode
+        ? buildDailyDuelComparison(todayDateKey, stats?.dailyHistory ?? {})
+        : null,
+    [dailyMode, todayDateKey, stats?.dailyHistory]
+  );
 
   const slotKey = `${phase}::${form}`;
   const bestSlot = stats?.bestBySlot[slotKey] ?? null;
@@ -190,6 +212,8 @@ export function WarmupArenaView({
     <div data-testid="warmup-arena-view" className="mx-auto w-full max-w-[1160px] space-y-3">
       <WarmupTopBar
         phase={phase}
+        dailyMode={dailyMode}
+        dailyDateKey={todayDateKey}
         form={form}
         elapsedSec={liveHud.elapsedSec}
         lives={liveHud.lives}
@@ -205,7 +229,20 @@ export function WarmupArenaView({
         lcuDirective={lcuDirective}
         keybinds={keybinds}
         onSelectPhase={(p) => {
+          setDailyMode(false);
           setPhase(p);
+          setLastFeedback(null);
+          setManualPaused(false);
+          setRunNonce((n) => n + 1);
+        }}
+        onToggleDailyMode={() => {
+          setDailyMode((prev) => {
+            const next = !prev;
+            if (next) {
+              setPhase('PHASE_4');
+            }
+            return next;
+          });
           setLastFeedback(null);
           setManualPaused(false);
           setRunNonce((n) => n + 1);
@@ -242,7 +279,7 @@ export function WarmupArenaView({
         phase={phase}
         form={form}
         seed={activeSeed}
-        dailyDateKey={dailyDateKey}
+        dailyDateKey={activeDailyDateKey}
         runNonce={runNonce}
         keybinds={keybinds}
         ghostEnabled={ghostEnabled}
@@ -269,10 +306,12 @@ export function WarmupArenaView({
           mode={liveHud.gameOver ? 'GAME_OVER' : 'PAUSED'}
           summary={lastSummary}
           feedback={lastFeedback}
+          dailyComparison={dailyComparison}
           saving={saving}
           onResume={!liveHud.gameOver && !lcuDirective.shouldFreezeLoop ? () => setManualPaused(false) : undefined}
           onRestart={handleRestart}
           onSelectPhase={(p) => {
+            setDailyMode(false);
             setPhase(p);
             setLastFeedback(null);
             setManualPaused(false);

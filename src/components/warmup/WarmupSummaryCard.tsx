@@ -1,5 +1,6 @@
 'use client';
 
+import type { DailyDuelComparison } from '@/engine/warmup/dailyDuel';
 import type { WarmupPhase, WarmupSessionSummary } from '@/engine/warmup/types';
 import {
   WARMUP_TIER_DISCLAIMER,
@@ -10,6 +11,7 @@ interface WarmupSummaryCardProps {
   mode: 'PAUSED' | 'GAME_OVER';
   summary: WarmupSessionSummary;
   feedback: WarmupCoachFeedback | null;
+  dailyComparison?: DailyDuelComparison | null;
   saving: boolean;
   onResume?: () => void;
   onRestart: () => void;
@@ -31,6 +33,7 @@ export function WarmupSummaryCard({
   mode,
   summary,
   feedback,
+  dailyComparison = null,
   saving,
   onResume,
   onRestart,
@@ -176,6 +179,61 @@ export function WarmupSummaryCard({
             </div>
           </div>
         </>
+      ) : null}
+
+      {dailyComparison ? (
+        <div
+          data-testid="warmup-daily-comparison"
+          className="mt-3 rounded-lg border border-[var(--status-warning-border)] bg-[var(--status-warning-bg)]/45 p-3"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h4 className="text-[11px] font-semibold uppercase tracking-wide text-[var(--status-warning-text)]">
+              Duelo del día · Hoy vs Ayer
+            </h4>
+            <span
+              className="text-[10px] tabular-nums text-[var(--text-muted)]"
+              style={{ fontFamily: 'var(--font-mono), monospace' }}
+            >
+              {dailyComparison.todayKey} · semilla #{dailyComparison.todaySeed}
+            </span>
+          </div>
+          <p className="mt-1 text-[12px] text-[var(--text-primary)]">
+            {dailyComparison.headline}
+          </p>
+          <div
+            className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2"
+            style={{ fontFamily: 'var(--font-mono), monospace' }}
+          >
+            <div className="rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-[11px]">
+              <span className="font-sans text-[10px] text-[var(--text-muted)]">
+                Hoy ({dailyComparison.todayKey})
+              </span>
+              <p className="mt-0.5 text-[var(--text-primary)]">
+                {dailyComparison.todayRecord
+                  ? `${Math.round(dailyComparison.todayRecord.bestScore)} pts · ${dailyComparison.todayRecord.bestSurvivalSec}s${
+                      dailyComparison.todayRecord.bestReactionMs !== null
+                        ? ` · ${dailyComparison.todayRecord.bestReactionMs} ms`
+                        : ''
+                    }`
+                  : 'Sin intentos todavía'}
+              </p>
+            </div>
+            <div className="rounded border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1.5 text-[11px]">
+              <span className="font-sans text-[10px] text-[var(--text-muted)]">
+                Ayer ({dailyComparison.yesterdayKey})
+              </span>
+              <p className="mt-0.5 text-[var(--text-secondary)]">
+                {dailyComparison.yesterdayRecord
+                  ? `${Math.round(dailyComparison.yesterdayRecord.bestScore)} pts · ${dailyComparison.yesterdayRecord.bestSurvivalSec}s${
+                      dailyComparison.yesterdayRecord.bestReactionMs !== null
+                        ? ` · ${dailyComparison.yesterdayRecord.bestReactionMs} ms`
+                        : ''
+                    }`
+                  : 'Sin registro de ayer'}
+              </p>
+            </div>
+          </div>
+        </div>
       ) : null}
 
       <div className="mt-3 flex flex-wrap justify-end gap-2">

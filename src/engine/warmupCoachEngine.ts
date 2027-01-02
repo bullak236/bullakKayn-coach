@@ -288,7 +288,11 @@ export function buildWarmupCoachFeedback(
     );
   }
   if (summary.qClutchDodges > 0) {
-    well.push(`Metiste ${summary.qClutchDodges} escapes clutch con Q.`);
+    well.push(
+      `Metiste ${summary.qClutchDodges} ${
+        summary.qClutchDodges === 1 ? 'escape clutch' : 'escapes clutch'
+      } con Q.`
+    );
   }
   if (well.length === 0) {
     well.push(

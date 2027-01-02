@@ -10,6 +10,8 @@ import type { WarmupKeybinds } from '@/lib/warmupStore';
 
 interface WarmupTopBarProps {
   phase: WarmupPhase;
+  dailyMode: boolean;
+  dailyDateKey: string;
   form: WarmupForm;
   elapsedSec: number;
   lives: number;
@@ -25,6 +27,7 @@ interface WarmupTopBarProps {
   lcuDirective: WarmupLcuDirective;
   keybinds: WarmupKeybinds;
   onSelectPhase: (phase: WarmupPhase) => void;
+  onToggleDailyMode: () => void;
   onSelectForm: (form: WarmupForm) => void;
   onToggleGhost: () => void;
   onToggleSound: () => void;
@@ -49,6 +52,8 @@ function formatClock(sec: number): string {
 
 export function WarmupTopBar({
   phase,
+  dailyMode,
+  dailyDateKey,
   form,
   elapsedSec,
   lives,
@@ -64,6 +69,7 @@ export function WarmupTopBar({
   lcuDirective,
   keybinds,
   onSelectPhase,
+  onToggleDailyMode,
   onSelectForm,
   onToggleGhost,
   onToggleSound,
@@ -91,7 +97,7 @@ export function WarmupTopBar({
             data-testid={`warmup-phase-${opt.key}`}
             onClick={() => onSelectPhase(opt.key)}
             className={`rounded-md border px-2.5 py-1 font-medium transition-colors ${
-              phase === opt.key
+              !dailyMode && phase === opt.key
                 ? 'border-[var(--form-blue-border)] bg-[var(--form-blue-surface)] text-[var(--form-blue-text)]'
                 : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
             }`}
@@ -99,6 +105,21 @@ export function WarmupTopBar({
             {opt.short}
           </button>
         ))}
+
+        <button
+          type="button"
+          data-testid="warmup-daily-toggle"
+          aria-pressed={dailyMode}
+          title={`Semilla fija local del día (${dailyDateKey}) en Fase 4`}
+          onClick={onToggleDailyMode}
+          className={`rounded-md border px-2.5 py-1 font-semibold transition-colors ${
+            dailyMode
+              ? 'border-[var(--status-warning-border)] bg-[var(--status-warning-bg)] text-[var(--status-warning-text)]'
+              : 'border-[var(--border-subtle)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+          }`}
+        >
+          {dailyMode ? `Duelo ${dailyDateKey}` : 'Duelo del día'}
+        </button>
 
         <div className="mx-1 h-4 w-px bg-[var(--border-subtle)]" />
 
